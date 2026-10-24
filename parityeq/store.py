@@ -4,7 +4,10 @@ data/cache/ is scratch (git-ignored). data/db/ is the durable store, committed
 to GitHub, so the exact dataset behind any result can be audited and the
 algorithm re-run with different parameters on the same data:
 
-  data/db/window_A/bulk_candidates_<day>.csv   every GDELT Mentions candidate
+  data/db/window_A/bulk_candidates_<day>_partNN.csv   every GDELT Mentions
+                                               candidate (split into ~3.5 MB
+                                               parts: the GitHub connector
+                                               rejects larger request bodies)
   data/db/window_A/text/<hash>.json            every fetched article (title+text)
   data/db/window_A/gdelt_<hash>.json           archived DOC API pulls, if any
   data/db/parityeq.sqlite                      local query index (git-ignored:
@@ -21,8 +24,35 @@ import sqlite3
 from pathlib import Path
 
 
+PART_BYTES = 3_500_000
+
+
+def _sync_candidates_csv(src, dst_dir):
+    """Copy a bulk_candidates CSV into the store as ~3.5 MB part files
+    (header repeated in each). Returns files written."""
+    lines = src.read_bytes().split(b"\n")
+    header, rows = lines[0], [ln for ln in lines[1:] if ln.strip()]
+    parts, cur, cur_size = [], [header], len(header) + 1
+    for ln in rows:
+        if cur_size + len(ln) + 1 > PART_BYTES and len(cur) > 1:
+            parts.append(cur)
+            cur, cur_size = [header], len(header) + 1
+        cur.append(ln)
+        cur_size += len(ln) + 1
+    parts.append(cur)
+    written = 0
+    for i, part in enumerate(parts, start=1):
+        dst = dst_dir / f"{src.stem}_part{i:02d}.csv"
+        data = b"\n".join(part) + b"\n"
+        if not dst.exists() or dst.read_bytes() != data:
+            dst.write_bytes(data)
+            written += 1
+    return written
+
+
 def sync_cache_to_db(root):
-    """Copy data/cache/<window>/** into data/db/<window>/ (newer wins)."""
+    """Copy data/cache/<window>/** into data/db/<window>/ (newer wins).
+    bulk_candidates CSVs are stored split into part files (see module docs)."""
     root = Path(root)
     cache_root, db_root = root / "data" / "cache", root / "data" / "db"
     copied = 0
@@ -33,6 +63,12 @@ def sync_cache_to_db(root):
             continue
         dst = db_root / src.relative_to(cache_root)
         dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.name.startswith("bulk_candidates_") and src.suffix == ".csv":
+            monolith = dst
+            if monolith.exists():
+                monolith.unlink()  # store holds parts, never the monolith
+            copied += _sync_candidates_csv(src, dst.parent)
+            continue
         if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
             shutil.copy2(src, dst)
             copied += 1
@@ -65,7 +101,7 @@ def build_sqlite(root):
     for window_dir in sorted(p for p in db_root.iterdir() if p.is_dir()):
         window = window_dir.name.replace("window_", "")
         for f in sorted(window_dir.glob("bulk_candidates_*.csv")):
-            day = f.stem.replace("bulk_candidates_", "")
+            day = f.stem.replace("bulk_candidates_", "")[:10]
             with open(f, newline="") as fh:
                 rows = [(window, day, r["url"], r["domain"], r["first_seen"],
                          int(r["mentions"])) for r in csv.DictReader(fh)]

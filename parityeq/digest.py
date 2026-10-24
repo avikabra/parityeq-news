@@ -1,7 +1,9 @@
 """Daily digest construction: one ingested pool, 3 sample users, before/after orders.
 
-The digest is the unit. For each user we take the DIGEST_SIZE articles in the pool
-with the highest per-user utility, then compare orderings of that same set:
+The digest is the unit. For each user we search the digest SET within the
+top-SET_BAND articles by per-user utility (set swaps minimising the ordered
+objective, set utility kept >= 95% of the greedy set), then compare orderings
+of that same set:
   Before (ingested order), Newest first, Utility sorted, Label balance,
   Random (averaged), and Swap repair (ours).
 Swap repair minimises J = L + R + F subject to a utility floor and a top-3
@@ -112,8 +114,60 @@ def _lean_path():
     return Path(__file__).resolve().parents[1] / "data" / "outlet_lean.csv"
 
 
+def _band_pool(band, has, weight):
+    frames = np.array([[r[f] for f in scoring.FRAMES] for r in band["frame_shares"]])
+    return {
+        "lean": np.array([scoring.LEAN_LABELS.index(l) for l in band["lean"]]),
+        # Article-level lean input: how loaded this article's own language is (0..1).
+        # It weights how strongly the article's (source-level) label counts in L.
+        "loaded": np.clip(band["loaded_language"].values, 0.0, 1.0),
+        "rel": band["utility_u"].values,
+        "claims": has,
+        "weight": weight,
+        "frames": frames,
+        "fresh": band["fresh"].values,
+    }
+
+
+def _subpool(pool, sel):
+    return {k: (v[sel] if isinstance(v, np.ndarray) and len(v) == len(pool["rel"]) else v)
+            for k, v in pool.items()}
+
+
+def _best_order_for_set(pool, sel, rng):
+    """Order one candidate set as well as swap repair can; returns (J, order
+    as positions within sel, feasible). Floors are the set's own: relevance
+    within EPS of the set's utility order, top-3 coverage >= 95% of the set's
+    greedy-coverage order."""
+    sub = _subpool(pool, sel)
+    by_utility = ordering.relevance_order(sub)
+    best_rel = relevance(sub, np.array(by_utility))
+    floor = best_rel - C.EPS
+    cov_floor = None
+    if sub["claims"].shape[1]:
+        greedy = ordering.greedy_coverage_order(sub)
+        cov_floor = C.COVERAGE_FLOOR_FRAC * claim_coverage(sub, np.array(greedy), 3)
+    starts = [by_utility] + [list(rng.permutation(len(sel))) for _ in range(C.RANDOM_STARTS)]
+    best = None
+    for st in starts:
+        o, inf = ordering.swap_repair(sub, st, C.WEIGHTS, C.TOP_M, floor,
+                                      coverage_floor=cov_floor)
+        if inf["feasible"] and (best is None or inf["J"] < best[0]):
+            best = (inf["J"], o, True)
+    if best is None:  # no feasible start: fall back to the utility order's J
+        from .metrics import objective
+        best = (objective(sub, np.array(by_utility), C.WEIGHTS, C.TOP_M), by_utility, False)
+    return best
+
+
 def build_user_digest(articles, user, digest_size=None):
-    """Returns (digest_df, pool, orders dict, scores DataFrame, extra info)."""
+    """Returns (digest_df, pool, orders dict, scores DataFrame, extra info).
+
+    The digest SET is part of the optimisation, not just its order: within the
+    top-SET_BAND articles by utility, hill-climb set swaps (an in-set article
+    exchanged for a band article) to minimise the ordered J, keeping the set's
+    total utility >= (1 - SET_UTILITY_TOLERANCE) of the greedy top-N set. A
+    fixed utility-chosen set can carry a frame mix no ordering can undo."""
     digest_size = digest_size or C.DIGEST_SIZE
     aff = user["affinity"]
     fits = np.array([scoring.topic_fit_for_user(s, aff) for s in articles["topic_shares"]])
@@ -123,62 +177,81 @@ def build_user_digest(articles, user, digest_size=None):
     articles["topic_fit_u"] = fits
     articles["utility_u"] = utils
 
-    take = np.argsort(-utils, kind="stable")[:digest_size]
-    digest = articles.iloc[take].reset_index(drop=True)
+    band_n = min(C.SET_BAND, len(articles))
+    band_idx = np.argsort(-utils, kind="stable")[:band_n]
+    band = articles.iloc[band_idx].reset_index(drop=True)
 
-    # claims inside this digest set
-    ids = list(range(len(digest)))
+    # claims across the whole candidate band, so set swaps have claim data
+    ids = list(range(len(band)))
     thr = C.EMBEDDING_THRESHOLD if C.USE_EMBEDDINGS else C.CLAIM_THRESHOLD
-    by_art, all_claims = claims_mod.group_claims(ids, digest["text"].tolist(), thr, C.USE_EMBEDDINGS)
+    by_art, all_claims = claims_mod.group_claims(ids, band["text"].tolist(), thr, C.USE_EMBEDDINGS)
     core = [c for c in all_claims if c["num_articles"] >= 2]
     col = {c["claim_id"]: j for j, c in enumerate(core)}
-    has = np.zeros((len(digest), len(core)), dtype=bool)
+    has = np.zeros((len(band), len(core)), dtype=bool)
     for a, cids in by_art.items():
         for cid in cids:
             if cid in col:
                 has[a, col[cid]] = True
     weight = np.array([c["share_of_articles"] for c in core]) if core else np.zeros(0)
-    digest["num_core_claims"] = has.sum(axis=1)
+    band_pool = _band_pool(band, has, weight)
 
-    frames = np.array([[r[f] for f in scoring.FRAMES] for r in digest["frame_shares"]])
-    pool = {
-        "lean": np.array([scoring.LEAN_LABELS.index(l) for l in digest["lean"]]),
-        # Article-level lean input: how loaded this article's own language is (0..1).
-        # It weights how strongly the article's (source-level) label counts in L.
-        "loaded": np.clip(digest["loaded_language"].values, 0.0, 1.0),
-        "rel": digest["utility_u"].values,
-        "claims": has,
-        "weight": weight,
-        "frames": frames,
-        "fresh": digest["fresh"].values,
-    }
+    rng = np.random.default_rng(C.SEED)
+    greedy_sel = list(range(digest_size))
+    greedy_util = float(band_pool["rel"][greedy_sel].sum())
+    min_set_util = (1.0 - C.SET_UTILITY_TOLERANCE) * greedy_util
+    cur_sel = list(greedy_sel)
+    cur_J, cur_order, _ = _best_order_for_set(band_pool, cur_sel, rng)
+    improved, rounds = True, 0
+    while improved and rounds < 25:
+        improved, rounds = False, rounds + 1
+        for out_pos in range(len(cur_sel)):
+            for in_i in range(len(band)):
+                if in_i in cur_sel:
+                    continue
+                trial = list(cur_sel)
+                trial[out_pos] = in_i
+                if float(band_pool["rel"][trial].sum()) < min_set_util:
+                    continue
+                tJ, torder, _ = _best_order_for_set(band_pool, trial, rng)
+                if tJ < cur_J - 1e-9:
+                    cur_sel, cur_J, cur_order, improved = trial, tJ, torder, True
+                    break
+            if improved:
+                break
 
-    # orders (indices into digest)
+    digest = band.iloc[cur_sel].reset_index(drop=True)
+    digest["num_core_claims"] = has[cur_sel].sum(axis=1)
+    pool = _subpool(band_pool, cur_sel)
+    ours = list(cur_order)
+
+    # baseline orders over the chosen set (indices into digest)
     before = list(np.argsort(digest["ingest_rank"].values, kind="stable"))
     newest = ordering.newest_first_times(digest["seendate_epoch"].values)
     by_utility = ordering.relevance_order(pool)
     label_bal = ordering.label_balance_order(
         digest.assign(gdelt_rank=digest["ingest_rank"]))
-    greedy = ordering.greedy_coverage_order(pool) if len(core) else by_utility
-    cov_floor = C.COVERAGE_FLOOR_FRAC * claim_coverage(pool, np.array(greedy), 3) if len(core) else None
+    greedy = ordering.greedy_coverage_order(pool) if pool["claims"].shape[1] else by_utility
+    cov_floor = C.COVERAGE_FLOOR_FRAC * claim_coverage(pool, np.array(greedy), 3) if pool["claims"].shape[1] else None
 
     best_rel = relevance(pool, np.array(by_utility))
-    floor = best_rel - C.EPS
-    rng = np.random.default_rng(C.SEED)
-    starts = {"utility": by_utility, "before": before}
-    for s in range(C.RANDOM_STARTS):
-        starts[f"random {s+1}"] = list(rng.permutation(len(digest)))
-    results = {}
-    for name, st in starts.items():
-        results[name] = ordering.swap_repair(pool, st, C.WEIGHTS, C.TOP_M, floor,
-                                             coverage_floor=cov_floor)
-    ok = {k: v for k, v in results.items() if v[1]["feasible"]} or results
-    best_start = min(ok, key=lambda k: ok[k][1]["J"])
-    ours = ok[best_start][0]
+    best_start = "set search"
 
     orders = {"Before (ingested order)": before, "Newest first": newest,
               "Utility sorted": by_utility, "Label balance": label_bal,
               "Swap repair (ours)": ours}
+
+    # claim counts within the chosen set, for the summary
+    set_claim_ids = set()
+    for i in cur_sel:
+        set_claim_ids.update(by_art.get(i, []))
+    claim_sizes = {}
+    for c in all_claims:
+        claim_sizes[c["claim_id"]] = c
+    n_shared_in_set = 0
+    for cid in set_claim_ids:
+        inside = sum(1 for i in cur_sel if cid in by_art.get(i, []))
+        if inside >= 2:
+            n_shared_in_set += 1
 
     rows = []
     for name, o in orders.items():
@@ -189,8 +262,9 @@ def build_user_digest(articles, user, digest_size=None):
                     **pd.DataFrame(rand).mean().to_dict()})
     scores = pd.DataFrame(rows).set_index("ordering")
     info = {"best_start": best_start, "coverage_floor": cov_floor,
-            "n_claims_all": len(all_claims), "n_core_claims": len(core),
-            "best_utility": best_rel}
+            "n_claims_all": len(set_claim_ids), "n_core_claims": n_shared_in_set,
+            "best_utility": best_rel,
+            "set_utility_kept": float(pool["rel"].sum() / greedy_util) if greedy_util else 1.0}
     return digest, pool, orders, scores, info
 
 

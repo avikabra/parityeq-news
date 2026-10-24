@@ -36,7 +36,9 @@ Labels, two levels: source level = the outlet's published AllSides rating matche
 (Unrated if none); article level = each article's own loaded-language score weights how
 strongly its source label counts in L, so straight reporting counts less than loaded writing.
 where topic_fit_u(a) = affinity-weighted share of article a's topic signals for user u.
-A user's digest set = the 10 articles in the window pool with the highest U_u.
+A user's digest set is searched within the 40 window-pool articles with the
+highest U_u: set swaps minimise the ordered J (below) subject to the set's
+total utility staying >= 95% of the greedy top-10 set's total utility.
 
 ## Freshness (newness)
 age_h(a) = hours from article seendate to digest time T.
@@ -47,7 +49,8 @@ Freshness enters twice:
    reported for the full digest and for the top 3, before and after.
 
 ## Objective (unchanged three elements)
-J = L + R + F, equal weights, minimised by swap repair. e(k) = 1 / log2(k+1).
+J = L + R + F, equal weights, minimised by swap repair over orders and by
+set swaps over the top-40 utility band. e(k) = 1 / log2(k+1).
 - L: exposure-weighted lean imbalance vs the digest set's own lean shares.
 - R: claim repetition (share of an article's core claims already seen above it).
 - F: frame concentration in the top 3 (sum of squared frame shares).

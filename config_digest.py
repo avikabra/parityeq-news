@@ -11,6 +11,8 @@ TOP_M = 3                 # the top slots the objective's frame term looks at
 WEIGHTS = {"L": 1.0, "R": 1.0, "F": 1.0}
 EPS = 0.05                # utility may give up at most this much vs the utility order
 COVERAGE_FLOOR_FRAC = 0.95  # top-3 coverage must stay >= 95% of what greedy coverage gets
+SET_BAND = 40               # digest set is searched within the top-40 by utility
+SET_UTILITY_TOLERANCE = 0.05  # chosen set keeps >= 95% of the greedy set's total utility
 EPS_VALUES = [0.0, 0.05, 0.10, 0.20, 0.40]
 
 CLAIM_THRESHOLD = 0.45    # TF-IDF cosine for "same claim" (as in the Oct 13 prototype)

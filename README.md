@@ -38,15 +38,20 @@ no network.
 2. **Score every article.** Outlet lean (AllSides, looked up by hand), loaded language,
    frame mix (Media Frames Corpus codebook), topic shares, claims, and freshness.
 3. **Personalise by topic only.** Three sample users differ only in topic affinity.
-   Political lean is never an input for a user. Each user's digest is the 10 articles
-   in the pool with the highest utility for that user:
+   Political lean is never an input for a user. Each user's digest set is searched
+   within the 40 pool articles with the highest utility for that user (step 4):
    `U = (0.7 x topic fit + 0.3 x importance) x (0.5 + 0.5 x fresh)`, where
    `fresh = 2^(-age in hours / 24)`, so a stale article can lose at most half
    its utility, never all of it. Importance is user-independent: story pickup
    across outlets plus GDELT prominence, so major stories reach every reader
    even when they sit outside that reader's topics.
-4. **Reorder to minimise the objective.**
-   `J = L + R + F` with equal weights, exposure `e(k) = 1 / log2(k+1)`:
+4. **Choose the set and the order to minimise the objective.**
+   `J = L + R + F` with equal weights, exposure `e(k) = 1 / log2(k+1)`. The set
+   itself is searched, not just the order: within the user's top-40 by utility,
+   set swaps exchange an in-set article for a band article whenever the ordered
+   J falls, keeping the set's total utility at least 95% of the greedy top-10
+   set's. A set chosen by utility alone can carry a frame and lean mix that no
+   ordering can undo.
    - `L` lean imbalance: exposure-weighted lean shares vs the digest set's own shares
    - `R` claim repetition: how much of an article a reader already saw higher up
    - `F` frame concentration in the top 3 (sum of squared frame shares)
