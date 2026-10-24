@@ -1,0 +1,7 @@
+ordering,lean_imbalance,lean_imbalance_vs_equal,top3_claim_coverage,top3_repetition,repetition_all_slots,frame_concentration,relevance,relevance_kept,objective_J,top10_claim_coverage,freshness,freshness_top3
+Before (ingested order),0.1175,0.1606,1.0,0.5307,0.7799,0.4616,0.6558,0.9687,1.359,1.0,0.5003,0.5664
+Newest first,0.1051,0.2051,1.0,0.5307,0.7799,0.2629,0.6639,0.9807,1.148,1.0,0.5733,0.8093
+Utility sorted,0.1017,0.1702,1.0,0.5307,0.7799,0.3835,0.677,1.0,1.2651,1.0,0.5557,0.7534
+Label balance,0.1389,0.1389,1.0,0.5307,0.7799,0.5762,0.6395,0.9446,1.495,1.0,0.4657,0.4323
+Random (average of 200),0.1197,0.1766,1.0,0.5307,0.7799,0.3552,0.6368,0.9407,1.2548,1.0,0.4821,0.4763
+Swap repair (ours),0.0583,0.1583,1.0,0.5307,0.7799,0.195,0.6322,0.9339,1.0332,1.0,0.5467,0.6738
