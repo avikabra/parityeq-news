@@ -11,8 +11,11 @@ Same article set on both sides of the screen. Only the order changes.
 - Window A (main): 2026-10-01 00:00 UTC to 2026-10-03 23:59 UTC. Digest time T_A = 2026-10-03 23:59 ET.
 - Window B (robustness): 2026-10-10 00:00 UTC to 2026-10-12 23:59 UTC. Digest time T_B = 2026-10-12 23:59 ET.
 Same 3 users in both windows, so the system is not tuned to one day or one user.
-Ingest by topic query (6 topics below), ~50 records per query per window, dedupe by URL
-and by near-identical text, log every failed pull (failed pulls stay visible as pool bias).
+Ingest by topic query (6 topics below), one GDELT pull per (day, topic), pulled ONCE
+and cached forever; every run and every user reuses the same pool (Avi, 2026-10-24).
+Pool target: 500 articles per day, assembled per day with a guaranteed minimum of
+5 articles per topic (guarantee first, then round-robin by GDELT rank up to 500).
+Dedupe by URL, log every failed pull (failed pulls stay visible as pool bias).
 
 ## Topics
 Government & Politics | Economy & Jobs | Health | Technology | Immigration & Courts | Climate & Energy
@@ -24,7 +27,13 @@ Political lean is NEVER an input for a user. That is the test: useful personaliz
 - User 2, Health & Tech: Health .9, Tech .9, Climate .5, Econ .4, Gov .3, Imm/Courts .2
 - User 3, Courts & Climate: Imm/Courts .9, Climate .9, Gov .6, Health .4, Econ .3, Tech .2
 
-Per-user article utility: U_u(a) = topic_fit_u(a) * (0.5 + 0.5 * fresh(a))
+Per-user article utility: U_u(a) = (0.7 * topic_fit_u(a) + 0.3 * importance(a)) * (0.5 + 0.5 * fresh(a)).
+importance(a) is user-independent (Avi, 2026-10-24: personalisation must not axe important
+news): half story pickup (near-identical headlines clustered across the pool, log-scaled),
+half GDELT prominence (1/log2(rank+1) within its day-topic pull).
+Labels, two levels: source level = the outlet's published AllSides rating matched by domain
+(Unrated if none); article level = each article's own loaded-language score weights how
+strongly its source label counts in L, so straight reporting counts less than loaded writing.
 where topic_fit_u(a) = affinity-weighted share of article a's topic signals for user u.
 A user's digest set = the 10 articles in the window pool with the highest U_u.
 

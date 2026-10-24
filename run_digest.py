@@ -136,6 +136,7 @@ def load_live(window_key, offline):
         rows.append({"title": clean_title(a.get("title", "")), "text": texts[a["url"]],
                      "domain": a.get("domain", ""), "url": a["url"],
                      "seendate_epoch": seen.timestamp() if pd.notna(seen) else np.nan,
+                     "gdelt_rank": a.get("gdelt_rank"),
                      "pool_day": a.get("pool_day", ""), "ingest_rank": rank})
     df = pd.DataFrame(rows).dropna(subset=["seendate_epoch"])
     return df, log
@@ -177,7 +178,7 @@ def main():
     summary_lines = [f"# ParityEQ News — digest results, {w['label']}",
                      "", f"Pool: {len(articles)} articles ingested. Digest time: {w['display_date']}, 11:59pm ET.",
                      "Objective J = L (lean imbalance) + R (claim repetition) + F (frame concentration),",
-                     "minimised subject to a utility floor (topic fit x freshness) and a top-3 coverage floor.", ""]
+                     "minimised subject to a utility floor (personal fit + user-independent importance, x freshness) and a top-3 coverage floor.", ""]
     worst = {}
     for user in C.USERS:
         dg, pool, orders, scores, info = digest_mod.build_user_digest(articles, user)

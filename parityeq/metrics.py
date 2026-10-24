@@ -12,19 +12,30 @@ def exposure(n):
 def lean_imbalance(pool, order, target="pool"):
     """L = 1/2 * sum over groups |exposure share - target share|. 0 = perfectly balanced, 1 = worst.
     target="pool" compares to how common each group is in the pool,
-    target="equal" compares to equal shares across the groups that are present."""
+    target="equal" compares to equal shares across the groups that are present.
+
+    Article level: each article's exposure is weighted by w(a) = 0.5 + 0.5 * loaded(a),
+    where loaded(a) is the article's own loaded-language score (0..1). A straight-news
+    article therefore counts less toward lean exposure than a loaded article carrying
+    the same source-level label. The pool target shares use the same weights."""
     n = len(order)
     e = exposure(n)
+    if "loaded" in pool:
+        w = 0.5 + 0.5 * np.clip(pool["loaded"], 0.0, 1.0)
+    else:
+        w = np.ones(n)
+    ew = e * w[order]
     exposure_share = np.zeros(len(LEAN_LABELS))
-    np.add.at(exposure_share, pool["lean"][order], e)
-    exposure_share /= e.sum()
+    np.add.at(exposure_share, pool["lean"][order], ew)
+    exposure_share /= ew.sum()
 
-    counts = np.bincount(pool["lean"], minlength=len(LEAN_LABELS))
+    weighted_counts = np.zeros(len(LEAN_LABELS))
+    np.add.at(weighted_counts, pool["lean"], w)
     if target == "equal":
-        present = counts > 0
+        present = weighted_counts > 0
         target_share = present / present.sum()
     else:
-        target_share = counts / n
+        target_share = weighted_counts / weighted_counts.sum()
     return 0.5 * np.abs(exposure_share - target_share).sum()
 
 

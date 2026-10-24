@@ -1,11 +1,11 @@
 title,domain,outlet,lean,seendate_epoch,Before (ingested order),Newest first,Utility sorted,Label balance,Swap repair (ours)
-Health: update 1 on new developments,outlet13.example.com,Outlet 13,Lean Left,1791061814.0,1,2,1,1,4
-Health: update 4 on new developments,outlet16.example.com,Outlet 16,Right,1791069124.0,4,1,2,6,5
-Technology: update 1 on new developments,outlet19.example.com,Outlet 19,Lean Left,1791039878.0,7,3,3,7,6
-Health: update 6 on new developments,outlet18.example.com,Outlet 18,Left,1790962305.0,6,4,4,4,8
-Technology: update 5 on new developments,outlet23.example.com,Outlet 23,Unrated,1790942206.0,9,7,5,10,2
-Health: update 3 on new developments,outlet15.example.com,Outlet 15,Lean Right,1790958656.0,3,6,6,3,7
-Technology: update 6 on new developments,outlet24.example.com,Outlet 24,Left,1790960581.0,10,5,7,8,3
-Health: update 2 on new developments,outlet14.example.com,Outlet 14,Center,1790912894.0,2,8,8,2,1
-Technology: update 2 on new developments,outlet20.example.com,Outlet 20,Center,1790900740.0,8,9,9,5,10
-Health: update 5 on new developments,outlet17.example.com,Outlet 17,Unrated,1790871936.0,5,10,10,9,9
+Health: update 1 on new developments,outlet13.example.com,Outlet 13,Lean Left,1791061814.0,1,3,1,1,4
+Health: update 4 on new developments,outlet16.example.com,Outlet 16,Right,1791069124.0,4,2,2,6,5
+Technology: update 1 on new developments,outlet19.example.com,Outlet 19,Lean Left,1791039878.0,6,4,3,7,6
+Health: update 6 on new developments,outlet18.example.com,Outlet 18,Left,1790962305.0,5,5,4,4,9
+Health: update 3 on new developments,outlet15.example.com,Outlet 15,Lean Right,1790958656.0,3,7,5,3,8
+Technology: update 5 on new developments,outlet23.example.com,Outlet 23,Unrated,1790942206.0,8,8,6,10,7
+Technology: update 6 on new developments,outlet24.example.com,Outlet 24,Left,1790960581.0,9,6,7,9,2
+Health: update 2 on new developments,outlet14.example.com,Outlet 14,Center,1790912894.0,2,9,8,2,1
+Technology: update 2 on new developments,outlet20.example.com,Outlet 20,Center,1790900740.0,7,10,9,5,10
+Climate & Energy: update 4 on new developments,outlet34.example.com,Outlet 34,Right,1791070370.0,10,1,10,8,3

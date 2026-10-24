@@ -1,249 +1,292 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>ParityEQ News — dashboard</title>
-<style>
-body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 28px auto; max-width: 1240px; padding: 0 16px; color: #1a1a1a; }
-h1 { font-size: 26px; margin-bottom: 4px; } .sub { color: #666; margin-bottom: 16px; }
-table.scores { border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; }
-table.scores th, table.scores td { border: 1px solid #ddd; padding: 5px 9px; text-align: right; }
-table.scores th:first-child, table.scores td:first-child { text-align: left; }
-tr.ours { background: #fdf6e0; font-weight: 600; }
-section { margin-bottom: 40px; } .note { color: #555; font-size: 13px; }
-.orders { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
-.ordercol { flex: 1 0 210px; background: #fafafa; border: 1px solid #e3e3e3; border-radius: 10px; padding: 10px 12px; }
-.ordercol.hl { background: #fffdf4; border-color: #e6d48a; }
-.ordercol h4 { margin: 2px 0 8px; font-size: 14px; }
-.ordercol ol { margin: 0; padding-left: 20px; }
-.ordercol li { font-size: 13px; margin-bottom: 9px; }
-.ordercol .meta { color: #777; font-size: 11.5px; }
-.move { color: #8a6d00; font-weight: 700; }
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParityEQ News — dashboard</title><style>
+:root { --ink:#16181d; --mut:#6b7280; --line:#e7e9ee; --bg:#f3f4f6; --card:#ffffff;
+        --amber:#b8860b; --amber-bg:#fff8e6; --amber-line:#ecd28a; --radius:20px; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+       margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.topbar { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.85); backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--line); }
+.topbar .in { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+.logo { font-weight: 800; letter-spacing: -.02em; font-size: 17px; }
+.logo span { color: var(--amber); }
+.topbar .tag { color: var(--mut); font-size: 13px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 26px 20px 60px; }
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 28px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.05); }
+.hero h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+.hero .sub { color: var(--mut); font-size: 14px; margin-bottom: 12px; }
+.hero p { font-size: 14.5px; line-height: 1.55; margin: 8px 0; max-width: 880px; }
 a { color: #14509e; text-decoration: none; } a:hover { text-decoration: underline; }
+section.src { margin-top: 34px; }
+section.src > h2 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
+.note { color: var(--mut); font-size: 13px; margin: 2px 0; }
+.usercard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 22px 24px; margin-top: 18px;
+            box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.05); }
+.usercard h3 { font-size: 17px; margin: 0 0 12px; letter-spacing: -.01em; }
+.twrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+table.scores { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.scores th, table.scores td { padding: 8px 12px; text-align: right; }
+table.scores th { background: #f8f9fb; color: var(--mut); font-weight: 600; font-size: 12px;
+                  text-transform: uppercase; letter-spacing: .04em; }
+table.scores td:first-child, table.scores th:first-child { text-align: left; }
+table.scores tr + tr td { border-top: 1px solid var(--line); }
+table.scores tr.ours td { background: var(--amber-bg); font-weight: 650; }
+.orders { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 10px; }
+.ordercol { flex: 1 0 218px; background: #fbfbfc; border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 6px; }
+.ordercol.hl { background: #fffdf6; border-color: var(--amber-line); box-shadow: 0 0 0 1px var(--amber-line) inset; }
+.ordercol h4 { margin: 0 0 10px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.pilltag { font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 2.5px 8px; border-radius: 999px;
+           background: #eceef1; color: #4b5563; }
+.ordercol.hl .pilltag { background: var(--amber); color: #fff; }
+.art { display: flex; gap: 9px; padding: 8px 0; }
+.art + .art { border-top: 1px solid var(--line); }
+.rank { flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: #eceef1; color: #4b5563;
+        font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ordercol.hl .rank { background: #f3e3ae; color: #7a5b00; }
+.art .t { font-size: 13px; line-height: 1.4; }
+.meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 4px; }
+.chip { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eceef1; color: #4b5563; }
+.chip.l-left { background: #dbe7ff; color: #1d4ed8; } .chip.l-lleft { background: #e3f0ff; color: #2563eb; }
+.chip.l-center { background: #eceef1; color: #4b5563; }
+.chip.l-lright { background: #ffedd5; color: #c2620a; } .chip.l-right { background: #ffe0d6; color: #c2410c; }
+.chip.src { background: transparent; border: 1px solid var(--line); color: var(--mut); font-weight: 500; }
+.chip.when { background: transparent; color: var(--mut); font-weight: 500; padding-left: 0; }
+.move { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.move.up { background: #e3f6e8; color: #15803d; } .move.dn { background: #fdeaea; color: #b91c1c; }
+.chip.major { background: #16181d; color: #fff; }
+.labels { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 18px 24px; margin-top: 34px; font-size: 13.5px; line-height: 1.55; color: #374151; }
+.labels b { color: var(--ink); }
 </style></head><body>
-<h1>ParityEQ News — dashboard</h1>
-<div class="sub">A minimum-bias daily news digest. CPSC 4640 Group 2: Avi Kabra, Snikitha Banda, Thomas Papavramidis.</div>
-<p>For each reader, the digest is one screen of 10 stories for the day. <b>Before</b> is the order the
-articles arrived in, with no intervention. <b>Ours</b> reorders the same 10 articles to minimise
-J = L (lean imbalance) + R (claim repetition) + F (frame concentration in the top slots), subject to a
-utility floor (topic fit &times; freshness, 24h half-life) and a top-3 claim coverage floor. Personalisation
-chooses which stories a reader sees; it never chooses which side of a story they meet first.
-Below, every ordering is shown with the specific articles it puts in each slot.</p>
-<p>Code: <a href="https://github.com/avikabra/parityeq-news">github.com/avikabra/parityeq-news</a></p>
+<div class="topbar"><div class="in"><div class="logo">Parity<span>EQ</span> News</div>
+<div class="tag">Minimum-bias daily digest</div></div></div>
+<div class="wrap">
+<div class="hero">
+<h1>ParityEQ News</h1>
+<div class="sub">CPSC 4640 · Group 2 · Avi Kabra, Snikitha Banda, Thomas Papavramidis</div>
+</div>
 
-<section><h2>Pipeline demo (synthetic pool)</h2><p class='note'>Fake articles generated to check the code end to end. Not findings.</p><p class='note'>Pool: 36 articles ingested. Digest time: October 3, 2026, 11:59pm ET.</p>
-<h3>User 1, Policy & Economy</h3>
-<table class='scores'><tr><th>Ordering</th><th>J</th><th>L</th><th>R</th><th>F</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
-<tr><td>Before (ingested order)</td><td>1.359</td><td>0.117</td><td>0.780</td><td>0.462</td><td>1.000</td><td>0.500</td><td>0.969</td></tr>
-<tr><td>Newest first</td><td>1.148</td><td>0.105</td><td>0.780</td><td>0.263</td><td>1.000</td><td>0.573</td><td>0.981</td></tr>
-<tr><td>Utility sorted</td><td>1.265</td><td>0.102</td><td>0.780</td><td>0.384</td><td>1.000</td><td>0.556</td><td>1.000</td></tr>
-<tr><td>Label balance</td><td>1.495</td><td>0.139</td><td>0.780</td><td>0.576</td><td>1.000</td><td>0.466</td><td>0.945</td></tr>
-<tr><td>Random (average of 200)</td><td>1.255</td><td>0.120</td><td>0.780</td><td>0.355</td><td>1.000</td><td>0.482</td><td>0.941</td></tr>
-<tr class="ours"><td>Swap repair (ours)</td><td>1.033</td><td>0.058</td><td>0.780</td><td>0.195</td><td>1.000</td><td>0.547</td><td>0.934</td></tr>
-</table>
+<section class='src'><h2>Demo · synthetic data</h2><p class='note'>Before: pool order, untouched.</p><p class='note'>Pool: 36 articles ingested. Digest time: October 3, 2026, 11:59pm ET.</p>
+<div class='usercard'><h3>User 1 · Policy & Economy</h3>
+<div class='twrap'><table class='scores'><tr><th>Ordering</th><th>Objective J</th><th>Lean imbalance</th><th>Claim repetition</th><th>Frame concentration</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
+<tr><td>Before</td><td>1.321</td><td>0.137</td><td>0.780</td><td>0.403</td><td>1.000</td><td>0.436</td><td>0.942</td></tr>
+<tr><td>Newest first</td><td>1.148</td><td>0.105</td><td>0.780</td><td>0.263</td><td>1.000</td><td>0.571</td><td>0.981</td></tr>
+<tr><td>Utility sorted</td><td>1.167</td><td>0.092</td><td>0.780</td><td>0.295</td><td>1.000</td><td>0.545</td><td>1.000</td></tr>
+<tr><td>Label balance</td><td>1.327</td><td>0.144</td><td>0.780</td><td>0.403</td><td>1.000</td><td>0.436</td><td>0.941</td></tr>
+<tr><td>Random (avg of 200)</td><td>1.227</td><td>0.122</td><td>0.780</td><td>0.326</td><td>1.000</td><td>0.479</td><td>0.942</td></tr>
+<tr class="ours"><td>Ours</td><td>1.033</td><td>0.058</td><td>0.780</td><td>0.195</td><td>1.000</td><td>0.532</td><td>0.939</td></tr>
+</table></div>
 <div class='orders'>
-<div class='ordercol hl'><h4>Before (ingested order)</h4><ol>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a><br><span class='meta'>Outlet 4 &middot; Right &middot; Oct 02, 17:44 UTC</span></li>
-<li><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a><br><span class='meta'>Outlet 5 &middot; Unrated &middot; Oct 02, 23:09 UTC</span></li>
-<li><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a><br><span class='meta'>Outlet 6 &middot; Left &middot; Oct 02, 05:12 UTC</span></li>
-<li><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a><br><span class='meta'>Outlet 8 &middot; Center &middot; Oct 02, 08:34 UTC</span></li>
-<li><a href='https://outlet9.example.com/story9'>Economy &amp; Jobs: update 3 on new developments</a><br><span class='meta'>Outlet 9 &middot; Lean Right &middot; Oct 01, 19:17 UTC</span></li>
-<li><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a><br><span class='meta'>Outlet 10 &middot; Right &middot; Oct 02, 16:28 UTC</span></li>
-<li><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a><br><span class='meta'>Outlet 11 &middot; Unrated &middot; Oct 03, 07:10 UTC</span></li>
-<li><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a><br><span class='meta'>Outlet 12 &middot; Left &middot; Oct 03, 22:34 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-</ol></div>
-<div class='ordercol hl'><h4>Swap repair (ours)</h4><ol>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a> <span class='move'>&#9650;9</span><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a> <span class='move'>&#9660;1</span><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a> <span class='move'>&#9650;4</span><br><span class='meta'>Outlet 10 &middot; Right &middot; Oct 02, 16:28 UTC</span></li>
-<li><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a> <span class='move'>&#9650;5</span><br><span class='meta'>Outlet 12 &middot; Left &middot; Oct 03, 22:34 UTC</span></li>
-<li><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a> <span class='move'>&#9660;3</span><br><span class='meta'>Outlet 4 &middot; Right &middot; Oct 02, 17:44 UTC</span></li>
-<li><a href='https://outlet9.example.com/story9'>Economy &amp; Jobs: update 3 on new developments</a><br><span class='meta'>Outlet 9 &middot; Lean Right &middot; Oct 01, 19:17 UTC</span></li>
-<li><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a> <span class='move'>&#9660;3</span><br><span class='meta'>Outlet 6 &middot; Left &middot; Oct 02, 05:12 UTC</span></li>
-<li><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a> <span class='move'>&#9660;3</span><br><span class='meta'>Outlet 8 &middot; Center &middot; Oct 02, 08:34 UTC</span></li>
-<li><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a> <span class='move'>&#9660;1</span><br><span class='meta'>Outlet 11 &middot; Unrated &middot; Oct 03, 07:10 UTC</span></li>
-<li><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a> <span class='move'>&#9660;7</span><br><span class='meta'>Outlet 5 &middot; Unrated &middot; Oct 02, 23:09 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Newest first</h4><ol>
-<li><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a><br><span class='meta'>Outlet 12 &middot; Left &middot; Oct 03, 22:34 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a><br><span class='meta'>Outlet 11 &middot; Unrated &middot; Oct 03, 07:10 UTC</span></li>
-<li><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a><br><span class='meta'>Outlet 5 &middot; Unrated &middot; Oct 02, 23:09 UTC</span></li>
-<li><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a><br><span class='meta'>Outlet 4 &middot; Right &middot; Oct 02, 17:44 UTC</span></li>
-<li><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a><br><span class='meta'>Outlet 10 &middot; Right &middot; Oct 02, 16:28 UTC</span></li>
-<li><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a><br><span class='meta'>Outlet 8 &middot; Center &middot; Oct 02, 08:34 UTC</span></li>
-<li><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a><br><span class='meta'>Outlet 6 &middot; Left &middot; Oct 02, 05:12 UTC</span></li>
-<li><a href='https://outlet9.example.com/story9'>Economy &amp; Jobs: update 3 on new developments</a><br><span class='meta'>Outlet 9 &middot; Lean Right &middot; Oct 01, 19:17 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Utility sorted</h4><ol>
-<li><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a><br><span class='meta'>Outlet 12 &middot; Left &middot; Oct 03, 22:34 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a><br><span class='meta'>Outlet 11 &middot; Unrated &middot; Oct 03, 07:10 UTC</span></li>
-<li><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a><br><span class='meta'>Outlet 5 &middot; Unrated &middot; Oct 02, 23:09 UTC</span></li>
-<li><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a><br><span class='meta'>Outlet 4 &middot; Right &middot; Oct 02, 17:44 UTC</span></li>
-<li><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a><br><span class='meta'>Outlet 10 &middot; Right &middot; Oct 02, 16:28 UTC</span></li>
-<li><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a><br><span class='meta'>Outlet 8 &middot; Center &middot; Oct 02, 08:34 UTC</span></li>
-<li><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a><br><span class='meta'>Outlet 6 &middot; Left &middot; Oct 02, 05:12 UTC</span></li>
-<li><a href='https://outlet9.example.com/story9'>Economy &amp; Jobs: update 3 on new developments</a><br><span class='meta'>Outlet 9 &middot; Lean Right &middot; Oct 01, 19:17 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Label balance</h4><ol>
-<li><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a><br><span class='meta'>Outlet 6 &middot; Left &middot; Oct 02, 05:12 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a><br><span class='meta'>Outlet 4 &middot; Right &middot; Oct 02, 17:44 UTC</span></li>
-<li><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a><br><span class='meta'>Outlet 12 &middot; Left &middot; Oct 03, 22:34 UTC</span></li>
-<li><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a><br><span class='meta'>Outlet 8 &middot; Center &middot; Oct 02, 08:34 UTC</span></li>
-<li><a href='https://outlet9.example.com/story9'>Economy &amp; Jobs: update 3 on new developments</a><br><span class='meta'>Outlet 9 &middot; Lean Right &middot; Oct 01, 19:17 UTC</span></li>
-<li><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a><br><span class='meta'>Outlet 10 &middot; Right &middot; Oct 02, 16:28 UTC</span></li>
-<li><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a><br><span class='meta'>Outlet 5 &middot; Unrated &middot; Oct 02, 23:09 UTC</span></li>
-<li><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a><br><span class='meta'>Outlet 11 &middot; Unrated &middot; Oct 03, 07:10 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-</ol></div>
+<div class='ordercol'><h4>Before <span class='pilltag'>BEFORE</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet1.example.com/story1'>Government &amp; Politics: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 1</span><span class='chip l-lleft'>Lean Left</span><span class='chip major'>Major story</span><span class='chip when'>Oct 01, 11:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 4</span><span class='chip l-right'>Right</span><span class='chip major'>Major story</span><span class='chip when'>Oct 02, 17:44 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 5</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 23:09 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 6</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 05:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 8</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 08:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 10</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 02, 16:28 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 11</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 07:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 12</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 03, 22:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
 </div>
-<p class='note'>Arrows in Ours show how far an article moved versus Before. The Random row in the table is an average over 200 shuffles, so it has no single article list.</p>
-<h3>User 2, Health & Tech</h3>
-<table class='scores'><tr><th>Ordering</th><th>J</th><th>L</th><th>R</th><th>F</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
-<tr><td>Before (ingested order)</td><td>1.475</td><td>0.112</td><td>0.780</td><td>0.583</td><td>1.000</td><td>0.492</td><td>0.974</td></tr>
-<tr><td>Newest first</td><td>1.620</td><td>0.169</td><td>0.780</td><td>0.671</td><td>1.000</td><td>0.542</td><td>0.993</td></tr>
-<tr><td>Utility sorted</td><td>1.639</td><td>0.169</td><td>0.780</td><td>0.690</td><td>1.000</td><td>0.538</td><td>1.000</td></tr>
-<tr><td>Label balance</td><td>1.491</td><td>0.128</td><td>0.780</td><td>0.583</td><td>1.000</td><td>0.485</td><td>0.971</td></tr>
-<tr><td>Random (average of 200)</td><td>1.378</td><td>0.134</td><td>0.780</td><td>0.464</td><td>1.000</td><td>0.442</td><td>0.938</td></tr>
-<tr class="ours"><td>Swap repair (ours)</td><td>1.132</td><td>0.089</td><td>0.780</td><td>0.263</td><td>1.000</td><td>0.423</td><td>0.927</td></tr>
-</table>
+<div class='ordercol hl'><h4>Ours <span class='pilltag'>OURS</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span><span class='move up'>&#9650; 9</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 10</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 02, 16:28 UTC</span><span class='move up'>&#9650; 4</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet1.example.com/story1'>Government &amp; Politics: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 1</span><span class='chip l-lleft'>Lean Left</span><span class='chip major'>Major story</span><span class='chip when'>Oct 01, 11:31 UTC</span><span class='move dn'>&#9660; 3</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 6</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 05:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 12</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 03, 22:34 UTC</span><span class='move up'>&#9650; 3</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 4</span><span class='chip l-right'>Right</span><span class='chip major'>Major story</span><span class='chip when'>Oct 02, 17:44 UTC</span><span class='move dn'>&#9660; 4</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 11</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 07:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 8</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 08:34 UTC</span><span class='move dn'>&#9660; 3</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 5</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 23:09 UTC</span><span class='move dn'>&#9660; 6</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Newest first </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 12</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 03, 22:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 11</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 07:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 5</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 23:09 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 4</span><span class='chip l-right'>Right</span><span class='chip major'>Major story</span><span class='chip when'>Oct 02, 17:44 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 10</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 02, 16:28 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 8</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 08:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 6</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 05:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet1.example.com/story1'>Government &amp; Politics: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 1</span><span class='chip l-lleft'>Lean Left</span><span class='chip major'>Major story</span><span class='chip when'>Oct 01, 11:31 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Utility sorted </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 12</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 03, 22:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 11</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 07:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 5</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 23:09 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 4</span><span class='chip l-right'>Right</span><span class='chip major'>Major story</span><span class='chip when'>Oct 02, 17:44 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 10</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 02, 16:28 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet1.example.com/story1'>Government &amp; Politics: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 1</span><span class='chip l-lleft'>Lean Left</span><span class='chip major'>Major story</span><span class='chip when'>Oct 01, 11:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 8</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 08:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 6</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 05:12 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Label balance </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet1.example.com/story1'>Government &amp; Politics: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 1</span><span class='chip l-lleft'>Lean Left</span><span class='chip major'>Major story</span><span class='chip when'>Oct 01, 11:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet4.example.com/story4'>Government &amp; Politics: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 4</span><span class='chip l-right'>Right</span><span class='chip major'>Major story</span><span class='chip when'>Oct 02, 17:44 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet6.example.com/story6'>Government &amp; Politics: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 6</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 05:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet8.example.com/story8'>Economy &amp; Jobs: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 8</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 08:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet10.example.com/story10'>Economy &amp; Jobs: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 10</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 02, 16:28 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet12.example.com/story12'>Economy &amp; Jobs: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 12</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 03, 22:34 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet5.example.com/story5'>Government &amp; Politics: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 5</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 23:09 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet11.example.com/story11'>Economy &amp; Jobs: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 11</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 07:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+</div>
+</div>
+</div>
+<div class='usercard'><h3>User 2 · Health & Tech</h3>
+<div class='twrap'><table class='scores'><tr><th>Ordering</th><th>Objective J</th><th>Lean imbalance</th><th>Claim repetition</th><th>Frame concentration</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
+<tr><td>Before</td><td>1.484</td><td>0.121</td><td>0.780</td><td>0.583</td><td>1.000</td><td>0.541</td><td>0.976</td></tr>
+<tr><td>Newest first</td><td>1.332</td><td>0.164</td><td>0.780</td><td>0.389</td><td>1.000</td><td>0.609</td><td>0.948</td></tr>
+<tr><td>Utility sorted</td><td>1.603</td><td>0.133</td><td>0.780</td><td>0.690</td><td>1.000</td><td>0.583</td><td>1.000</td></tr>
+<tr><td>Label balance</td><td>1.491</td><td>0.128</td><td>0.780</td><td>0.583</td><td>1.000</td><td>0.533</td><td>0.970</td></tr>
+<tr><td>Random (avg of 200)</td><td>1.341</td><td>0.134</td><td>0.780</td><td>0.428</td><td>1.000</td><td>0.512</td><td>0.938</td></tr>
+<tr class="ours"><td>Ours</td><td>1.132</td><td>0.089</td><td>0.780</td><td>0.263</td><td>1.000</td><td>0.495</td><td>0.922</td></tr>
+</table></div>
 <div class='orders'>
-<div class='ordercol hl'><h4>Before (ingested order)</h4><ol>
-<li><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a><br><span class='meta'>Outlet 13 &middot; Lean Left &middot; Oct 03, 21:10 UTC</span></li>
-<li><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a><br><span class='meta'>Outlet 14 &middot; Center &middot; Oct 02, 03:48 UTC</span></li>
-<li><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a><br><span class='meta'>Outlet 15 &middot; Lean Right &middot; Oct 02, 16:30 UTC</span></li>
-<li><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a><br><span class='meta'>Outlet 16 &middot; Right &middot; Oct 03, 23:12 UTC</span></li>
-<li><a href='https://outlet17.example.com/story17'>Health: update 5 on new developments</a><br><span class='meta'>Outlet 17 &middot; Unrated &middot; Oct 01, 16:25 UTC</span></li>
-<li><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a><br><span class='meta'>Outlet 18 &middot; Left &middot; Oct 02, 17:31 UTC</span></li>
-<li><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a><br><span class='meta'>Outlet 19 &middot; Lean Left &middot; Oct 03, 15:04 UTC</span></li>
-<li><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a><br><span class='meta'>Outlet 20 &middot; Center &middot; Oct 02, 00:25 UTC</span></li>
-<li><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a><br><span class='meta'>Outlet 23 &middot; Unrated &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a><br><span class='meta'>Outlet 24 &middot; Left &middot; Oct 02, 17:03 UTC</span></li>
-</ol></div>
-<div class='ordercol hl'><h4>Swap repair (ours)</h4><ol>
-<li><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a> <span class='move'>&#9650;1</span><br><span class='meta'>Outlet 14 &middot; Center &middot; Oct 02, 03:48 UTC</span></li>
-<li><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a> <span class='move'>&#9650;7</span><br><span class='meta'>Outlet 23 &middot; Unrated &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a> <span class='move'>&#9650;7</span><br><span class='meta'>Outlet 24 &middot; Left &middot; Oct 02, 17:03 UTC</span></li>
-<li><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a> <span class='move'>&#9660;3</span><br><span class='meta'>Outlet 13 &middot; Lean Left &middot; Oct 03, 21:10 UTC</span></li>
-<li><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a> <span class='move'>&#9660;1</span><br><span class='meta'>Outlet 16 &middot; Right &middot; Oct 03, 23:12 UTC</span></li>
-<li><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a> <span class='move'>&#9650;1</span><br><span class='meta'>Outlet 19 &middot; Lean Left &middot; Oct 03, 15:04 UTC</span></li>
-<li><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a> <span class='move'>&#9660;4</span><br><span class='meta'>Outlet 15 &middot; Lean Right &middot; Oct 02, 16:30 UTC</span></li>
-<li><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a> <span class='move'>&#9660;2</span><br><span class='meta'>Outlet 18 &middot; Left &middot; Oct 02, 17:31 UTC</span></li>
-<li><a href='https://outlet17.example.com/story17'>Health: update 5 on new developments</a> <span class='move'>&#9660;4</span><br><span class='meta'>Outlet 17 &middot; Unrated &middot; Oct 01, 16:25 UTC</span></li>
-<li><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a> <span class='move'>&#9660;2</span><br><span class='meta'>Outlet 20 &middot; Center &middot; Oct 02, 00:25 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Newest first</h4><ol>
-<li><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a><br><span class='meta'>Outlet 16 &middot; Right &middot; Oct 03, 23:12 UTC</span></li>
-<li><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a><br><span class='meta'>Outlet 13 &middot; Lean Left &middot; Oct 03, 21:10 UTC</span></li>
-<li><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a><br><span class='meta'>Outlet 19 &middot; Lean Left &middot; Oct 03, 15:04 UTC</span></li>
-<li><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a><br><span class='meta'>Outlet 18 &middot; Left &middot; Oct 02, 17:31 UTC</span></li>
-<li><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a><br><span class='meta'>Outlet 24 &middot; Left &middot; Oct 02, 17:03 UTC</span></li>
-<li><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a><br><span class='meta'>Outlet 15 &middot; Lean Right &middot; Oct 02, 16:30 UTC</span></li>
-<li><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a><br><span class='meta'>Outlet 23 &middot; Unrated &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a><br><span class='meta'>Outlet 14 &middot; Center &middot; Oct 02, 03:48 UTC</span></li>
-<li><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a><br><span class='meta'>Outlet 20 &middot; Center &middot; Oct 02, 00:25 UTC</span></li>
-<li><a href='https://outlet17.example.com/story17'>Health: update 5 on new developments</a><br><span class='meta'>Outlet 17 &middot; Unrated &middot; Oct 01, 16:25 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Utility sorted</h4><ol>
-<li><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a><br><span class='meta'>Outlet 13 &middot; Lean Left &middot; Oct 03, 21:10 UTC</span></li>
-<li><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a><br><span class='meta'>Outlet 16 &middot; Right &middot; Oct 03, 23:12 UTC</span></li>
-<li><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a><br><span class='meta'>Outlet 19 &middot; Lean Left &middot; Oct 03, 15:04 UTC</span></li>
-<li><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a><br><span class='meta'>Outlet 18 &middot; Left &middot; Oct 02, 17:31 UTC</span></li>
-<li><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a><br><span class='meta'>Outlet 23 &middot; Unrated &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a><br><span class='meta'>Outlet 15 &middot; Lean Right &middot; Oct 02, 16:30 UTC</span></li>
-<li><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a><br><span class='meta'>Outlet 24 &middot; Left &middot; Oct 02, 17:03 UTC</span></li>
-<li><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a><br><span class='meta'>Outlet 14 &middot; Center &middot; Oct 02, 03:48 UTC</span></li>
-<li><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a><br><span class='meta'>Outlet 20 &middot; Center &middot; Oct 02, 00:25 UTC</span></li>
-<li><a href='https://outlet17.example.com/story17'>Health: update 5 on new developments</a><br><span class='meta'>Outlet 17 &middot; Unrated &middot; Oct 01, 16:25 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Label balance</h4><ol>
-<li><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a><br><span class='meta'>Outlet 13 &middot; Lean Left &middot; Oct 03, 21:10 UTC</span></li>
-<li><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a><br><span class='meta'>Outlet 14 &middot; Center &middot; Oct 02, 03:48 UTC</span></li>
-<li><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a><br><span class='meta'>Outlet 15 &middot; Lean Right &middot; Oct 02, 16:30 UTC</span></li>
-<li><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a><br><span class='meta'>Outlet 18 &middot; Left &middot; Oct 02, 17:31 UTC</span></li>
-<li><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a><br><span class='meta'>Outlet 20 &middot; Center &middot; Oct 02, 00:25 UTC</span></li>
-<li><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a><br><span class='meta'>Outlet 16 &middot; Right &middot; Oct 03, 23:12 UTC</span></li>
-<li><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a><br><span class='meta'>Outlet 19 &middot; Lean Left &middot; Oct 03, 15:04 UTC</span></li>
-<li><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a><br><span class='meta'>Outlet 24 &middot; Left &middot; Oct 02, 17:03 UTC</span></li>
-<li><a href='https://outlet17.example.com/story17'>Health: update 5 on new developments</a><br><span class='meta'>Outlet 17 &middot; Unrated &middot; Oct 01, 16:25 UTC</span></li>
-<li><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a><br><span class='meta'>Outlet 23 &middot; Unrated &middot; Oct 02, 11:56 UTC</span></li>
-</ol></div>
+<div class='ordercol'><h4>Before <span class='pilltag'>BEFORE</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 13</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 21:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 14</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 03:48 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 15</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 02, 16:30 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 16</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 18</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 19</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 15:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 20</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 00:25 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 23</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 24</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
 </div>
-<p class='note'>Arrows in Ours show how far an article moved versus Before. The Random row in the table is an average over 200 shuffles, so it has no single article list.</p>
-<h3>User 3, Courts & Climate</h3>
-<table class='scores'><tr><th>Ordering</th><th>J</th><th>L</th><th>R</th><th>F</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
-<tr><td>Before (ingested order)</td><td>1.189</td><td>0.107</td><td>0.780</td><td>0.302</td><td>1.000</td><td>0.528</td><td>0.923</td></tr>
-<tr><td>Newest first</td><td>1.210</td><td>0.108</td><td>0.780</td><td>0.323</td><td>1.000</td><td>0.574</td><td>0.993</td></tr>
-<tr><td>Utility sorted</td><td>1.261</td><td>0.130</td><td>0.780</td><td>0.351</td><td>1.000</td><td>0.558</td><td>1.000</td></tr>
-<tr><td>Label balance</td><td>1.278</td><td>0.117</td><td>0.780</td><td>0.381</td><td>1.000</td><td>0.477</td><td>0.918</td></tr>
-<tr><td>Random (average of 200)</td><td>1.275</td><td>0.133</td><td>0.780</td><td>0.362</td><td>1.000</td><td>0.476</td><td>0.935</td></tr>
-<tr class="ours"><td>Swap repair (ours)</td><td>1.084</td><td>0.099</td><td>0.780</td><td>0.205</td><td>1.000</td><td>0.547</td><td>0.937</td></tr>
-</table>
+<div class='ordercol hl'><h4>Ours <span class='pilltag'>OURS</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 14</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 03:48 UTC</span><span class='move up'>&#9650; 1</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 24</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:03 UTC</span><span class='move up'>&#9650; 7</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span><span class='move up'>&#9650; 7</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 13</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 21:10 UTC</span><span class='move dn'>&#9660; 3</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 16</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:12 UTC</span><span class='move dn'>&#9660; 1</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 19</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 15:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 23</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 11:56 UTC</span><span class='move up'>&#9650; 1</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 15</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 02, 16:30 UTC</span><span class='move dn'>&#9660; 5</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 18</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:31 UTC</span><span class='move dn'>&#9660; 4</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 20</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 00:25 UTC</span><span class='move dn'>&#9660; 3</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Newest first </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 16</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 13</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 21:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 19</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 15:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 18</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 24</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 15</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 02, 16:30 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 23</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 14</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 03:48 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 20</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 00:25 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Utility sorted </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 13</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 21:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 16</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 19</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 15:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 18</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 15</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 02, 16:30 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 23</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 24</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 14</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 03:48 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 20</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 00:25 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Label balance </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet13.example.com/story13'>Health: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 13</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 21:10 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet14.example.com/story14'>Health: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 14</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 03:48 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet15.example.com/story15'>Health: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 15</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 02, 16:30 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet18.example.com/story18'>Health: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 18</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:31 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet20.example.com/story20'>Technology: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 20</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 00:25 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet16.example.com/story16'>Health: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 16</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:12 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet19.example.com/story19'>Technology: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 19</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 03, 15:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet24.example.com/story24'>Technology: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 24</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 17:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet23.example.com/story23'>Technology: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 23</span><span class='chip '>Unrated</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+</div>
+</div>
+</div>
+<div class='usercard'><h3>User 3 · Courts & Climate</h3>
+<div class='twrap'><table class='scores'><tr><th>Ordering</th><th>Objective J</th><th>Lean imbalance</th><th>Claim repetition</th><th>Frame concentration</th><th>Top-3 coverage</th><th>Freshness</th><th>Utility kept</th></tr>
+<tr><td>Before</td><td>1.189</td><td>0.107</td><td>0.780</td><td>0.302</td><td>1.000</td><td>0.528</td><td>0.949</td></tr>
+<tr><td>Newest first</td><td>1.210</td><td>0.108</td><td>0.780</td><td>0.323</td><td>1.000</td><td>0.574</td><td>0.999</td></tr>
+<tr><td>Utility sorted</td><td>1.259</td><td>0.127</td><td>0.780</td><td>0.351</td><td>1.000</td><td>0.569</td><td>1.000</td></tr>
+<tr><td>Label balance</td><td>1.278</td><td>0.117</td><td>0.780</td><td>0.381</td><td>1.000</td><td>0.477</td><td>0.930</td></tr>
+<tr><td>Random (avg of 200)</td><td>1.277</td><td>0.134</td><td>0.780</td><td>0.363</td><td>1.000</td><td>0.476</td><td>0.939</td></tr>
+<tr class="ours"><td>Ours</td><td>1.084</td><td>0.099</td><td>0.780</td><td>0.205</td><td>1.000</td><td>0.535</td><td>0.953</td></tr>
+</table></div>
 <div class='orders'>
-<div class='ordercol hl'><h4>Before (ingested order)</h4><ol>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a><br><span class='meta'>Outlet 28 &middot; Right &middot; Oct 03, 03:04 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a><br><span class='meta'>Outlet 30 &middot; Left &middot; Oct 02, 19:57 UTC</span></li>
-<li><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a><br><span class='meta'>Outlet 31 &middot; Lean Left &middot; Oct 02, 03:22 UTC</span></li>
-<li><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a><br><span class='meta'>Outlet 32 &middot; Center &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a><br><span class='meta'>Outlet 33 &middot; Lean Right &middot; Oct 03, 08:03 UTC</span></li>
-<li><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a><br><span class='meta'>Outlet 34 &middot; Right &middot; Oct 03, 23:32 UTC</span></li>
-<li><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a><br><span class='meta'>Outlet 35 &middot; Unrated &middot; Oct 01, 15:17 UTC</span></li>
-<li><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a><br><span class='meta'>Outlet 36 &middot; Left &middot; Oct 01, 17:52 UTC</span></li>
-</ol></div>
-<div class='ordercol hl'><h4>Swap repair (ours)</h4><ol>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a> <span class='move'>&#9650;1</span><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a> <span class='move'>&#9650;4</span><br><span class='meta'>Outlet 33 &middot; Lean Right &middot; Oct 03, 08:03 UTC</span></li>
-<li><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a> <span class='move'>&#9660;2</span><br><span class='meta'>Outlet 28 &middot; Right &middot; Oct 03, 03:04 UTC</span></li>
-<li><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a> <span class='move'>&#9660;1</span><br><span class='meta'>Outlet 30 &middot; Left &middot; Oct 02, 19:57 UTC</span></li>
-<li><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a> <span class='move'>&#9650;2</span><br><span class='meta'>Outlet 34 &middot; Right &middot; Oct 03, 23:32 UTC</span></li>
-<li><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a> <span class='move'>&#9650;3</span><br><span class='meta'>Outlet 36 &middot; Left &middot; Oct 01, 17:52 UTC</span></li>
-<li><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a> <span class='move'>&#9660;3</span><br><span class='meta'>Outlet 31 &middot; Lean Left &middot; Oct 02, 03:22 UTC</span></li>
-<li><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a><br><span class='meta'>Outlet 35 &middot; Unrated &middot; Oct 01, 15:17 UTC</span></li>
-<li><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a> <span class='move'>&#9660;4</span><br><span class='meta'>Outlet 32 &middot; Center &middot; Oct 02, 11:56 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Newest first</h4><ol>
-<li><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a><br><span class='meta'>Outlet 34 &middot; Right &middot; Oct 03, 23:32 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a><br><span class='meta'>Outlet 33 &middot; Lean Right &middot; Oct 03, 08:03 UTC</span></li>
-<li><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a><br><span class='meta'>Outlet 28 &middot; Right &middot; Oct 03, 03:04 UTC</span></li>
-<li><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a><br><span class='meta'>Outlet 30 &middot; Left &middot; Oct 02, 19:57 UTC</span></li>
-<li><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a><br><span class='meta'>Outlet 32 &middot; Center &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a><br><span class='meta'>Outlet 31 &middot; Lean Left &middot; Oct 02, 03:22 UTC</span></li>
-<li><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a><br><span class='meta'>Outlet 36 &middot; Left &middot; Oct 01, 17:52 UTC</span></li>
-<li><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a><br><span class='meta'>Outlet 35 &middot; Unrated &middot; Oct 01, 15:17 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Utility sorted</h4><ol>
-<li><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a><br><span class='meta'>Outlet 34 &middot; Right &middot; Oct 03, 23:32 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a><br><span class='meta'>Outlet 33 &middot; Lean Right &middot; Oct 03, 08:03 UTC</span></li>
-<li><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a><br><span class='meta'>Outlet 28 &middot; Right &middot; Oct 03, 03:04 UTC</span></li>
-<li><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a><br><span class='meta'>Outlet 30 &middot; Left &middot; Oct 02, 19:57 UTC</span></li>
-<li><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a><br><span class='meta'>Outlet 32 &middot; Center &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a><br><span class='meta'>Outlet 36 &middot; Left &middot; Oct 01, 17:52 UTC</span></li>
-<li><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a><br><span class='meta'>Outlet 31 &middot; Lean Left &middot; Oct 02, 03:22 UTC</span></li>
-<li><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a><br><span class='meta'>Outlet 35 &middot; Unrated &middot; Oct 01, 15:17 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-</ol></div>
-<div class='ordercol'><h4>Label balance</h4><ol>
-<li><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a><br><span class='meta'>Outlet 30 &middot; Left &middot; Oct 02, 19:57 UTC</span></li>
-<li><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a><br><span class='meta'>Outlet 2 &middot; Center &middot; Oct 03, 18:16 UTC</span></li>
-<li><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a><br><span class='meta'>Outlet 28 &middot; Right &middot; Oct 03, 03:04 UTC</span></li>
-<li><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a><br><span class='meta'>Outlet 31 &middot; Lean Left &middot; Oct 02, 03:22 UTC</span></li>
-<li><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a><br><span class='meta'>Outlet 32 &middot; Center &middot; Oct 02, 11:56 UTC</span></li>
-<li><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a><br><span class='meta'>Outlet 33 &middot; Lean Right &middot; Oct 03, 08:03 UTC</span></li>
-<li><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a><br><span class='meta'>Outlet 36 &middot; Left &middot; Oct 01, 17:52 UTC</span></li>
-<li><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a><br><span class='meta'>Outlet 34 &middot; Right &middot; Oct 03, 23:32 UTC</span></li>
-<li><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a><br><span class='meta'>Outlet 29 &middot; Unrated &middot; Oct 03, 19:24 UTC</span></li>
-<li><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a><br><span class='meta'>Outlet 35 &middot; Unrated &middot; Oct 01, 15:17 UTC</span></li>
-</ol></div>
+<div class='ordercol'><h4>Before <span class='pilltag'>BEFORE</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 28</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 03:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 30</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 19:57 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 31</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 02, 03:22 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 32</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 33</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 03, 08:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 35</span><span class='chip '>Unrated</span><span class='chip when'>Oct 01, 15:17 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 36</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 01, 17:52 UTC</span></div></div></div>
 </div>
-<p class='note'>Arrows in Ours show how far an article moved versus Before. The Random row in the table is an average over 200 shuffles, so it has no single article list.</p>
+<div class='ordercol hl'><h4>Ours <span class='pilltag'>OURS</span></h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span><span class='move up'>&#9650; 1</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 31</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 02, 03:22 UTC</span><span class='move up'>&#9650; 2</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 30</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 19:57 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span><span class='move up'>&#9650; 3</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 36</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 01, 17:52 UTC</span><span class='move up'>&#9650; 4</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 33</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 03, 08:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 28</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 03:04 UTC</span><span class='move dn'>&#9660; 6</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 35</span><span class='chip '>Unrated</span><span class='chip when'>Oct 01, 15:17 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 32</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 11:56 UTC</span><span class='move dn'>&#9660; 4</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Newest first </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 33</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 03, 08:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 28</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 03:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 30</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 19:57 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 32</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 31</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 02, 03:22 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 36</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 01, 17:52 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 35</span><span class='chip '>Unrated</span><span class='chip when'>Oct 01, 15:17 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Utility sorted </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 33</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 03, 08:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 28</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 03:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 30</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 19:57 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 32</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 31</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 02, 03:22 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 36</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 01, 17:52 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 35</span><span class='chip '>Unrated</span><span class='chip when'>Oct 01, 15:17 UTC</span></div></div></div>
+</div>
+<div class='ordercol'><h4>Label balance </h4>
+<div class='art'><span class='rank'>1</span><div><div class='t'><a href='https://outlet30.example.com/story30'>Immigration &amp; Courts: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 30</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 02, 19:57 UTC</span></div></div></div>
+<div class='art'><span class='rank'>2</span><div><div class='t'><a href='https://outlet2.example.com/story2'>Government &amp; Politics: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 2</span><span class='chip l-center'>Center</span><span class='chip major'>Major story</span><span class='chip when'>Oct 03, 18:16 UTC</span></div></div></div>
+<div class='art'><span class='rank'>3</span><div><div class='t'><a href='https://outlet28.example.com/story28'>Immigration &amp; Courts: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 28</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 03:04 UTC</span></div></div></div>
+<div class='art'><span class='rank'>4</span><div><div class='t'><a href='https://outlet31.example.com/story31'>Climate &amp; Energy: update 1 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 31</span><span class='chip l-lleft'>Lean Left</span><span class='chip when'>Oct 02, 03:22 UTC</span></div></div></div>
+<div class='art'><span class='rank'>5</span><div><div class='t'><a href='https://outlet32.example.com/story32'>Climate &amp; Energy: update 2 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 32</span><span class='chip l-center'>Center</span><span class='chip when'>Oct 02, 11:56 UTC</span></div></div></div>
+<div class='art'><span class='rank'>6</span><div><div class='t'><a href='https://outlet33.example.com/story33'>Climate &amp; Energy: update 3 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 33</span><span class='chip l-lright'>Lean Right</span><span class='chip when'>Oct 03, 08:03 UTC</span></div></div></div>
+<div class='art'><span class='rank'>7</span><div><div class='t'><a href='https://outlet36.example.com/story36'>Climate &amp; Energy: update 6 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 36</span><span class='chip l-left'>Left</span><span class='chip when'>Oct 01, 17:52 UTC</span></div></div></div>
+<div class='art'><span class='rank'>8</span><div><div class='t'><a href='https://outlet34.example.com/story34'>Climate &amp; Energy: update 4 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 34</span><span class='chip l-right'>Right</span><span class='chip when'>Oct 03, 23:32 UTC</span></div></div></div>
+<div class='art'><span class='rank'>9</span><div><div class='t'><a href='https://outlet29.example.com/story29'>Immigration &amp; Courts: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 29</span><span class='chip '>Unrated</span><span class='chip when'>Oct 03, 19:24 UTC</span></div></div></div>
+<div class='art'><span class='rank'>10</span><div><div class='t'><a href='https://outlet35.example.com/story35'>Climate &amp; Energy: update 5 on new developments</a></div><div class='meta'><span class='chip src'>Outlet 35</span><span class='chip '>Unrated</span><span class='chip when'>Oct 01, 15:17 UTC</span></div></div></div>
+</div>
+</div>
+</div>
 </section>
-</body></html>
+<div class='labels'><b>Labels.</b> Labels are source level first: each outlet carries its published AllSides rating (Left, Lean Left, Center, Lean Right, Right), matched by domain, with Unrated when an outlet has no rating. At article level, every article's own loaded language is scored from its text, and that score weights how strongly its outlet's label counts in the lean imbalance, so straight reporting counts less than loaded writing from the same outlet.</div>
+<p class='note' style='margin-top:14px'>Code: <a href='https://github.com/avikabra/parityeq-news'>github.com/avikabra/parityeq-news</a></p>
+</div></body></html>

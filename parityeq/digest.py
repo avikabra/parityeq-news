@@ -21,9 +21,54 @@ def fresh_from_age(age_hours):
     return float(2.0 ** (-max(age_hours, 0.0) / C.FRESH_HALF_LIFE_HOURS))
 
 
-def utility(topic_fit_u, fresh):
-    """U_u(a) = topic_fit_u(a) * (0.5 + 0.5 * fresh(a))."""
-    return topic_fit_u * (0.5 + 0.5 * fresh)
+def utility(topic_fit_u, fresh, importance=0.0):
+    """U_u(a) = (0.7 * topic_fit_u(a) + 0.3 * importance(a)) * (0.5 + 0.5 * fresh(a)).
+
+    Importance is user-independent, so a major story reaches every reader's
+    digest even when it sits outside their personalisation."""
+    return (C.PERSONAL_WEIGHT * topic_fit_u + C.IMPORTANCE_WEIGHT * importance) * (0.5 + 0.5 * fresh)
+
+
+def article_importance(titles, ranks):
+    """importance(a) in [0,1], the same for every user.
+
+    Two signals, averaged per config: pickup = how many pool articles carry the
+    same story (near-identical headlines, TF-IDF cosine >= 0.75, log-scaled);
+    prominence = the article's GDELT rank within its (day, topic) pull,
+    1/log2(rank + 1) so rank 1 = 1.0 and rank 15 = 0.25."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    n = len(titles)
+    if n == 0:
+        return np.zeros(0)
+    ranks = np.maximum(np.asarray(ranks, dtype=float), 1.0)
+    prominence = 1.0 / np.log2(ranks + 1.0)
+    pickup = np.zeros(n)
+    if n > 1:
+        try:
+            X = TfidfVectorizer(lowercase=True, ngram_range=(1, 2)).fit_transform(list(titles))
+            sim = (X @ X.T).toarray()
+            parent = list(range(n))
+
+            def find(x):
+                while parent[x] != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if sim[i, j] >= 0.75:
+                        parent[find(i)] = find(j)
+            sizes = {}
+            for i in range(n):
+                sizes[find(i)] = sizes.get(find(i), 0) + 1
+            biggest = max(sizes.values())
+            if biggest > 1:
+                pickup = np.array([np.log1p(sizes[find(i)]) / np.log1p(biggest) for i in range(n)])
+        except ValueError:
+            pickup = np.zeros(n)
+    w = C.IMPORTANCE_PICKUP_SHARE
+    return np.clip(w * pickup + (1 - w) * prominence, 0.0, 1.0)
 
 
 def prepare_pool(articles, digest_time_epoch):
@@ -52,6 +97,13 @@ def prepare_pool(articles, digest_time_epoch):
     topic_rows = [scoring.topic_shares(t, x) for t, x in zip(articles["title"], articles["text"])]
     articles["topic_shares"] = topic_rows
     articles["main_topic"] = [max(r, key=r.get) if sum(r.values()) > 0 else "" for r in topic_rows]
+
+    # User-independent importance (pickup across outlets + GDELT prominence).
+    if "gdelt_rank" in articles.columns and articles["gdelt_rank"].notna().any():
+        ranks = articles["gdelt_rank"].fillna(250).values
+    else:
+        ranks = np.argsort(np.argsort(articles["ingest_rank"].values)) + 1
+    articles["importance"] = article_importance(articles["title"].tolist(), ranks)
     return articles
 
 
@@ -65,7 +117,8 @@ def build_user_digest(articles, user, digest_size=None):
     digest_size = digest_size or C.DIGEST_SIZE
     aff = user["affinity"]
     fits = np.array([scoring.topic_fit_for_user(s, aff) for s in articles["topic_shares"]])
-    utils = np.array([utility(f, fr) for f, fr in zip(fits, articles["fresh"])])
+    imps = articles["importance"].values if "importance" in articles.columns else np.zeros(len(articles))
+    utils = np.array([utility(f, fr, i) for f, fr, i in zip(fits, articles["fresh"], imps)])
     articles = articles.copy()
     articles["topic_fit_u"] = fits
     articles["utility_u"] = utils
@@ -90,6 +143,9 @@ def build_user_digest(articles, user, digest_size=None):
     frames = np.array([[r[f] for f in scoring.FRAMES] for r in digest["frame_shares"]])
     pool = {
         "lean": np.array([scoring.LEAN_LABELS.index(l) for l in digest["lean"]]),
+        # Article-level lean input: how loaded this article's own language is (0..1).
+        # It weights how strongly the article's (source-level) label counts in L.
+        "loaded": np.clip(digest["loaded_language"].values, 0.0, 1.0),
         "rel": digest["utility_u"].values,
         "claims": has,
         "weight": weight,

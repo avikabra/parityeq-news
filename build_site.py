@@ -6,6 +6,8 @@
 # every ordering AND the ordering itself, article by article: the specific
 # headlines in the exact slots each ordering puts them in. Before and Ours are
 # shown first and highlighted; the baselines follow with their own article lists.
+# Design: simple, sleek, rounded. White cards on a soft grey page, pill chips
+# for lean labels, circular rank badges, one amber accent reserved for Ours.
 
 import csv
 import html
@@ -17,17 +19,88 @@ RESULTS = HERE / "results"
 SITE = HERE / "site"
 
 LABELS = {
-    "synthetic": ("Pipeline demo (synthetic pool)", "Fake articles generated to check the code end to end. Not findings."),
-    "window_A": ("Window A: Oct 1-3, 2026 (live)", "Live GDELT ingestion. Pool target: 500 articles per day, minimum 5 per topic per day, each (day, topic) pulled once and cached."),
-    "window_B": ("Window B: Oct 10-12, 2026 (live)", "Live GDELT ingestion. Pool target: 500 articles per day, minimum 5 per topic per day, each (day, topic) pulled once and cached."),
+    "synthetic": ("Demo · synthetic data", "Before: pool order, untouched."),
+    "window_A": ("Window A · Oct 1–3, 2026 · Live (GDELT)", "Before: GDELT's own order (HybridRel relevance), untouched."),
+    "window_B": ("Window B · Oct 10–12, 2026 · Live (GDELT)", "Before: GDELT's own order (HybridRel relevance), untouched."),
 }
-USERS = {1: "User 1, Policy & Economy", 2: "User 2, Health & Tech", 3: "User 3, Courts & Climate"}
-SCORE_COLS = [("ordering", "Ordering"), ("objective_J", "J"), ("lean_imbalance", "L"),
-              ("repetition_all_slots", "R"), ("frame_concentration", "F"),
+USERS = {1: "User 1 · Policy & Economy", 2: "User 2 · Health & Tech", 3: "User 3 · Courts & Climate"}
+SCORE_COLS = [("ordering", "Ordering"), ("objective_J", "Objective J"),
+              ("lean_imbalance", "Lean imbalance"), ("repetition_all_slots", "Claim repetition"),
+              ("frame_concentration", "Frame concentration"),
               ("top3_claim_coverage", "Top-3 coverage"), ("freshness", "Freshness"),
               ("relevance_kept", "Utility kept")]
+LABELS_NOTE = ("Labels are source level first: each outlet carries its published AllSides rating "
+               "(Left, Lean Left, Center, Lean Right, Right), matched by domain, with Unrated when "
+               "an outlet has no rating. At article level, every article's own loaded language is "
+               "scored from its text, and that score weights how strongly its outlet's label counts "
+               "in the lean imbalance, so straight reporting counts less than loaded writing from "
+               "the same outlet.")
 ORDER_SHOW = ["Before (ingested order)", "Swap repair (ours)", "Newest first",
               "Utility sorted", "Label balance"]
+LEAN_CLASS = {"Left": "l-left", "Lean Left": "l-lleft", "Center": "l-center",
+              "Lean Right": "l-lright", "Right": "l-right"}
+
+CSS = """
+:root { --ink:#16181d; --mut:#6b7280; --line:#e7e9ee; --bg:#f3f4f6; --card:#ffffff;
+        --amber:#b8860b; --amber-bg:#fff8e6; --amber-line:#ecd28a; --radius:20px; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+       margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.topbar { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.85); backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--line); }
+.topbar .in { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+.logo { font-weight: 800; letter-spacing: -.02em; font-size: 17px; }
+.logo span { color: var(--amber); }
+.topbar .tag { color: var(--mut); font-size: 13px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 26px 20px 60px; }
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 28px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.05); }
+.hero h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+.hero .sub { color: var(--mut); font-size: 14px; margin-bottom: 12px; }
+.hero p { font-size: 14.5px; line-height: 1.55; margin: 8px 0; max-width: 880px; }
+a { color: #14509e; text-decoration: none; } a:hover { text-decoration: underline; }
+section.src { margin-top: 34px; }
+section.src > h2 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
+.note { color: var(--mut); font-size: 13px; margin: 2px 0; }
+.usercard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 22px 24px; margin-top: 18px;
+            box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.05); }
+.usercard h3 { font-size: 17px; margin: 0 0 12px; letter-spacing: -.01em; }
+.twrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+table.scores { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.scores th, table.scores td { padding: 8px 12px; text-align: right; }
+table.scores th { background: #f8f9fb; color: var(--mut); font-weight: 600; font-size: 12px;
+                  text-transform: uppercase; letter-spacing: .04em; }
+table.scores td:first-child, table.scores th:first-child { text-align: left; }
+table.scores tr + tr td { border-top: 1px solid var(--line); }
+table.scores tr.ours td { background: var(--amber-bg); font-weight: 650; }
+.orders { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 10px; }
+.ordercol { flex: 1 0 218px; background: #fbfbfc; border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 6px; }
+.ordercol.hl { background: #fffdf6; border-color: var(--amber-line); box-shadow: 0 0 0 1px var(--amber-line) inset; }
+.ordercol h4 { margin: 0 0 10px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.pilltag { font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 2.5px 8px; border-radius: 999px;
+           background: #eceef1; color: #4b5563; }
+.ordercol.hl .pilltag { background: var(--amber); color: #fff; }
+.art { display: flex; gap: 9px; padding: 8px 0; }
+.art + .art { border-top: 1px solid var(--line); }
+.rank { flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: #eceef1; color: #4b5563;
+        font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ordercol.hl .rank { background: #f3e3ae; color: #7a5b00; }
+.art .t { font-size: 13px; line-height: 1.4; }
+.meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 4px; }
+.chip { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #eceef1; color: #4b5563; }
+.chip.l-left { background: #dbe7ff; color: #1d4ed8; } .chip.l-lleft { background: #e3f0ff; color: #2563eb; }
+.chip.l-center { background: #eceef1; color: #4b5563; }
+.chip.l-lright { background: #ffedd5; color: #c2620a; } .chip.l-right { background: #ffe0d6; color: #c2410c; }
+.chip.src { background: transparent; border: 1px solid var(--line); color: var(--mut); font-weight: 500; }
+.chip.when { background: transparent; color: var(--mut); font-weight: 500; padding-left: 0; }
+.move { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.move.up { background: #e3f6e8; color: #15803d; } .move.dn { background: #fdeaea; color: #b91c1c; }
+.chip.major { background: #16181d; color: #fff; }
+.labels { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 18px 24px; margin-top: 34px; font-size: 13.5px; line-height: 1.55; color: #374151; }
+.labels b { color: var(--ink); }
+"""
 
 
 def esc(s):
@@ -47,7 +120,7 @@ def when(epoch_s):
         ts = float(epoch_s)
     except (TypeError, ValueError):
         return ""
-    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%b %d, %H:%M UTC")
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%b %d, %H:%M")
 
 
 def read_csv(path):
@@ -62,12 +135,22 @@ def user_block(source, user_no):
     if not scores:
         return ""
     url_of = {(d["title"], d["domain"]): d.get("url", "") for d in digest}
-    out = [f"<h3>{USERS[user_no]}</h3>"]
-    out.append("<table class='scores'><tr>" + "".join(f"<th>{n}</th>" for _, n in SCORE_COLS) + "</tr>")
+    imp_of = {}
+    for d in digest:
+        try:
+            imp_of[(d["title"], d["domain"])] = float(d.get("importance") or 0)
+        except ValueError:
+            pass
+    out = [f"<div class='usercard'><h3>{USERS[user_no]}</h3>"]
+    out.append("<div class='twrap'><table class='scores'><tr>" +
+               "".join(f"<th>{n}</th>" for _, n in SCORE_COLS) + "</tr>")
     for r in scores:
         cls = ' class="ours"' if r["ordering"].startswith("Swap repair") else ""
-        out.append(f"<tr{cls}>" + "".join(f"<td>{fmt(r.get(k, ''))}</td>" for k, _ in SCORE_COLS) + "</tr>")
-    out.append("</table>")
+        label = {"Swap repair (ours)": "Ours", "Before (ingested order)": "Before",
+                 "Random (average of 200)": "Random (avg of 200)"}.get(r["ordering"], r["ordering"])
+        cells = [f"<td>{esc(label)}</td>"] + [f"<td>{fmt(r.get(k, ''))}</td>" for k, _ in SCORE_COLS[1:]]
+        out.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
+    out.append("</table></div>")
 
     if orders:
         before_pos = {r["title"] + "|" + r["domain"]: int(r["Before (ingested order)"])
@@ -77,22 +160,32 @@ def user_block(source, user_no):
             if name not in orders[0]:
                 continue
             ranked = sorted(orders, key=lambda r: int(r[name]))
-            hl = " hl" if name.startswith(("Before", "Swap")) else ""
-            out.append(f"<div class='ordercol{hl}'><h4>{esc(name)}</h4><ol>")
+            is_before, is_ours = name.startswith("Before"), name.startswith("Swap")
+            hl = " hl" if is_ours else ""
+            tag = "<span class='pilltag'>OURS</span>" if is_ours else \
+                  ("<span class='pilltag'>BEFORE</span>" if is_before else "")
+            short = {"Before (ingested order)": "Before", "Swap repair (ours)": "Ours"}.get(name, name)
+            out.append(f"<div class='ordercol{hl}'><h4>{esc(short)} {tag}</h4>")
             for i, r in enumerate(ranked, start=1):
                 key = r["title"] + "|" + r["domain"]
                 move = ""
-                if name.startswith("Swap") and key in before_pos and before_pos[key] != i:
+                if is_ours and key in before_pos and before_pos[key] != i:
                     d = before_pos[key] - i
-                    move = f" <span class='move'>{'&#9650;' if d > 0 else '&#9660;'}{abs(d)}</span>"
+                    move = (f"<span class='move up'>&#9650; {d}</span>" if d > 0
+                            else f"<span class='move dn'>&#9660; {-d}</span>")
                 url = url_of.get((r["title"], r["domain"]), "")
                 title = f"<a href='{esc(url)}'>{esc(r['title'])}</a>" if url else esc(r["title"])
-                out.append(f"<li>{title}{move}<br><span class='meta'>{esc(r.get('outlet') or r['domain'])}"
-                           f" &middot; {esc(r.get('lean', ''))} &middot; {when(r.get('seendate_epoch'))}</span></li>")
-            out.append("</ol></div>")
+                lean = r.get("lean", "")
+                chip = f"<span class='chip {LEAN_CLASS.get(lean, '')}'>{esc(lean)}</span>" if lean else ""
+                major = ("<span class='chip major'>Major story</span>"
+                         if imp_of.get((r["title"], r["domain"]), 0) >= 0.7 else "")
+                out.append(
+                    f"<div class='art'><span class='rank'>{i}</span><div><div class='t'>{title}</div>"
+                    f"<div class='meta'><span class='chip src'>{esc(r.get('outlet') or r['domain'])}</span>"
+                    f"{chip}{major}<span class='chip when'>{when(r.get('seendate_epoch'))} UTC</span>{move}</div></div></div>")
+            out.append("</div>")
         out.append("</div>")
-        out.append("<p class='note'>Arrows in Ours show how far an article moved versus Before. "
-                   "The Random row in the table is an average over 200 shuffles, so it has no single article list.</p>")
+    out.append("</div>")
     return "\n".join(out)
 
 
@@ -113,45 +206,29 @@ def main():
             shutil.rmtree(old)
         else:
             old.unlink()
-    parts = ["""<!doctype html>
-<html><head><meta charset="utf-8"><title>ParityEQ News — dashboard</title>
-<style>
-body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 28px auto; max-width: 1240px; padding: 0 16px; color: #1a1a1a; }
-h1 { font-size: 26px; margin-bottom: 4px; } .sub { color: #666; margin-bottom: 16px; }
-table.scores { border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; }
-table.scores th, table.scores td { border: 1px solid #ddd; padding: 5px 9px; text-align: right; }
-table.scores th:first-child, table.scores td:first-child { text-align: left; }
-tr.ours { background: #fdf6e0; font-weight: 600; }
-section { margin-bottom: 40px; } .note { color: #555; font-size: 13px; }
-.orders { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
-.ordercol { flex: 1 0 210px; background: #fafafa; border: 1px solid #e3e3e3; border-radius: 10px; padding: 10px 12px; }
-.ordercol.hl { background: #fffdf4; border-color: #e6d48a; }
-.ordercol h4 { margin: 2px 0 8px; font-size: 14px; }
-.ordercol ol { margin: 0; padding-left: 20px; }
-.ordercol li { font-size: 13px; margin-bottom: 9px; }
-.ordercol .meta { color: #777; font-size: 11.5px; }
-.move { color: #8a6d00; font-weight: 700; }
-a { color: #14509e; text-decoration: none; } a:hover { text-decoration: underline; }
-</style></head><body>
-<h1>ParityEQ News — dashboard</h1>
-<div class="sub">A minimum-bias daily news digest. CPSC 4640 Group 2: Avi Kabra, Snikitha Banda, Thomas Papavramidis.</div>
-<p>For each reader, the digest is one screen of 10 stories for the day. <b>Before</b> is the order the
-articles arrived in, with no intervention. <b>Ours</b> reorders the same 10 articles to minimise
-J = L (lean imbalance) + R (claim repetition) + F (frame concentration in the top slots), subject to a
-utility floor (topic fit &times; freshness, 24h half-life) and a top-3 claim coverage floor. Personalisation
-chooses which stories a reader sees; it never chooses which side of a story they meet first.
-Below, every ordering is shown with the specific articles it puts in each slot.</p>
-<p>Code: <a href="https://github.com/avikabra/parityeq-news">github.com/avikabra/parityeq-news</a></p>
+    parts = [f"""<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParityEQ News — dashboard</title><style>{CSS}</style></head><body>
+<div class="topbar"><div class="in"><div class="logo">Parity<span>EQ</span> News</div>
+<div class="tag">Minimum-bias daily digest</div></div></div>
+<div class="wrap">
+<div class="hero">
+<h1>ParityEQ News</h1>
+<div class="sub">CPSC 4640 · Group 2 · Avi Kabra, Snikitha Banda, Thomas Papavramidis</div>
+</div>
 """]
     for source in ["window_A", "window_B", "synthetic"]:
         if not (RESULTS / source).exists():
             continue
         title, note = LABELS.get(source, (source, ""))
-        parts.append(f"<section><h2>{title}</h2><p class='note'>{note}</p><p class='note'>{pool_line(source)}</p>")
+        parts.append(f"<section class='src'><h2>{title}</h2><p class='note'>{note}</p><p class='note'>{pool_line(source)}</p>")
         for u in (1, 2, 3):
             parts.append(user_block(source, u))
         parts.append("</section>")
-    parts.append("</body></html>")
+    parts.append(f"<div class='labels'><b>Labels.</b> {LABELS_NOTE}</div>")
+    parts.append("<p class='note' style='margin-top:14px'>Code: "
+                 "<a href='https://github.com/avikabra/parityeq-news'>github.com/avikabra/parityeq-news</a></p>")
+    parts.append("</div></body></html>")
     (SITE / "index.html").write_text("\n".join(parts))
     print("dashboard built:", SITE / "index.html")
 

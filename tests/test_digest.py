@@ -62,8 +62,34 @@ def test_freshness_half_life():
 
 
 def test_utility_bounds():
-    assert np.isclose(utility(0.8, 1.0), 0.8)     # brand new keeps full topic fit
-    assert np.isclose(utility(0.8, 0.0), 0.4)     # fully stale keeps half, never zero
+    # U = (0.7 * fit + 0.3 * importance) * (0.5 + 0.5 * fresh)
+    assert np.isclose(utility(0.8, 1.0), 0.56)          # no importance: personal part only
+    assert np.isclose(utility(0.8, 0.0), 0.28)          # fully stale keeps half, never zero
+    assert np.isclose(utility(0.0, 1.0, importance=1.0), 0.30)  # major story, zero personal fit: still surfaces
+    assert utility(0.2, 1.0, importance=0.9) > utility(0.9, 1.0, importance=0.0) * 0.5
+
+
+def test_importance_rewards_pickup_and_prominence():
+    from parityeq.digest import article_importance
+    titles = ["Senate passes the budget bill", "Senate passes the budget bill",
+              "Senate passes the budget bill", "Local bakery wins a prize"]
+    imp = article_importance(titles, ranks=[1, 2, 3, 1])
+    assert imp[0] > imp[3]          # widely picked up + top ranked beats a lone story
+    assert imp[3] > 0               # rank 1 still gives the lone story some prominence
+    assert all(0.0 <= v <= 1.0 for v in imp)
+
+
+def test_lean_imbalance_loaded_weighting():
+    # Article level is real: with labels and order fixed, L changes depending on
+    # WHICH articles carry the loaded language. Uniform loaded values must match
+    # the unweighted metric exactly (weights cancel on both sides).
+    base = small_pool()
+    order = np.array([0, 1, 2, 3])
+    uniform = dict(base, loaded=np.ones(4))
+    assert np.isclose(lean_imbalance(base, order), lean_imbalance(uniform, order))
+    top_loaded = dict(base, loaded=np.array([1.0, 1.0, 0.0, 0.0]))
+    bottom_loaded = dict(base, loaded=np.array([0.0, 0.0, 1.0, 1.0]))
+    assert not np.isclose(lean_imbalance(top_loaded, order), lean_imbalance(bottom_loaded, order))
 
 
 def test_synthetic_digest_improves_J():
@@ -83,3 +109,37 @@ def test_synthetic_digest_improves_J():
         if info["coverage_floor"] is not None:
             assert scores.loc["Swap repair (ours)", "top3_claim_coverage"] >= \
                 info["coverage_floor"] - 1e-9
+
+
+# --- Pool construction (Avi, 2026-10-24: pull once, 500/day, >= 5 per topic) ---
+
+from run_digest import build_day_pool, window_days
+
+
+def _arts(topic, n, base):
+    return [{"url": f"{base}{i}", "title": f"{topic} story {i}", "gdelt_rank": i + 1}
+            for i in range(n)]
+
+
+def test_window_days_splits_three_days():
+    days = window_days(C.WINDOWS["A"])
+    assert [d[2] for d in days] == ["2026-10-01", "2026-10-02", "2026-10-03"]
+    assert days[0][0] == "20261001000000" and days[0][1] == "20261001235959"
+
+
+def test_day_pool_minimum_per_topic_and_cap():
+    by_topic = {"Big": _arts("Big", 600, "b"), "Small": _arts("Small", 8, "s")}
+    pool = build_day_pool(by_topic, pool_size=50, min_per_topic=5)
+    assert len(pool) == 50
+    counts = {}
+    for a in pool:
+        for t in a["found_by_topics"]:
+            counts[t] = counts.get(t, 0) + 1
+    assert counts["Small"] >= 5  # the small topic keeps its guaranteed minimum
+
+
+def test_day_pool_includes_everything_when_below_cap():
+    by_topic = {t: _arts(t, 10, t[0]) for t in ("A", "B", "C")}
+    pool = build_day_pool(by_topic, pool_size=500, min_per_topic=5)
+    assert len(pool) == 30
+    assert all(len(a["found_by_topics"]) >= 1 for a in pool)

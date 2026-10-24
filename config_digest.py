@@ -19,6 +19,15 @@ EMBEDDING_THRESHOLD = 0.75
 
 FRESH_HALF_LIFE_HOURS = 24.0   # fresh(a) = 2^(-age_hours / 24)
 
+# Utility blend (Avi, 2026-10-24): personalisation must not axe important news.
+# U_u(a) = (PERSONAL_WEIGHT * topic_fit_u(a) + IMPORTANCE_WEIGHT * importance(a))
+#          * (0.5 + 0.5 * fresh(a))
+# importance(a) is user-independent: how widely the story was picked up across
+# outlets (same-headline clusters in the pool) + its GDELT prominence (rank).
+PERSONAL_WEIGHT = 0.7
+IMPORTANCE_WEIGHT = 0.3
+IMPORTANCE_PICKUP_SHARE = 0.5   # within importance: cluster pickup vs GDELT rank
+
 # Ingestion windows. Digest time T is the end of the window (23:59 ET on the last day).
 WINDOWS = {
     "A": {"label": "Oct 1-3, 2026", "start": "20261001000000", "end": "20261003235959",
@@ -40,7 +49,12 @@ TOPIC_QUERIES = {
     "Immigration & Courts": "(immigration OR court OR judge OR ruling OR visa OR lawsuit) sourcelang:english",
     "Climate & Energy": "(climate OR emissions OR hurricane OR energy OR solar OR flood) sourcelang:english",
 }
-MAX_PER_TOPIC = 15        # GDELT records kept per topic query (by GDELT rank)
+# Pool construction (Avi, 2026-10-24): articles are pulled ONCE per (day, topic)
+# and cached forever; every run and every user reuses the same pool.
+# Target pool: 500 articles per day, with a guaranteed minimum of 5 per topic per day.
+POOL_PER_DAY = 500
+MIN_PER_TOPIC_PER_DAY = 5
+MAX_RECORDS_PER_QUERY = 250   # GDELT's own per-call cap; one call per (day, topic)
 
 # The 3 sample users. Topic affinity 0..1 only. Political lean is never an input.
 USERS = [
@@ -63,7 +77,7 @@ MIN_WORDS = 150
 DELAY = 1.0
 TIMEOUT = 20
 GDELT_TIMEOUT = 90        # the DOC API is slow on broad multi-day queries; 20s was not enough
-QUERY_PACE_SECONDS = 45   # pause between topic queries; GDELT 429s escalate if you do not
+QUERY_PACE_SECONDS = 120  # pause between topic queries; GDELT 429s escalate if you do not
 USER_AGENT = "Mozilla/5.0 (CPSC 4640 course project; academic research)"
 SEED = 4640
 RANDOM_STARTS = 5
