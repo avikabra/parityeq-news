@@ -12,10 +12,19 @@ def short_hash(s):
     return hashlib.sha1(s.encode("utf-8")).hexdigest()[:16]
 
 
+def gdelt_cache_file(cache_dir, query, start, end, max_records):
+    return Path(cache_dir) / ("gdelt_" + short_hash(query + start + end + str(max_records)) + ".json")
+
+
+def gdelt_is_cached(cache_dir, query, start, end, max_records):
+    """Articles are pulled once per (query, day range) and reused forever after."""
+    return gdelt_cache_file(cache_dir, query, start, end, max_records).exists()
+
+
 def get_gdelt_articles(query, start, end, max_records, cache_dir, user_agent, timeout):
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file = cache_dir / ("gdelt_" + short_hash(query + start + end + str(max_records)) + ".json")
+    cache_file = gdelt_cache_file(cache_dir, query, start, end, max_records)
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
@@ -30,7 +39,7 @@ def get_gdelt_articles(query, start, end, max_records, cache_dir, user_agent, ti
     }
 
     last_response = ""
-    for attempt, wait in enumerate([30, 60, 90, 120, 180], start=1):
+    for attempt, wait in enumerate([60, 180, 300, 600, 900], start=1):
         try:
             r = requests.get(GDELT_URL, params=params, headers={"User-Agent": user_agent}, timeout=timeout)
         except requests.RequestException as e:

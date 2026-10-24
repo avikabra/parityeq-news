@@ -7,8 +7,28 @@ Group 2: Avi Kabra, Snikitha Banda, Thomas Papavramidis.
 "Here are your stories for the day." The screen exists in two versions, built from the
 *same* articles with the *same* text. Only the order changes.
 
-- **Before:** the articles in the order they were ingested. No intervention.
+- **Before:** the articles in GDELT's own returned order (HybridRel relevance). No intervention.
 - **After:** the same articles reordered by our system.
+
+## Dataset store (audit and reruns)
+
+Everything the pipeline pulls is kept in this repo under `data/db/`, so any
+result can be audited and the algorithm re-run with different parameters on
+the exact same data — no re-pulling, no drift:
+
+- `data/db/window_<X>/bulk_candidates_<day>.csv` — every GDELT Mentions
+  candidate for the window (URL, domain, first seen, mention count)
+- `data/db/window_<X>/text/<hash>.json` — every fetched article (URL, title,
+  full extracted text, fetch status)
+- `data/db/window_<X>/gdelt_<hash>.json` — archived DOC API pulls, where used
+
+`data/cache/` is the git-ignored working mirror of the same files.
+`build_db.py` syncs cache → store and rebuilds `data/db/parityeq.sqlite`, a
+local SQLite index over the store for audit queries (candidates, articles,
+api_articles tables). The SQLite file itself is not pushed to GitHub (the
+connector moves text only); it is rebuilt from the committed files with one
+command. `run_digest.py --offline` re-runs the pipeline from the store with
+no network.
 
 ## What the system does
 
@@ -20,8 +40,11 @@ Group 2: Avi Kabra, Snikitha Banda, Thomas Papavramidis.
 3. **Personalise by topic only.** Three sample users differ only in topic affinity.
    Political lean is never an input for a user. Each user's digest is the 10 articles
    in the pool with the highest utility for that user:
-   `U = topic fit x (0.5 + 0.5 x fresh)`, where `fresh = 2^(-age in hours / 24)`,
-   so a stale article can lose at most half its utility, never all of it.
+   `U = (0.7 x topic fit + 0.3 x importance) x (0.5 + 0.5 x fresh)`, where
+   `fresh = 2^(-age in hours / 24)`, so a stale article can lose at most half
+   its utility, never all of it. Importance is user-independent: story pickup
+   across outlets plus GDELT prominence, so major stories reach every reader
+   even when they sit outside that reader's topics.
 4. **Reorder to minimise the objective.**
    `J = L + R + F` with equal weights, exposure `e(k) = 1 / log2(k+1)`:
    - `L` lean imbalance: exposure-weighted lean shares vs the digest set's own shares

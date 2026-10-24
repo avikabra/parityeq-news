@@ -11,8 +11,9 @@ Same article set on both sides of the screen. Only the order changes.
 - Window A (main): 2026-10-01 00:00 UTC to 2026-10-03 23:59 UTC. Digest time T_A = 2026-10-03 23:59 ET.
 - Window B (robustness): 2026-10-10 00:00 UTC to 2026-10-12 23:59 UTC. Digest time T_B = 2026-10-12 23:59 ET.
 Same 3 users in both windows, so the system is not tuned to one day or one user.
-Ingest by topic query (6 topics below), one GDELT pull per (day, topic), pulled ONCE
-and cached forever; every run and every user reuses the same pool (Avi, 2026-10-24).
+Ingest by topic query (6 topics below), one GDELT pull per topic per window, pulled
+ONCE and cached forever; records are sliced into days locally by seendate, and every
+run and every user reuses the same pool (Avi, 2026-10-24).
 Pool target: 500 articles per day, assembled per day with a guaranteed minimum of
 5 articles per topic (guarantee first, then round-robin by GDELT rank up to 500).
 Dedupe by URL, log every failed pull (failed pulls stay visible as pool bias).

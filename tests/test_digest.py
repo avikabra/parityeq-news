@@ -143,3 +143,52 @@ def test_day_pool_includes_everything_when_below_cap():
     pool = build_day_pool(by_topic, pool_size=500, min_per_topic=5)
     assert len(pool) == 30
     assert all(len(a["found_by_topics"]) >= 1 for a in pool)
+
+
+# --- Bulk ingestion (GDELT Mentions files) ---
+
+from parityeq.bulk import parse_mentions, select_for_download
+
+
+def test_parse_mentions_filters_and_counts():
+    lines = [
+        "1\t20261001000000\t20261001000000\t1\texample.com\thttps://example.com/story-a\t0",
+        "2\t20261001000000\t20261001001500\t1\texample.com\thttps://example.com/story-a\t0",
+        "3\t20261001000000\t20261001000000\t2\ttv.example.com\thttps://tv.example.com/x\t0",
+        "4\t20261001000000\t20261001000000\t1\tyoutube.com\thttps://youtube.com/watch?v=1\t0",
+        "5\t20261001000000\t20261001000000\t1\tnews.site\thttps://news.site/b\t0",
+    ]
+    out = parse_mentions(lines)
+    assert set(out) == {"https://example.com/story-a", "https://news.site/b"}  # type!=1 and social excluded
+    assert out["https://example.com/story-a"]["mentions"] == 2
+    assert out["https://example.com/story-a"]["first_seen"] == "20261001000000"
+
+
+def test_select_for_download_domain_cap():
+    cands = [{"url": f"https://a.com/{i}", "domain": "a.com", "mentions": 10 - i,
+              "first_seen": "20261001000000"} for i in range(6)]
+    cands += [{"url": "https://b.com/1", "domain": "b.com", "mentions": 1,
+               "first_seen": "20261001000000"}]
+    chosen = select_for_download(cands, per_day=5, per_domain_cap=3)
+    assert sum(1 for c in chosen if c["domain"] == "a.com") == 3
+    assert chosen[-1]["domain"] == "b.com"
+
+
+def test_dedupe_syndicated_suffix_variant():
+    from parityeq import bulk
+    items = [
+        {"url": "u1", "title": "Prince Harry 'stuck after selling Royal Family stories and secrets'",
+         "text": "x", "mentions": 10},
+        {"url": "u2", "title": "Prince Harry 'stuck after selling Royal Family stories and secrets' - 'nothing else to do' - AOL",
+         "text": "x", "mentions": 30},
+        {"url": "u3", "title": "Prince Harry attends charity gala in London with Meghan",
+         "text": "x", "mentions": 5},
+        {"url": "u4", "title": "Senate passes budget bill after late night vote",
+         "text": "x", "mentions": 7},
+        {"url": "u5", "title": "Senate passes budget bill after late night vote",
+         "text": "x", "mentions": 3},
+    ]
+    kept, dropped = bulk.dedupe_syndicated(items)
+    urls = sorted(k["url"] for k in kept)
+    assert urls == ["u2", "u3", "u4"], urls  # most-mentioned copy kept; distinct stories kept
+    assert dropped == 2

@@ -49,12 +49,19 @@ TOPIC_QUERIES = {
     "Immigration & Courts": "(immigration OR court OR judge OR ruling OR visa OR lawsuit) sourcelang:english",
     "Climate & Energy": "(climate OR emissions OR hurricane OR energy OR solar OR flood) sourcelang:english",
 }
-# Pool construction (Avi, 2026-10-24): articles are pulled ONCE per (day, topic)
-# and cached forever; every run and every user reuses the same pool.
+# Pool construction (Avi, 2026-10-24): articles are pulled ONCE per topic per
+# window and cached forever; every run and every user reuses the same pool.
+# Records are sliced into days locally by seendate.
 # Target pool: 500 articles per day, with a guaranteed minimum of 5 per topic per day.
 POOL_PER_DAY = 500
 MIN_PER_TOPIC_PER_DAY = 5
-MAX_RECORDS_PER_QUERY = 250   # GDELT's own per-call cap; one call per (day, topic)
+MAX_RECORDS_PER_QUERY = 250   # GDELT's own per-call cap; one call per topic per window
+
+# Bulk ingestion (the live path): GDELT 2.0 Mentions files, 96 slices per day.
+# Per day we download texts for the most-mentioned URLs first (per-domain cap
+# for diversity), score topics from the text, then assemble the 500/day pool.
+BULK_FETCH_PER_DAY = 2500
+BULK_PER_DOMAIN_CAP = 40
 
 # The 3 sample users. Topic affinity 0..1 only. Political lean is never an input.
 USERS = [
@@ -74,7 +81,7 @@ USERS = [
 
 # Downloading (as in the prototype)
 MIN_WORDS = 150
-DELAY = 1.0
+DELAY = 0.5
 TIMEOUT = 20
 GDELT_TIMEOUT = 90        # the DOC API is slow on broad multi-day queries; 20s was not enough
 QUERY_PACE_SECONDS = 120  # pause between topic queries; GDELT 429s escalate if you do not

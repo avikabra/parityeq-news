@@ -2,4 +2,9 @@
 __pycache__/
 .pytest_cache/
 data/cache/
+data/db/*.sqlite
 .DS_Store
+
+windowA_run.log
+results/*/pool.csv
+results/*/fetch_log.csv
