@@ -36,8 +36,14 @@ def clean_title(t):
 def load_live(window_key, offline):
     w = C.WINDOWS[window_key]
     cache = HERE / "data" / "cache" / f"window_{window_key}"
+    import time
     found, seen_urls = [], set()
-    for topic, query in C.TOPIC_QUERIES.items():
+    for qi, (topic, query) in enumerate(C.TOPIC_QUERIES.items()):
+        if qi > 0:
+            # GDELT rate-limits hard (429: "limit requests to one every 5 seconds",
+            # and it escalates). Pace the topic queries instead of tripping it.
+            print(f"  pacing {C.QUERY_PACE_SECONDS}s before the next topic query...", flush=True)
+            time.sleep(C.QUERY_PACE_SECONDS)
         try:
             arts = collect.get_gdelt_articles(query, w["start"], w["end"], 250, cache,
                                               C.USER_AGENT, C.GDELT_TIMEOUT)

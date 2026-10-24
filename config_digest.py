@@ -63,6 +63,7 @@ MIN_WORDS = 150
 DELAY = 1.0
 TIMEOUT = 20
 GDELT_TIMEOUT = 90        # the DOC API is slow on broad multi-day queries; 20s was not enough
+QUERY_PACE_SECONDS = 45   # pause between topic queries; GDELT 429s escalate if you do not
 USER_AGENT = "Mozilla/5.0 (CPSC 4640 course project; academic research)"
 SEED = 4640
 RANDOM_STARTS = 5

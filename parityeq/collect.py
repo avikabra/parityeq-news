@@ -30,7 +30,7 @@ def get_gdelt_articles(query, start, end, max_records, cache_dir, user_agent, ti
     }
 
     last_response = ""
-    for attempt, wait in enumerate([10, 20, 40, 60, 90], start=1):
+    for attempt, wait in enumerate([30, 60, 90, 120, 180], start=1):
         try:
             r = requests.get(GDELT_URL, params=params, headers={"User-Agent": user_agent}, timeout=timeout)
         except requests.RequestException as e:

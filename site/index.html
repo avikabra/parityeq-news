@@ -1,0 +1,242 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ParityEQ News — results</title>
+<style>
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 28px auto; max-width: 880px; padding: 0 16px; color: #1a1a1a; }
+h1 { font-size: 26px; margin-bottom: 4px; } .sub { color: #666; margin-bottom: 20px; }
+table { border-collapse: collapse; margin: 8px 0 4px; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 5px 9px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+tr.ours { background: #fdf6e0; font-weight: 600; }
+section { margin-bottom: 36px; } .note { color: #555; font-size: 14px; }
+</style></head><body>
+<h1>ParityEQ News</h1>
+<div class="sub">A minimum-bias daily news digest. CPSC 4640 Group 2: Avi Kabra, Snikitha Banda, Thomas Papavramidis.</div>
+<p>For each reader, the digest is one screen of 10 stories for the day. <b>Before</b> is the order the
+articles arrived in, with no intervention. <b>Ours</b> reorders the same 10 articles to minimise
+J = L (lean imbalance) + R (claim repetition) + F (frame concentration in the top slots), subject to a
+utility floor (topic fit &times; freshness, 24h half-life) and a top-3 claim coverage floor. Personalisation
+chooses which stories a reader sees; it never chooses which side of a story they meet first.</p>
+<p>Code: <a href="https://github.com/avikabra/parityeq-news">github.com/avikabra/parityeq-news</a></p>
+
+<section><h2>Pipeline demo (synthetic pool)</h2><p class="note">Fake articles generated to check the code end to end. Not findings.</p>
+<h3>User 1, Policy & Economy</h3>
+<table><tr>
+<th>Ordering</th>
+<th>J</th>
+<th>L</th>
+<th>R</th>
+<th>F</th>
+<th>Top-3 coverage</th>
+<th>Freshness</th>
+<th>Utility kept</th>
+</tr>
+<tr>
+<td>Before (ingested order)</td>
+<td>1.359</td>
+<td>0.117</td>
+<td>0.780</td>
+<td>0.462</td>
+<td>1.000</td>
+<td>0.500</td>
+<td>0.969</td>
+</tr>
+<tr>
+<td>Newest first</td>
+<td>1.148</td>
+<td>0.105</td>
+<td>0.780</td>
+<td>0.263</td>
+<td>1.000</td>
+<td>0.573</td>
+<td>0.981</td>
+</tr>
+<tr>
+<td>Utility sorted</td>
+<td>1.265</td>
+<td>0.102</td>
+<td>0.780</td>
+<td>0.384</td>
+<td>1.000</td>
+<td>0.556</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>Label balance</td>
+<td>1.495</td>
+<td>0.139</td>
+<td>0.780</td>
+<td>0.576</td>
+<td>1.000</td>
+<td>0.466</td>
+<td>0.945</td>
+</tr>
+<tr>
+<td>Random (average of 200)</td>
+<td>1.255</td>
+<td>0.120</td>
+<td>0.780</td>
+<td>0.355</td>
+<td>1.000</td>
+<td>0.482</td>
+<td>0.941</td>
+</tr>
+<tr class="ours">
+<td>Swap repair (ours)</td>
+<td>1.033</td>
+<td>0.058</td>
+<td>0.780</td>
+<td>0.195</td>
+<td>1.000</td>
+<td>0.547</td>
+<td>0.934</td>
+</tr>
+</table>
+<p><a href="synthetic/user1.html">See the before / after screen</a></p>
+<h3>User 2, Health & Tech</h3>
+<table><tr>
+<th>Ordering</th>
+<th>J</th>
+<th>L</th>
+<th>R</th>
+<th>F</th>
+<th>Top-3 coverage</th>
+<th>Freshness</th>
+<th>Utility kept</th>
+</tr>
+<tr>
+<td>Before (ingested order)</td>
+<td>1.475</td>
+<td>0.112</td>
+<td>0.780</td>
+<td>0.583</td>
+<td>1.000</td>
+<td>0.492</td>
+<td>0.974</td>
+</tr>
+<tr>
+<td>Newest first</td>
+<td>1.620</td>
+<td>0.169</td>
+<td>0.780</td>
+<td>0.671</td>
+<td>1.000</td>
+<td>0.542</td>
+<td>0.993</td>
+</tr>
+<tr>
+<td>Utility sorted</td>
+<td>1.639</td>
+<td>0.169</td>
+<td>0.780</td>
+<td>0.690</td>
+<td>1.000</td>
+<td>0.538</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>Label balance</td>
+<td>1.491</td>
+<td>0.128</td>
+<td>0.780</td>
+<td>0.583</td>
+<td>1.000</td>
+<td>0.485</td>
+<td>0.971</td>
+</tr>
+<tr>
+<td>Random (average of 200)</td>
+<td>1.378</td>
+<td>0.134</td>
+<td>0.780</td>
+<td>0.464</td>
+<td>1.000</td>
+<td>0.442</td>
+<td>0.938</td>
+</tr>
+<tr class="ours">
+<td>Swap repair (ours)</td>
+<td>1.132</td>
+<td>0.089</td>
+<td>0.780</td>
+<td>0.263</td>
+<td>1.000</td>
+<td>0.423</td>
+<td>0.927</td>
+</tr>
+</table>
+<p><a href="synthetic/user2.html">See the before / after screen</a></p>
+<h3>User 3, Courts & Climate</h3>
+<table><tr>
+<th>Ordering</th>
+<th>J</th>
+<th>L</th>
+<th>R</th>
+<th>F</th>
+<th>Top-3 coverage</th>
+<th>Freshness</th>
+<th>Utility kept</th>
+</tr>
+<tr>
+<td>Before (ingested order)</td>
+<td>1.189</td>
+<td>0.107</td>
+<td>0.780</td>
+<td>0.302</td>
+<td>1.000</td>
+<td>0.528</td>
+<td>0.923</td>
+</tr>
+<tr>
+<td>Newest first</td>
+<td>1.210</td>
+<td>0.108</td>
+<td>0.780</td>
+<td>0.323</td>
+<td>1.000</td>
+<td>0.574</td>
+<td>0.993</td>
+</tr>
+<tr>
+<td>Utility sorted</td>
+<td>1.261</td>
+<td>0.130</td>
+<td>0.780</td>
+<td>0.351</td>
+<td>1.000</td>
+<td>0.558</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>Label balance</td>
+<td>1.278</td>
+<td>0.117</td>
+<td>0.780</td>
+<td>0.381</td>
+<td>1.000</td>
+<td>0.477</td>
+<td>0.918</td>
+</tr>
+<tr>
+<td>Random (average of 200)</td>
+<td>1.275</td>
+<td>0.133</td>
+<td>0.780</td>
+<td>0.362</td>
+<td>1.000</td>
+<td>0.476</td>
+<td>0.935</td>
+</tr>
+<tr class="ours">
+<td>Swap repair (ours)</td>
+<td>1.084</td>
+<td>0.099</td>
+<td>0.780</td>
+<td>0.205</td>
+<td>1.000</td>
+<td>0.547</td>
+<td>0.937</td>
+</tr>
+</table>
+<p><a href="synthetic/user3.html">See the before / after screen</a></p>
+</section>
+</body></html>
