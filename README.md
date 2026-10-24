@@ -52,7 +52,7 @@ no network.
    J falls, keeping the set's total utility at least 95% of the greedy top-10
    set's. A set chosen by utility alone can carry a frame and lean mix that no
    ordering can undo.
-   - `L` lean imbalance: exposure-weighted lean shares vs the digest set's own shares
+   - `L` lean imbalance: exposure-weighted lean shares vs the full pool's shares
    - `R` claim repetition: how much of an article a reader already saw higher up
    - `F` frame concentration in the top 3 (sum of squared frame shares)
 

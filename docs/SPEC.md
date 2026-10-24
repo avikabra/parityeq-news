@@ -51,7 +51,10 @@ Freshness enters twice:
 ## Objective (unchanged three elements)
 J = L + R + F, equal weights, minimised by swap repair over orders and by
 set swaps over the top-40 utility band. e(k) = 1 / log2(k+1).
-- L: exposure-weighted lean imbalance vs the digest set's own lean shares.
+- L: exposure-weighted lean imbalance vs the full window pool's lean shares
+  (loaded-weighted). A set cannot zero L by being label-homogeneous.
+- F: frame shares in the top 3 are renormalised by the frame mass present;
+  articles with no frame signal cannot dilute F toward 0.
 - R: claim repetition (share of an article's core claims already seen above it).
 - F: frame concentration in the top 3 (sum of squared frame shares).
 Floors (guardrails, not extra terms): utility kept >= best utility - 0.05, AND

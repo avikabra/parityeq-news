@@ -29,13 +29,19 @@ def lean_imbalance(pool, order, target="pool"):
     np.add.at(exposure_share, pool["lean"][order], ew)
     exposure_share /= ew.sum()
 
-    weighted_counts = np.zeros(len(LEAN_LABELS))
-    np.add.at(weighted_counts, pool["lean"], w)
-    if target == "equal":
-        present = weighted_counts > 0
-        target_share = present / present.sum()
+    if target == "pool" and "lean_target" in pool:
+        # Target = the full day pool's lean shares (same loaded weighting),
+        # supplied by the caller. A digest set cannot make L vanish by being
+        # label-homogeneous: it is measured against the pool it was drawn from.
+        target_share = np.asarray(pool["lean_target"], dtype=float)
     else:
-        target_share = weighted_counts / weighted_counts.sum()
+        weighted_counts = np.zeros(len(LEAN_LABELS))
+        np.add.at(weighted_counts, pool["lean"], w)
+        if target == "equal":
+            present = weighted_counts > 0
+            target_share = present / present.sum()
+        else:
+            target_share = weighted_counts / weighted_counts.sum()
     return 0.5 * np.abs(exposure_share - target_share).sum()
 
 
@@ -69,9 +75,19 @@ def claim_coverage(pool, order, top=3):
 
 
 def frame_concentration(pool, order, m=3):
-    """Q = sum of squared frame shares in the first m slots. 1 = only one frame, lower = more mixed."""
+    """Q = sum of squared frame shares in the first m slots. 1 = only one frame, lower = more mixed.
+
+    Shares are renormalised by the frame mass actually present in the top m:
+    an article with no frame signal contributes no mass, so frameless articles
+    cannot dilute Q toward 0 (the set search found exactly that exploit).
+    If the top m carries no frame signal at all, Q = 1 (no evidence of mix)."""
     e = exposure(len(order))[:m]
-    shares = (e[:, None] * pool["frames"][order[:m]]).sum(axis=0) / e.sum()
+    frames = pool["frames"][order[:m]]
+    mass = frames.sum(axis=1)
+    denom = float((e * mass).sum())
+    if denom <= 0:
+        return 1.0
+    shares = (e[:, None] * frames).sum(axis=0) / denom
     return float((shares ** 2).sum())
 
 

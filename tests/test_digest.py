@@ -192,3 +192,39 @@ def test_dedupe_syndicated_suffix_variant():
     urls = sorted(k["url"] for k in kept)
     assert urls == ["u2", "u3", "u4"], urls  # most-mentioned copy kept; distinct stories kept
     assert dropped == 2
+
+
+def test_frame_concentration_frameless_articles_do_not_dilute():
+    import numpy as np
+    from parityeq import metrics
+    # 16 frames; article A spreads evenly over 4 frames, B is frameless.
+    A = np.zeros(16); A[:4] = 0.25
+    B = np.zeros(16)
+    pool = {"frames": np.array([A, B, A]), "claims": np.zeros((3, 0), dtype=bool),
+            "weight": np.zeros(0), "lean": np.zeros(3, dtype=int),
+            "rel": np.ones(3), "fresh": np.ones(3)}
+    f_mixed = metrics.frame_concentration(pool, np.array([0, 2, 0]), 3)
+    f_diluted = metrics.frame_concentration(pool, np.array([1, 1, 0]), 3)
+    # frameless slots must not lower F: both reduce to A's own concentration
+    assert abs(f_mixed - 4 * 0.25 ** 2) < 1e-9
+    assert abs(f_diluted - 4 * 0.25 ** 2) < 1e-9
+    # no frame signal at all -> worst case, never a free 0
+    pool2 = dict(pool); pool2["frames"] = np.zeros((3, 16))
+    assert metrics.frame_concentration(pool2, np.array([0, 1, 2]), 3) == 1.0
+
+
+def test_lean_imbalance_against_pool_target():
+    import numpy as np
+    from parityeq import metrics
+    from parityeq.scoring import LEAN_LABELS
+    unrated = LEAN_LABELS.index("Unrated")
+    # pool target: 50% Unrated, 50% Center
+    target = np.zeros(len(LEAN_LABELS)); target[unrated] = 0.5
+    target[LEAN_LABELS.index("Center")] = 0.5
+    # a homogeneous all-Unrated set of 4 cannot score ~0 against this target
+    pool = {"lean": np.array([unrated] * 4), "loaded": np.zeros(4),
+            "claims": np.zeros((4, 0), dtype=bool), "weight": np.zeros(0),
+            "frames": np.zeros((4, 16)), "rel": np.ones(4), "fresh": np.ones(4),
+            "lean_target": target}
+    L = metrics.lean_imbalance(pool, np.array([0, 1, 2, 3]))
+    assert L > 0.4, L

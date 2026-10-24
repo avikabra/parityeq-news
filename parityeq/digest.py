@@ -129,9 +129,11 @@ def _band_pool(band, has, weight):
     }
 
 
+_PER_ARTICLE_KEYS = ("lean", "loaded", "rel", "claims", "frames", "fresh")
+
+
 def _subpool(pool, sel):
-    return {k: (v[sel] if isinstance(v, np.ndarray) and len(v) == len(pool["rel"]) else v)
-            for k, v in pool.items()}
+    return {k: (v[sel] if k in _PER_ARTICLE_KEYS else v) for k, v in pool.items()}
 
 
 def _best_order_for_set(pool, sel, rng):
@@ -181,6 +183,12 @@ def build_user_digest(articles, user, digest_size=None):
     band_idx = np.argsort(-utils, kind="stable")[:band_n]
     band = articles.iloc[band_idx].reset_index(drop=True)
 
+    # L's target: the full pool's lean shares (loaded-weighted, as in metrics).
+    _w = 0.5 + 0.5 * np.clip(articles["loaded_language"].values, 0.0, 1.0)
+    _counts = np.zeros(len(scoring.LEAN_LABELS))
+    np.add.at(_counts, [scoring.LEAN_LABELS.index(l) for l in articles["lean"]], _w)
+    lean_target = _counts / _counts.sum()
+
     # claims across the whole candidate band, so set swaps have claim data
     ids = list(range(len(band)))
     thr = C.EMBEDDING_THRESHOLD if C.USE_EMBEDDINGS else C.CLAIM_THRESHOLD
@@ -194,6 +202,7 @@ def build_user_digest(articles, user, digest_size=None):
                 has[a, col[cid]] = True
     weight = np.array([c["share_of_articles"] for c in core]) if core else np.zeros(0)
     band_pool = _band_pool(band, has, weight)
+    band_pool["lean_target"] = lean_target
 
     rng = np.random.default_rng(C.SEED)
     greedy_sel = list(range(digest_size))
