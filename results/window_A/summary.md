@@ -1,34 +1,28 @@
-# ParityEQ News — digest results, Oct 1-3, 2026
+# ParityEQ News — feed results, Oct 1-3, 2026
 
-Pool: 1500 articles ingested. Digest time: October 3, 2026, 11:59pm ET.
-Lean-rated articles: 184 of 1500 (12%); the rest are Unrated (no AllSides rating for the outlet).
-Objective J = L (lean imbalance) + R (claim repetition) + F (frame concentration),
-minimised subject to a utility floor (personal fit + user-independent importance, x freshness) and a top-3 coverage floor.
+Pool: 1500 articles ingested over 3 days. Each day's pool is ranked into a full feed per user.
+Lean labels: 184 of 1500 articles (12%) carry an outlet's AllSides rating; the rest carry an article-level estimate from their own text (classifier cross-validated accuracy 52% on rated articles).
+Tilt is measured on the political dimension only.
+Objective J = L (lean imbalance, top 10) + R (claim repetition, top 100) + F (frame concentration, top 3),
+minimised subject to a utility floor and a top-100 claim-coverage floor.
 
-## User 1 — Policy & Economy
-Claims in digest set: 191 total, 0 shared by 2+ articles. Coverage floor: 0.000
+## User 1 — Policy & Economy (mean over 3 days)
 
-| | L | R (all slots) | F | J | Coverage top 3 | Freshness |
-| --- | --- | --- | --- | --- | --- | --- |
-| Before | 0.207 | 0.000 | 0.149 | 0.355 | 0.0% | 0.673 |
-| Ours | 0.035 | 0.000 | 0.135 | 0.170 | 0.0% | 0.683 |
+| | L (top 10) | R (top 100) | F (top 3) | J | Utility kept |
+| --- | --- | --- | --- | --- | --- |
+| Before | 0.404 | 0.106 | 0.266 | 0.775 | 76.1% |
+| Ours | 0.017 | 0.002 | 0.139 | 0.159 | 93.0% |
 
-## User 2 — Health & Tech
-Claims in digest set: 78 total, 0 shared by 2+ articles. Coverage floor: 0.053
+## User 2 — Health & Tech (mean over 3 days)
 
-| | L | R (all slots) | F | J | Coverage top 3 | Freshness |
-| --- | --- | --- | --- | --- | --- | --- |
-| Before | 0.071 | 0.000 | 0.386 | 0.457 | 0.0% | 0.790 |
-| Ours | 0.071 | 0.000 | 0.123 | 0.194 | 5.6% | 0.762 |
+| | L (top 10) | R (top 100) | F (top 3) | J | Utility kept |
+| --- | --- | --- | --- | --- | --- |
+| Before | 0.315 | 0.166 | 0.240 | 0.722 | 65.2% |
+| Ours | 0.053 | 0.014 | 0.138 | 0.205 | 92.9% |
 
-## User 3 — Courts & Climate
-Claims in digest set: 151 total, 0 shared by 2+ articles. Coverage floor: 0.817
+## User 3 — Courts & Climate (mean over 3 days)
 
-| | L | R (all slots) | F | J | Coverage top 3 | Freshness |
-| --- | --- | --- | --- | --- | --- | --- |
-| Before | 0.159 | 0.000 | 0.235 | 0.394 | 4.0% | 0.720 |
-| Ours | 0.071 | 0.000 | 0.155 | 0.226 | 82.0% | 0.725 |
-
-## Worst user (ours)
-
-lean_imbalance = 0.071, top3_repetition = 0.000, frame_concentration = 0.155, objective_J = 0.226
+| | L (top 10) | R (top 100) | F (top 3) | J | Utility kept |
+| --- | --- | --- | --- | --- | --- |
+| Before | 0.373 | 0.119 | 0.266 | 0.757 | 71.7% |
+| Ours | 0.017 | 0.006 | 0.145 | 0.168 | 92.9% |

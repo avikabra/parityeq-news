@@ -225,6 +225,129 @@ def load_synthetic():
     return df, None
 
 
+def _sync_store():
+    try:
+        from parityeq import store
+        copied = store.sync_cache_to_db(HERE)
+        counts = store.build_sqlite(HERE)
+        print(f"Dataset store updated: {copied} files synced; "
+              f"{counts['candidates']:,} candidates, {counts['articles']:,} articles in data/db/")
+    except Exception as exc:  # the store must never fail a completed run
+        print(f"WARNING: dataset store sync failed: {exc}")
+
+
+def run_feeds(articles, w, out):
+    """Live path: one feed per user per day over the day's full pool."""
+    from datetime import datetime as _dt, timezone as _tz
+    from parityeq import leanscore
+
+    digest_epoch = epoch(w["digest_time_utc"])
+    # The stored pool never changes (pull once, reuse forever), so the
+    # prepared pool — scored articles + article-level lean labels — is
+    # cached after the first build and every rerun starts from it.
+    cache_path = HERE / "data" / "cache" / f"prepared_{out.name}.pkl"
+    if cache_path.exists():
+        blob = pd.read_pickle(cache_path)
+        articles, linfo = blob["articles"], blob["linfo"]
+        print(f"prepared pool loaded from cache ({len(articles)} articles)", flush=True)
+    else:
+        articles = digest_mod.prepare_pool(articles, digest_epoch)
+        labels, linfo = leanscore.estimate_article_lean(articles)
+        if "error" in linfo:
+            # Never degrade silently to source-only labels: that was the exact
+            # failure the article-level estimates exist to prevent.
+            sys.exit(f"Article-level lean estimator failed: {linfo['error']}")
+        articles["lean_article"] = labels
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        pd.to_pickle({"articles": articles, "linfo": linfo}, cache_path)
+    articles.drop(columns=["text"]).to_csv(out / "pool.csv", index=False)
+
+    rated = int((articles["lean"] != "Unrated").sum())
+    cv = linfo.get("cv_accuracy")
+    summary_lines = [
+        f"# ParityEQ News — feed results, {w['label']}", "",
+        f"Pool: {len(articles)} articles ingested over {articles['pool_day'].nunique()} days. "
+        f"Each day's pool is ranked into a full feed per user.",
+        f"Lean labels: {rated} of {len(articles)} articles ({rated / max(len(articles), 1):.0%}) carry an outlet's AllSides rating; "
+        f"the rest carry an article-level estimate from their own text"
+        + (f" (classifier cross-validated accuracy {cv:.0%} on rated articles)." if cv else "."),
+        "Tilt is measured on the political dimension only.",
+        "Objective J = L (lean imbalance, top 10) + R (claim repetition, top 100) + F (frame concentration, top 3),",
+        "minimised subject to a utility floor and a top-100 claim-coverage floor.", ""]
+    days = sorted(articles["pool_day"].unique())
+    # Resumability: each finished user-day is checkpointed (scores CSV +
+    # progress tag) so a killed run restarts from the last finished day,
+    # not from zero. Tag ties checkpoints to the article-lean code version.
+    import json as _json
+    prog_path = out / "_feed_progress.json"
+    done = set(_json.loads(prog_path.read_text())) if prog_path.exists() else set()
+    TAG = "v2-article-lean"
+    for user in C.USERS:
+        per_day_scores, last = [], None
+        saved_path = out / f"{user['id']}_day_scores.csv"
+        saved = pd.read_csv(saved_path, index_col=0) if saved_path.exists() else None
+        for dlabel in days:
+            key = f"{TAG}|{user['id']}|{dlabel}"
+            if key in done and saved is not None:
+                rows = saved[saved["day"] == dlabel]
+                if len(rows):
+                    per_day_scores.append(rows)
+                    print(f"{user['name']} · {dlabel}: checkpoint loaded, skipped", flush=True)
+                    continue
+            day = articles[articles["pool_day"] == dlabel]
+            day_end = _dt.strptime(dlabel, "%Y-%m-%d").replace(
+                hour=23, minute=59, second=59, tzinfo=_tz.utc).timestamp()
+            band, pool, orders, scores, info, ours_full = digest_mod.build_user_feed(day, user, day_end)
+            per_day_scores.append(scores.assign(day=dlabel))
+            last = (band, orders, scores, day, ours_full)
+            b, o = scores.loc["Before (ingested order)"], scores.loc["Swap repair (ours)"]
+            print(f"{user['name']} · {dlabel}: J before {b['objective_J']:.3f} -> ours {o['objective_J']:.3f} "
+                  f"(R@100 {b['repetition_top100']:.3f} -> {o['repetition_top100']:.3f}, "
+                  f"utility kept {o['relevance_kept']:.1%})", flush=True)
+            pd.concat(per_day_scores).round(4).to_csv(saved_path)
+            done.add(key)
+            prog_path.write_text(_json.dumps(sorted(done)))
+        all_scores = pd.concat(per_day_scores)
+        all_scores.round(4).to_csv(out / f"{user['id']}_day_scores.csv")
+        mean_scores = all_scores.groupby(level=0).mean(numeric_only=True)
+        mean_scores.round(4).to_csv(out / f"{user['id']}_scores.csv")
+        if last is None:
+            b = mean_scores.loc["Before (ingested order)"]
+            o = mean_scores.loc["Swap repair (ours)"]
+            summary_lines += [
+                f"## {user['name']} (mean over {len(days)} days)", "",
+                "| | L (top 10) | R (top 100) | F (top 3) | J | Utility kept |",
+                "| --- | --- | --- | --- | --- | --- |",
+                f"| Before | {b['lean_imbalance']:.3f} | {b['repetition_top100']:.3f} | {b['frame_concentration']:.3f} | {b['objective_J']:.3f} | {b['relevance_kept']:.1%} |",
+                f"| Ours | {o['lean_imbalance']:.3f} | {o['repetition_top100']:.3f} | {o['frame_concentration']:.3f} | {o['objective_J']:.3f} | {o['relevance_kept']:.1%} |",
+                ""]
+            continue
+        band, orders, _, day, ours_full = last
+        band.drop(columns=["text"]).to_csv(out / f"{user['id']}_digest.csv", index=False)
+        ord_df = band[["title", "domain", "outlet", "lean", "lean_article", "seendate_epoch"]].copy()
+        ord_df = ord_df.rename(columns={"lean": "lean_source"})
+        ord_df["lean"] = ord_df["lean_article"]
+        for name, o in orders.items():
+            pos = {int(idx): rank + 1 for rank, idx in enumerate(o)}
+            ord_df[name] = [pos[i] for i in range(len(band))]
+        ord_df.to_csv(out / f"{user['id']}_orders.csv", index=False)
+        feed = day.iloc[ours_full][["title", "domain", "outlet", "lean", "lean_article"]].copy()
+        feed.insert(0, "position", range(1, len(feed) + 1))
+        feed.to_csv(out / f"{user['id']}_feed_lastday.csv", index=False)
+        b = mean_scores.loc["Before (ingested order)"]
+        o = mean_scores.loc["Swap repair (ours)"]
+        summary_lines += [
+            f"## {user['name']} (mean over {len(days)} days)", "",
+            "| | L (top 10) | R (top 100) | F (top 3) | J | Utility kept |",
+            "| --- | --- | --- | --- | --- | --- |",
+            f"| Before | {b['lean_imbalance']:.3f} | {b['repetition_top100']:.3f} | {b['frame_concentration']:.3f} | {b['objective_J']:.3f} | {b['relevance_kept']:.1%} |",
+            f"| Ours | {o['lean_imbalance']:.3f} | {o['repetition_top100']:.3f} | {o['frame_concentration']:.3f} | {o['objective_J']:.3f} | {o['relevance_kept']:.1%} |",
+            ""]
+    (out / "summary.md").write_text("\n".join(summary_lines), encoding="utf-8")
+    print(f"\nScreens and tables in {out}")
+    _sync_store()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
@@ -249,6 +372,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if log:
         pd.DataFrame(log).to_csv(out / "fetch_log.csv", index=False)
+    if not (args.synthetic or args.api):
+        run_feeds(articles, w, out)
+        return
 
     articles = digest_mod.prepare_pool(articles, digest_epoch)
     articles.drop(columns=["text"]).to_csv(out / "pool.csv", index=False)
@@ -293,14 +419,7 @@ def main():
                       ", ".join(f"{k} = {v:.3f}" for k, v in worst.items()), ""]
     (out / "summary.md").write_text("\n".join(summary_lines), encoding="utf-8")
     print(f"\nScreens and tables in {out}")
-    try:
-        from parityeq import store
-        copied = store.sync_cache_to_db(HERE)
-        counts = store.build_sqlite(HERE)
-        print(f"Dataset store updated: {copied} files synced; "
-              f"{counts['candidates']:,} candidates, {counts['articles']:,} articles in data/db/")
-    except Exception as exc:  # the store must never fail a completed run
-        print(f"WARNING: dataset store sync failed: {exc}")
+    _sync_store()
 
 
 if __name__ == "__main__":

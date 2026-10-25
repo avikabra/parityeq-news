@@ -12,6 +12,11 @@ WEIGHTS = {"L": 1.0, "R": 1.0, "F": 1.0}
 EPS = 0.05                # utility may give up at most this much vs the utility order
 COVERAGE_FLOOR_FRAC = 0.95  # top-3 coverage must stay >= 95% of what greedy coverage gets
 SET_BAND = 40               # digest set is searched within the top-40 by utility
+FEED_BAND_UTILITY = 150     # feed optimisation universe: top-150 by utility plus
+                            # the top-100 of each baseline order, capped by utility
+FEED_WINDOW = 80            # swap repair optimises swaps touching the top-80 slots
+L_DEPTH = 10                # lean tilt measured over the top 10 feed slots
+R_DEPTH = 100               # claim repetition measured over the top 100 feed slots
 SET_UTILITY_TOLERANCE = 0.05  # chosen set keeps >= 95% of the greedy set's total utility
 EPS_VALUES = [0.0, 0.05, 0.10, 0.20, 0.40]
 

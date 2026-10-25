@@ -1,11 +1,221 @@
-title,domain,outlet,lean,seendate_epoch,Before (ingested order),Newest first,Utility sorted,Label balance,Swap repair (ours)
-"Vietnam, Japan expand cooperation in strategic technology fields",vietnam.vnanet.vn,vietnam.vnanet.vn,Unrated,1791027000.0,10,10,10,10,1
-Al Qaeda calls for copycats to target US citizens on planes while praising Dubai flight hijacker: ‘America will end’,nypost.com,New York Post,Lean Right,1791063900.0,8,2,8,1,3
-"Azerbaijan, Turkey, Uzbekistan join forces in Karabakh exercise",euronews.com,euronews.com,Unrated,1791060300.0,1,3,9,2,2
-Prince Harry 'stuck after selling Royal Family stories and secrets' - 'nothing else to do' - AOL,aol.co.uk,aol.co.uk,Unrated,1791057600.0,6,5,1,7,8
-Bodies of three Pakistanis killed in Somalia reach Addis Ababa for repatriation | Dunya News,dunyanews.tv,dunyanews.tv,Unrated,1791057600.0,7,6,2,8,9
-Chinese naval hospital ship Auspicious Ark arrives in Guinea for medical mission,bignewsnetwork.com,bignewsnetwork.com,Unrated,1791056700.0,5,7,3,6,10
-Haryana CM Nayab Singh Saini leaves for three-day Singapore visit,laosnews.net,laosnews.net,Unrated,1791064800.0,2,1,4,3,4
-Al-Hakim Calls for All Iraqi Airports to Open to Iranian Flights-Islamic Invitation Turkey,islamicinvitationturkey.com,islamicinvitationturkey.com,Unrated,1791050400.0,3,9,5,4,5
-Toufique Khalidi's contribution to online journalism will be long remembered: Hifazat-e Islam,bdnews24.com,bdnews24.com,Unrated,1791053100.0,9,8,6,9,6
-Potential rabies exposures are up across North America,cheknews.ca,cheknews.ca,Unrated,1791059400.0,4,4,7,5,7
+title,domain,outlet,lean_source,lean_article,seendate_epoch,lean,Before (ingested order),Newest first,Utility sorted,Label balance,Swap repair (ours)
+"North Texas mom fatally shoots two sons, slits her wrists: police",nypost.com,New York Post,Lean Right,Lean Right,1791068400.0,Lean Right,165,12,1,175,8
+"250 Years Ago: A Defiant American Victory, the Great Fire of New York, and the One Life of Nathan Hale",theepochtimes.com,The Epoch Times,Lean Right,Lean Right,1791060300.0,Lean Right,48,36,2,43,59
+How was an Omani pilot flagged for extremism cleared to fly to Israel? The failures and hard questions,ynetnews.com,ynetnews.com,Unrated,Center,1791059400.0,Center,184,39,3,189,3
+Prince Harry 'stuck after selling Royal Family stories and secrets' - 'nothing else to do' - AOL,aol.co.uk,aol.co.uk,Unrated,Lean Right,1791057600.0,Lean Right,123,45,4,133,4
+Bodies of three Pakistanis killed in Somalia reach Addis Ababa for repatriation | Dunya News,dunyanews.tv,dunyanews.tv,Unrated,Lean Right,1791057600.0,Lean Right,136,46,5,144,9
+Chinese naval hospital ship Auspicious Ark arrives in Guinea for medical mission,bignewsnetwork.com,bignewsnetwork.com,Unrated,Lean Right,1791056700.0,Lean Right,116,48,6,120,6
+Haryana CM Nayab Singh Saini leaves for three-day Singapore visit,laosnews.net,laosnews.net,Unrated,Lean Right,1791064800.0,Lean Right,63,24,7,57,12
+Al-Hakim Calls for All Iraqi Airports to Open to Iranian Flights-Islamic Invitation Turkey,islamicinvitationturkey.com,islamicinvitationturkey.com,Unrated,Center,1791050400.0,Center,82,79,8,96,2
+Toufique Khalidi's contribution to online journalism will be long remembered: Hifazat-e Islam,bdnews24.com,bdnews24.com,Unrated,Lean Right,1791053100.0,Lean Right,164,66,9,172,10
+Potential rabies exposures are up across North America,cheknews.ca,cheknews.ca,Unrated,Lean Left,1791059400.0,Lean Left,100,38,10,81,5
+Ken Urker's sister reveals he was 'humiliated' by Gypsy Rose Blanchard,dailymail.com,Dailymail,Lean Right,Lean Right,1791045900.0,Lean Right,145,91,11,151,116
+"In Tabuk, humanity and compassion came before politics",arabnews.com,arabnews.com,Unrated,Center,1791049500.0,Center,87,83,12,103,7
+"Norfolk’s Flock camera program draws support from police, criticism from residents",norfolkdailynews.com,norfolkdailynews.com,Unrated,Lean Left,1791054000.0,Lean Left,199,63,13,180,13
+Norwegian Escape Sets Sail for Europe Ahead of Drydock-Cruise Industry News | Cruise News,cruiseindustrynews.com,cruiseindustrynews.com,Unrated,Lean Right,1791041400.0,Lean Right,118,103,14,125,14
+‘Proud he is part of our nation's story’: Dubai Crown Prince praises Indian flydubai pilot Smit Machchhar's courage | Today News,livemint.com,livemint.com,Unrated,Lean Left,1791044100.0,Lean Left,25,96,15,11,112
+Latin Patriarch of Jerusalem mourns 2 Christian women killed by Israel in Gaza,middleeastmonitor.com,middleeastmonitor.com,Unrated,Lean Right,1791041400.0,Lean Right,175,104,16,184,103
+"Dubai Crown Prince Visits Captain Smit Machchhar, Says Brave Indian Pilot Embodies 'Highest Degrees Of Courage'",freepressjournal.in,freepressjournal.in,Unrated,Lean Left,1791040500.0,Lean Left,138,105,17,123,17
+"2 men rushed to hospital after drive-by shooting near Greenspoint, Houston police say",abc13.com,abc13.com,Unrated,Lean Right,1791040500.0,Lean Right,163,106,18,171,18
+Al Qaeda calls for copycats to target US citizens on planes while praising Dubai flight hijacker: ‘America will end’,nypost.com,New York Post,Lean Right,Lean Right,1791063900.0,Lean Right,157,25,19,163,19
+"Kidnappers give 24-hour ultimatum for abducted NYSC members, others",dailypost.ng,dailypost.ng,Unrated,Lean Right,1791051300.0,Lean Right,189,75,20,200,20
+"Azerbaijan, Turkey, Uzbekistan join forces in Karabakh exercise",euronews.com,euronews.com,Unrated,Center,1791060300.0,Center,1,35,21,2,21
+Re: When the Bar sees one side of bloodshed,dailytrust.com,dailytrust.com,Unrated,Center,1791034200.0,Center,204,123,22,199,22
+Ethiopian Troops Retake Mekelle Airport From TPLF,riotimesonline.com,riotimesonline.com,Unrated,Center,1791071100.0,Center,4,1,23,7,23
+Dubai Crown Prince Hamdan visits injured Indian pilot Machchhar in hospital-The Tribune,tribuneindia.com,tribuneindia.com,Unrated,Lean Left,1791043200.0,Lean Left,144,100,24,128,102
+Terrorists kill 15 villagers collecting firewood in Borno,nigerianeye.com,nigerianeye.com,Unrated,Lean Right,1791026100.0,Lean Right,71,139,25,62,25
+Jet-set life of glamorous London-based Russian beauty queen,dailymail.com,Dailymail,Lean Right,Lean Right,1791030600.0,Lean Right,194,131,26,204,26
+Sindh CM orders report on killing of five in Ratodero | The Express Tribune,tribune.com.pk,tribune.com.pk,Unrated,Lean Right,1791029700.0,Lean Right,206,133,27,214,27
+Who is the mystery co-pilot behind the Flydubai attack?,aljazeera.com,Aljazeera,Lean Left,Lean Left,1791021600.0,Lean Left,52,153,28,35,101
+"Thanks to vouchers, Orange’s private school enrollment soars",orlandosentinel.com,orlandosentinel.com,Unrated,Lean Left,1791045900.0,Lean Left,153,92,29,138,29
+“Crew were asking us to untie the terrorist”: Israeli passengers recall second threat during Flydubai hijack chaos!,organiser.org,organiser.org,Unrated,Lean Right,1791066600.0,Lean Right,160,18,30,167,30
+"Hundreds protest Israeli attacks on Palestine, Lebanon in Stockholm",middleeastmonitor.com,middleeastmonitor.com,Unrated,Center,1791055800.0,Center,66,52,31,86,31
+Indian pilot Machchhar recovering well after attack on Dubai-Tel Aviv flight-Daily Excelsior,dailyexcelsior.com,dailyexcelsior.com,Unrated,Lean Left,1791034200.0,Lean Left,171,120,32,156,129
+27 times royal women have borrowed the Queen's jewellery including her incredible wedding gift from one of the richest men in the world,hellomagazine.com,hellomagazine.com,Unrated,Lean Right,1791021600.0,Lean Right,85,154,33,76,33
+"Flydubai Hijack Investigation: Co-Pilot Attack, Cockpit Security, and Probe Findings",jagranjosh.com,jagranjosh.com,Unrated,Lean Left,1791022500.0,Lean Left,107,146,34,90,134
+"Vietnam, Japan expand cooperation in strategic technology fields",vietnam.vnanet.vn,vietnam.vnanet.vn,Unrated,Lean Right,1791027000.0,Lean Right,201,138,35,211,35
+Building a pathway to peace in Ukraine,cyprus-mail.com,cyprus-mail.com,Unrated,Center,1791013500.0,Center,47,172,36,70,36
+"""He wanted to crash the plane"": the co-pilot stabs the commander on the Dubai-Tel Aviv flight, Netanyahu evokes 9/11",thevermilion.com,thevermilion.com,Unrated,Lean Right,1791021600.0,Lean Right,203,155,37,212,37
+Maryland Used Discredited Science to Convict a Woman of Murdering Her Newborn,truthout.org,truthout.org,Unrated,Lean Left,1791054900.0,Lean Left,84,58,38,72,38
+Dubai Crown Prince praises Indian pilot Smit Machchhar after attack on Dubai-Tel Aviv flight-OrissaPOST,orissapost.com,orissapost.com,Unrated,Lean Left,1791036900.0,Lean Left,94,113,39,78,104
+"Urgent warning after healthy woman, 37, dies from altitude sickness",dailymail.com,Dailymail,Lean Right,Lean Right,1791033300.0,Lean Right,137,126,40,146,40
+Prince Harry and Meghan Markle spotted on first pub date since UK return,dailystar.co.uk,dailystar.co.uk,Unrated,Lean Right,1791020700.0,Lean Right,210,157,41,217,41
+Iubirea din trecut bate din nou la ușă. Două zodii vor fi puse în fața unei decizii-Ziarul Profit,ziarulprofit.ro,ziarulprofit.ro,Unrated,Lean Right,1791018900.0,Lean Right,185,164,42,194,105
+Mirela Retegan anunță că a câștigat Asia Express: ”Am câștigat mai mult decât un trofeu” - Ziarul Profit,ziarulprofit.ro,ziarulprofit.ro,Unrated,Lean Right,1791018900.0,Lean Right,187,165,43,198,43
+flydubai attack: Dubai Crown Prince praises Indian pilot Machchhar,thehindu.com,thehindu.com,Unrated,Lean Left,1791036000.0,Lean Left,115,117,44,98,110
+Indian pilot Smit Machchhar 'recovering well' after attack on Dubai-Tel Aviv flight,indiatimes.com,economictimes.indiatimes.com,Unrated,Lean Left,1791030600.0,Lean Left,102,130,45,84,106
+Senior cleric Ammar al‑Hakim demands opening of all Iraqi airports to Iranian flights,presstv.co.uk,presstv.co.uk,Unrated,Center,1791017100.0,Center,142,168,46,157,109
+The Morning Muster: A Column For and By Veterans,rocklandtimes.com,rocklandtimes.com,Unrated,Lean Right,1791037800.0,Lean Right,167,111,47,176,47
+"Home Minister Amit Shah to visit Medak, Karimnagar on Oct 4",siasat.com,siasat.com,Unrated,Lean Right,1791015300.0,Lean Right,156,171,48,161,48
+Big News Network,bignewsnetwork.com,bignewsnetwork.com,Unrated,Lean Left,1791020700.0,Lean Left,58,156,49,40,49
+Who Is Hamam Alhamami? Omani Co-Pilot Accused Of Attacking Indian Pilot Smit Machchhar,oneindia.com,oneindia.com,Unrated,Lean Left,1791005400.0,Lean Left,43,189,50,28,117
+"Co-pilot in FlyDubai attack is identified, and other Mideast developments",wsbradio.com,wsbradio.com,Unrated,Center,1791071100.0,Center,38,3,51,54,51
+How India Got David Headley To Testify In 26/11 Case: Ujjwal Nikam Reveals Strategy That Turned LeT Operative Into Approver,freepressjournal.in,freepressjournal.in,Unrated,Lean Left,1791054000.0,Lean Left,166,62,52,147,52
+"Omani pilot used ‘crash axe’ in cockpit to attack Captain Smit Machchhar, attempted ‘terrorist attack’: UAE",hindustantimes.com,hindustantimes.com,Unrated,Lean Left,1791012600.0,Lean Left,212,175,53,193,111
+Exclusive | Over 5K rapes were reported at US colleges in one year: Here are the schools most plagued by sexual violence,nypost.com,New York Post,Lean Right,Lean Right,1791050400.0,Lean Right,120,81,54,130,54
+Who is Hamam Al Hammami? FlyDubai co-pilot alleged attacker ID'd: Reports,newsweek.com,Newsweek,Center,Center,1791009900.0,Center,154,183,55,168,55
+Flydubai incident: Dubai Crown Prince praises Indian pilot Smit Machchhar after mid-air cockpit attack,indiatimes.com,economictimes.indiatimes.com,Unrated,Lean Left,1791033300.0,Lean Left,135,125,56,121,119
+Unresolved Financial Dispute Cited as Motive in Plovdiv Murder-Novinite.com-Sofia News Agency,novinite.com,novinite.com,Unrated,Lean Left,1790988300.0,Lean Left,59,211,57,41,57
+Sahaya International to celebrate anniversary on Oct. 17,davisenterprise.com,davisenterprise.com,Unrated,Lean Right,1791054900.0,Lean Right,149,59,58,154,58
+"Benjamin Netanyahu says British gov't still an ally of Israel, warns of rogue actors | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791036000.0,Center,197,118,59,197,115
+"I hired cars to get their drivers abducted by my gang, kidnap suspect reveals",tribuneonlineng.com,tribuneonlineng.com,Unrated,Lean Right,1791002700.0,Lean Right,105,190,60,108,60
+FlyDubai co-pilot was barred by Oman over extremism concerns,siasat.com,siasat.com,Unrated,Lean Left,1790999100.0,Lean Left,62,198,61,45,61
+Man Taken to Villa Marista After Protesting with Banner at Havana Capitol,cubaheadlines.com,cubaheadlines.com,Unrated,Lean Right,1791056700.0,Lean Right,177,50,62,185,62
+The Israeli surgeon who flew to Georgia on Yom Kippur for emergency operation | The Jerusalem Post,jpost.com,Jpost,Center,Center,1791019800.0,Center,134,163,63,150,63
+"PM announces Rs12.5 million, housing for families of Pakistanis killed off Somalia-Pakistan Times",pakistantimes.com,pakistantimes.com,Unrated,Lean Left,1791000000.0,Lean Left,122,195,64,106,64
+Half a BILLION pounds paid out for medical blunders in Scotland,dailymail.com,Dailymail,Lean Right,Lean Right,1791057600.0,Lean Right,173,47,65,181,65
+"Government, PPP and PTI-led opposition to resume talks after opening round ends without breakthrough-Pakistan Times",pakistantimes.com,pakistantimes.com,Unrated,Center,1791000000.0,Center,182,196,66,188,66
+Andrew Tucker elevated to top despite disease,sanews.gov.za,sanews.gov.za,Unrated,Lean Right,1790997300.0,Lean Right,125,199,67,134,67
+Israeli Ambassador to US Says Son Remains on Life Support as Netanyahu Visits Hospital,algemeiner.com,algemeiner.com,Unrated,Lean Right,1790994600.0,Lean Right,127,201,68,139,68
+"Social media giants allowing illegal tobacco ads, Quit says",abc.net.au,Abc,Lean Left,Lean Left,1791061200.0,Lean Left,170,34,69,153,69
+Injured Indian flydubai pilot Smit Machchhar 'recovering well',siasat.com,siasat.com,Unrated,Lean Left,1791022500.0,Lean Left,113,147,70,95,172
+Wounded Flydubai Captain Recounts Fight To Save 174 Passengers-Worthy Christian News,worthynews.com,worthynews.com,Unrated,Lean Right,1790992800.0,Lean Right,131,203,71,142,113
+Death of a Facebook Activist,newsweekpakistan.com,newsweekpakistan.com,Unrated,Lean Left,1791010800.0,Lean Left,178,180,72,162,72
+AGB,funkytaurusmedia.com,funkytaurusmedia.com,Unrated,Lean Right,1791009000.0,Lean Right,195,186,73,207,73
+Culture refocuses attention on the Palestinian cause: ‘It has always been central to political struggle’,elpais.com,english.elpais.com,Unrated,Center,1791058500.0,Center,95,41,74,118,74
+Logan High takes a ‘legend-trip’ at St. Anne’s Retreat,hjnews.com,hjnews.com,Unrated,Lean Left,1790993700.0,Lean Left,213,202,75,196,75
+Omani co-pilot linked to Flydubai cockpit attack identified,hindustantimes.com,hindustantimes.com,Unrated,Lean Left,1790987400.0,Lean Left,92,213,76,75,151
+Iraq grants Iranian airlines 40 daily Najaf flights after US exemption-Grenada Chronicle – Daily Grenada And Caribbean News,grenadachronicle.com,grenadachronicle.com,Unrated,Center,1790989200.0,Center,150,209,77,165,114
+"Flydubai pilot attacked captain with cockpit’s crash ax in attempted terrorist attack, UAE official says",nbcnews.com,NBC News,Lean Left,Lean Left,1791028800.0,Lean Left,110,134,78,93,118
+Full text: Cardinal Tagle’s homily at Fulton Sheen beatification,aleteia.org,aleteia.org,Unrated,Lean Left,1790990100.0,Lean Left,188,207,79,170,79
+Friend of stabbed pilot says flydubai attack was 'shattering',abc.net.au,Abc,Lean Left,Lean Left,1790985600.0,Lean Left,93,219,80,77,80
+Exclusive: Netanyahu says Britain is a rogue state under Burnham,dailymail.com,Dailymail,Lean Right,Lean Right,1790986500.0,Lean Right,128,217,81,140,81
+Mother of San Jose girl whose asthma death was ruled a homicide: ‘I did everything I could’,pressdemocrat.com,pressdemocrat.com,Unrated,Lean Left,1791054000.0,Lean Left,31,61,82,21,82
+"From Yemen to Egypt, interconnected conflicts reshape security in Red Sea | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791053100.0,Center,5,64,83,10,83
+Collision course: Are Israel and Turkey headed for confrontation? | The Jerusalem Post,jpost.com,Jpost,Center,Center,1791036000.0,Center,21,115,84,26,84
+Horror tales from public hospitals,thesun.ng,thesun.ng,Unrated,Lean Left,1790991000.0,Lean Left,28,204,85,15,85
+Charge Bheki Cele: police forensic report,timeslive.co.za,timeslive.co.za,Unrated,Lean Right,1791066600.0,Lean Right,215,21,86,218,86
+‘Elon is my prophet’: how Musk’s Doge team took a wrecking ball to Washington,theguardian.com,The Guardian,Lean Left,Lean Left,1791007200.0,Lean Left,168,187,87,148,87
+From cockpit altercation to ‘terrorist act’: flydubai FZ1073 timeline,gulfnews.com,gulfnews.com,Unrated,Lean Left,1791025200.0,Lean Left,139,141,88,124,88
+"Former Hamas hostage Eli Sharabi honors slain family through advocacy, activism | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791019800.0,Center,24,159,89,31,89
+Coast Guard searching off Nantucket for missing medical transport plane with 6 onboard,wmur.com,wmur.com,Unrated,Lean Right,1791049500.0,Lean Right,159,85,90,166,90
+CT man allegedly stalked a woman using a GPS tracker. She was found shot in the head.,courant.com,courant.com,Unrated,Lean Right,1791022500.0,Lean Right,126,148,91,135,91
+The long road home: how EU protection policy is affecting Ukrainian refugees,lrt.lt,lrt.lt,Unrated,Lean Right,1791021600.0,Lean Right,22,150,92,25,92
+Houthi attacks in Saudi Arabia expose gaps in Pakistan's defence commitments,ianslive.in,ianslive.in,Unrated,Center,1791028800.0,Center,143,135,93,158,93
+"Ethiopian federal forces retake Mekelle airport from Tigrayan fighters, residents say",news4jax.com,news4jax.com,Unrated,Lean Right,1791066600.0,Lean Right,88,17,94,80,94
+Failed execution of Christa Pike is the latest grisly error in America’s death chambers,pressdemocrat.com,pressdemocrat.com,Unrated,Lean Right,1791071100.0,Lean Right,97,5,95,97,95
+California Man Accused Of Routing More Than $300 Million In Restricted Servers To China,zerohedge.com,zerohedge.com,Unrated,Lean Right,1791058500.0,Lean Right,217,42,96,219,96
+Partner of Gypsy Rose Blanchard found dead in Louisiana home,theguardian.com,The Guardian,Lean Left,Lean Left,1790987400.0,Lean Left,130,215,97,114,97
+VGU and Pushkin Institute signed agreement to expand India-Russia academic collaboration,bangladeshsun.com,bangladeshsun.com,Unrated,Lean Right,1791034200.0,Lean Right,196,122,98,208,98
+"The Patriot Weekly – September 27,2026",wgmd.com,wgmd.com,Unrated,Center,1791066600.0,Center,169,19,99,173,99
+Celebs Hail Captain Smit Machchhar’s Bravery After Flydubai Mid-Air Incident,deccanchronicle.com,deccanchronicle.com,Unrated,Lean Left,1790997300.0,Lean Left,152,200,100,136,100
+HISTORY | Punjabi Muslim Malaysians and the heritage we must not erase | Malaysiakini,malaysiakini.com,malaysiakini.com,Unrated,Lean Right,1791071100.0,Lean Right,151,6,101,155,28
+Jewish communities on high alert after flydubai attack | The Jerusalem Post,jpost.com,Jpost,Center,Center,1790986500.0,Center,53,216,102,74,24
+Golden State Killer's ex-fiancée breaks silence in first interview,dailymail.com,Dailymail,Lean Right,Lean Right,1790985600.0,Lean Right,193,220,103,203,16
+IDF kills 2 commanders of Islamic Jihad’s rocket array in Gaza,nypost.com,New York Post,Lean Right,Lean Right,1791056700.0,Lean Right,190,51,104,201,39
+AI Decodes 217-Year-Old Napoleon Cipher in Just Six Hours,ancient-origins.net,ancient-origins.net,Unrated,Lean Right,1791046800.0,Lean Right,220,90,105,220,42
+North Korea’s Kim Yo Jong says intermediate-range missile test was conducted-KSEV Radio,ksevradio.com,ksevradio.com,Unrated,Lean Right,1791034200.0,Lean Right,205,124,106,213,45
+North Korea says test of intermediate-range strategic missile included use of AI,vanguardngr.com,vanguardngr.com,Unrated,Lean Right,1791043200.0,Lean Right,155,101,107,160,107
+"AU Urges Ethiopia, Eritrea and Egypt to Show Restraint",riotimesonline.com,riotimesonline.com,Unrated,Center,1791071100.0,Center,12,2,108,18,108
+"Bodies of Pakistanis killed in Somalia being repatriated, arrive in Addis Ababa: PMO | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,Lean Right,1791062100.0,Lean Right,162,31,109,169,46
+Public health advocates express concern about nominee to lead the FDA,progressive-charlestown.com,progressive-charlestown.com,Unrated,Lean Left,1791046800.0,Lean Left,129,89,110,113,44
+UAE: Flydubai co-pilot attempted to execute terror attack with an ax,clevelandjewishnews.com,clevelandjewishnews.com,Unrated,Lean Left,1791052200.0,Lean Left,198,70,111,179,53
+Thirteen Prince William officers graduate from Session 64,potomaclocal.com,potomaclocal.com,Unrated,Lean Left,1791047700.0,Lean Left,29,88,112,17,15
+Pro-Israel advocates hound Green Party members over 'Zionism is Racism' motion,middleeasteye.net,middleeasteye.net,Unrated,Center,1791066600.0,Center,176,20,113,177,71
+The truth is out there: Basingstoke's strangest UFO sightings through history,basingstokegazette.co.uk,basingstokegazette.co.uk,Unrated,Lean Left,1791009900.0,Lean Left,192,184,114,174,77
+Inside a tiny prairie town relying on immigrants for hospital work,abc17news.com,abc17news.com,Unrated,Lean Left,1791065700.0,Lean Left,148,22,115,132,1
+Swiss film commission aims to clear up royal mess,swissinfo.ch,swissinfo.ch,Unrated,Lean Right,1791022500.0,Lean Right,183,149,116,192,11
+"AI data centers, explained: Why do tech companies request NDAs? What's a moratorium?",kcra.com,kcra.com,Unrated,Lean Left,1791000900.0,Lean Left,161,193,117,145,50
+RCCG evacuates another 105 Nigerians from South Africa,thenationonlineng.net,thenationonlineng.net,Unrated,Lean Left,1791045000.0,Lean Left,200,95,118,182,78
+Don’t let Flydubai terror scare derail Abraham Accords progress * WorldNetDaily * by Josh Hammer,wnd.com,wnd.com,Unrated,Center,1790987400.0,Center,114,214,119,141,56
+"Iran targets Hormuz ships with 360 missile, drone strikes",bankingnews.gr,bankingnews.gr,Unrated,Center,1791029700.0,Center,64,132,120,83,120
+"After Karachi, War!",newsweekpakistan.com,newsweekpakistan.com,Unrated,Lean Left,1791010800.0,Lean Left,8,178,121,1,121
+Ukraine war vets stop in Hawaii to speak about experiences | Honolulu Star-Advertiser,staradvertiser.com,staradvertiser.com,Unrated,Center,1791026100.0,Center,214,140,122,205,122
+Balochistan: The Female Face Of Insurgency – Analysis,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791027900.0,Lean Right,108,136,123,111,123
+"""Exceptionally brave, showed great physical and mental resolve"": IAF chief on Capt Smit Machchhar",arabherald.com,arabherald.com,Unrated,Lean Right,1791019800.0,Lean Right,55,161,124,48,124
+What we know and don't know about how Iran uses asymmetric warfare,asiaone.com,asiaone.com,Unrated,Center,1791016200.0,Center,83,170,125,99,125
+"Pakistan’s diplomacy rooted in peace, says envoy as Hartford Peacebuilding students visit embassy-Pakistan Observer",pakobserver.net,pakobserver.net,Unrated,Center,1791033300.0,Center,219,127,126,210,126
+"India calls for WTO compliant measures to address trade distortions, dumping & predatory pricing",theindianawaaz.com,theindianawaaz.com,Unrated,Lean Right,1791051300.0,Lean Right,98,72,127,100,127
+How to Kill a Defence Industry – Tirana Examiner,tiranaexaminer.com,tiranaexaminer.com,Unrated,Lean Left,1791044100.0,Lean Left,106,97,128,87,128
+《TAIPEI TIMES》 Foreign minister to attend Phoenix office opening-焦點-自由時報電子報,ltn.com.tw,news.ltn.com.tw,Unrated,Lean Right,1791058500.0,Lean Right,90,40,129,85,32
+Victoria Beckham alludes to missing Brooklyn after he snubs Paris fashion show-AOL,aol.co.uk,aol.co.uk,Unrated,Lean Right,1791018000.0,Lean Right,207,167,130,215,130
+"Govt-PTI talks hit deadlock over Imran Khan's access to doctors, KP counterterrorism measures",geo.tv,geo.tv,Unrated,Center,1791042300.0,Center,91,102,131,110,131
+National Elites Day: Remembering Iranian scientists and academics martyred in two imposed wars,presstv.co.uk,presstv.co.uk,Unrated,Center,1791034200.0,Center,180,121,132,183,132
+Afridi doubles down on Oct 4 march as govt warns against rhe-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Center,1791055800.0,Center,111,54,133,137,133
+"Iran Loaded Zero Crude Oil In September, Bessent Says",taiwansun.com,taiwansun.com,Unrated,Center,1791045000.0,Center,9,93,134,12,34
+U.A.E. says co-pilot on FlyDubai plane that nearly crashed attacked captain with cockpit's crash axe | CBC News,cbc.ca,Cbc,Lean Left,Lean Left,1791038700.0,Lean Left,60,110,135,44,135
+RCMP officer found not guilty of leaking police data to help Rwanda | CBC News,cbc.ca,Cbc,Lean Left,Lean Left,1791011700.0,Lean Left,132,176,136,116,136
+"Yemen sees widest escalation in 3 weeks as displacement nears 200,000 | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,Center,1791024300.0,Center,191,142,137,191,137
+Algeria’s Green Hydrogen Moment: From Declaration To Bankable Reality – OpEd,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791022500.0,Lean Right,6,144,138,5,138
+Two UK Terror Cases Raise Questions Over Possible Iran Involvement,arabherald.com,arabherald.com,Unrated,Center,1791036000.0,Center,3,114,139,4,139
+ang rape of a 20-year-old Azerbaijani national in Lahore-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Lean Left,1791055800.0,Lean Left,179,56,140,164,140
+Free Republic,freerepublic.com,freerepublic.com,Unrated,Lean Left,1791063000.0,Lean Left,140,30,141,126,141
+"Remains of Bulgaria’s Czar Samuel return ‘home’ after 1,000 years",aljazeera.com,Aljazeera,Lean Left,Lean Left,1791070200.0,Lean Left,202,7,142,186,142
+"Salman Khan, Ranveer Singh, R Madhavan, Vicky Kaushal and others celebs praise flydubai 'Dhurandhar' pilot Smit Machchhar: 'Well done, bro'",indiatimes.com,economictimes.indiatimes.com,Unrated,Lean Right,1791009900.0,Lean Right,20,182,143,23,143
+The new Dynamics of the Role of the Military in Peace and Security in African States,graphic.com.gh,graphic.com.gh,Unrated,Center,1791039600.0,Center,36,108,144,47,144
+"Nigeria: Anglican Primate preaches integrity, national transformation in leadership-Blueprint Newspapers Limited",blueprint.ng,blueprint.ng,Unrated,Lean Left,1791049500.0,Lean Left,174,86,145,159,145
+Foreign minister to attend Phoenix office opening-Taipei Times,taipeitimes.com,taipeitimes.com,Unrated,Lean Right,1791049500.0,Lean Right,117,84,146,122,146
+Fuel Imports Challenge Cuban Government's Claims on Oil Supply,cubaheadlines.com,cubaheadlines.com,Unrated,Lean Right,1791056700.0,Lean Right,172,49,147,178,147
+The Rented Republic: Why Abu Dhabi And Mogadishu Keep Colliding – OpEd,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791036900.0,Lean Right,26,112,148,27,148
+NYSC kidnap: N950m ransom throws families into panic,punchng.com,punchng.com,Unrated,Lean Right,1790985600.0,Lean Right,72,218,149,65,149
+Europe fortifies itself against Russia’s hybrid war,elpais.com,english.elpais.com,Unrated,Center,1791039600.0,Center,77,109,150,94,150
+Makkah pact members to hold emergency talks on Houthis: Dar,samaa.tv,samaa.tv,Unrated,Center,1791021600.0,Center,39,151,151,56,76
+"Israeli forces shell southern Syria, raid village and fire at journalists",arabnews.com,arabnews.com,Unrated,Center,1791067500.0,Center,51,14,152,73,152
+Pakistan says Mecca pact members to hold emergency talks on engaging Houthis,asiaone.com,asiaone.com,Unrated,Center,1791000000.0,Center,44,194,153,66,153
+Suhail Al Mazrouei leads UAE delegation to Kazakhstan to boost cooperation in key sectors,afghanistansun.com,afghanistansun.com,Unrated,Center,1791066600.0,Center,30,16,154,38,154
+"PM announces Rs12.5m aid, homes, free education and healthca-Pakistan Today",pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Lean Right,1790987400.0,Lean Right,76,212,155,68,155
+Makkah alliance calls emergency meeting | The Express Tribune,tribune.com.pk,tribune.com.pk,Unrated,Center,1790989200.0,Center,16,208,156,24,156
+Michigan foster kids struggle after aging out of state system,ironmountaindailynews.com,ironmountaindailynews.com,Unrated,Lean Left,1791010800.0,Lean Left,80,179,157,67,157
+Dizon pushes nature-based solutions in flood-prone Bulacan,manilatimes.net,manilatimes.net,Unrated,Lean Left,1791053100.0,Lean Left,121,65,158,104,158
+War and diplomatic crisis in the Horn of Africa: Why Ethiopia is at odds with its neighbors,greekherald.com,greekherald.com,Unrated,Center,1790990100.0,Center,23,205,159,29,159
+"Aboard the USS George Washington, young sailors adjust to war with Iran",hot96.com,hot96.com,Unrated,Lean Right,1791030600.0,Lean Right,56,129,160,51,160
+Zelensky vows more oil refinery strikes in Russia despite Trump appeal,newsweek.com,Newsweek,Center,Center,1791067500.0,Center,33,13,161,42,161
+World powers gather in Pacific to chart climate battle,nepalnational.com,nepalnational.com,Unrated,Center,1791057600.0,Center,37,43,162,50,162
+"New books by So. AZ authors: Novels, desert beauty, alien survival guide and more",tucson.com,tucson.com,Unrated,Lean Right,1791051300.0,Lean Right,86,71,163,79,163
+"Around the world, People fight for Palestine as Authorities crack Down",juancole.com,juancole.com,Unrated,Lean Right,1791010800.0,Lean Right,2,177,164,3,164
+"West Bank: Zionist Escalation Leaves Injuries, Arrests and Settler Attacks in Its Wake-Islamic Invitation Turkey",islamicinvitationturkey.com,islamicinvitationturkey.com,Unrated,Lean Right,1791050400.0,Lean Right,119,80,165,127,165
+The elephant in the room,theglobeandmail.com,Theglobeandmail,Center,Center,1791022500.0,Center,11,145,166,16,166
+North Korea Fires Ballistic Missile Toward Sea Amid Tensions With South Korea,moroccoworldnews.com,moroccoworldnews.com,Unrated,Right,1791063900.0,Right,186,26,167,195,167
+Will The Horn Of Africa Become The Latest Regional Battleground? – Analysis,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791032400.0,Lean Right,13,128,168,14,168
+Ethiopia's Tigray Rebels Abandon Regional Capital as Govt Forces Advance,deccanchronicle.com,deccanchronicle.com,Unrated,Center,1791051300.0,Center,181,74,169,187,169
+"Chad Lowe's daughter Mabel, 17, pens tribute after Fiona's suicide",dailymail.com,Dailymail,Lean Right,Lean Right,1791061200.0,Lean Right,146,33,170,152,170
+Terrorist images found on Flydubai suspect’s social media-Egypt Independent,egyptindependent.com,egyptindependent.com,Unrated,Lean Left,1791043200.0,Lean Left,19,98,171,9,171
+Iranians charged with plotting terror attack on UK Jews appear in court | The Jerusalem Post,jpost.com,Jpost,Center,Center,1791053100.0,Center,209,67,172,202,70
+British Gurkha Pension Dispute: A Long-Running Issue Still Without a Settlement,reviewnepal.com,reviewnepal.com,Unrated,Center,1791054900.0,Center,14,57,173,22,173
+Laos’s New Facility Hands China Greater Military Influence Over Southeast Asia: Analysts,theepochtimes.com,The Epoch Times,Lean Right,Lean Right,1791069300.0,Lean Right,141,9,174,149,174
+"Africa’s Intra-Trade Stuck At 18% As Dangote Eyes Egypt Energy, Fertiliser And Cement Investments | Naija247news",naija247news.com,naija247news.com,Unrated,Center,1791071100.0,Center,74,4,175,92,175
+AI groups are spending millions to influence the midterms | Honolulu Star-Advertiser,staradvertiser.com,staradvertiser.com,Unrated,Center,1791061200.0,Center,96,32,176,119,176
+Lives of children miners,dailytrust.com,dailytrust.com,Unrated,Lean Right,1790999100.0,Lean Right,17,197,177,19,177
+Von der Leyen praises G7 plan to release diesel and oil reserves,jowhar.com,jowhar.com,Unrated,Lean Right,1791009900.0,Lean Right,7,181,178,8,178
+Rev. Gubazire Ordained Fifth Bishop of Kabale Diocese,ugandaonline.net,ugandaonline.net,Unrated,Lean Left,1791063000.0,Lean Left,65,27,179,49,179
+"Israeli tourists in Thailand face protests, discrimination and hostility | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791019800.0,Center,10,158,180,13,180
+Ukraine Calls India’s Ceasefire Proposal ‘Broadest’,deccanchronicle.com,deccanchronicle.com,Unrated,Center,1791057600.0,Center,68,44,181,88,181
+"Chinese Rights Lawyer Released After Prison Cancer Diagnosis, Seeks Review of Disbarment",theepochtimes.com,The Epoch Times,Lean Right,Lean Right,1790988300.0,Lean Right,35,210,182,34,182
+"‘Sadness, cynicism and deep disappointment’: the Cornell gang-rape case and the failure of #MeToo",theguardian.com,The Guardian,Lean Left,Lean Left,1791035100.0,Lean Left,79,119,183,63,183
+"New parliament, same old exclusion: Latvia's Russians are running out of options",russiaherald.com,russiaherald.com,Unrated,Center,1791067500.0,Center,218,15,184,209,184
+Two Iranians accused of plot to target Jewish people in Manchester in court,manchestereveningnews.co.uk,manchestereveningnews.co.uk,Unrated,Lean Right,1791027000.0,Lean Right,46,137,185,39,185
+'Like African Americans during segregation': How Russians became second-class 'non-citizens' inside the EU,africaleader.com,africaleader.com,Unrated,Center,1791065700.0,Center,216,23,186,206,186
+"As India and China repair ties, a Tibet film tells the story of forgotten resistance",the-independent.com,the-independent.com,Unrated,Lean Left,1791063000.0,Lean Left,124,29,187,109,187
+Zelenskyy says Ukraine will intensify oil refinery attacks as Kyiv bridges come under fire,dw.com,dw.com,Unrated,Center,1791050400.0,Center,73,78,188,91,188
+"Cuba Travel Scam Families Say They Lost Up to US$6,000",riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791052200.0,Lean Right,104,68,189,107,189
+‘Trauma still there’: A decades-old standoff returns to Northern Ireland-Grenada Chronicle – Daily Grenada And Caribbean News,grenadachronicle.com,grenadachronicle.com,Unrated,Lean Left,1791019800.0,Lean Left,81,162,190,69,190
+Thomas Randolph said a masked gunman killed his wife. Then detectives uncovered a pattern.,mamamia.com.au,mamamia.com.au,Unrated,Lean Left,1791006300.0,Lean Left,78,188,191,58,191
+"‘Trauma still there’: A decades-old standoff returns to Northern Ireland-Dominican Republic Post – Caribbean News, Business, Travel & Culture",dominicanrepublicpost.com,dominicanrepublicpost.com,Unrated,Lean Left,1791016200.0,Lean Left,67,169,192,52,192
+Houthis attack Riyadh oil refinery as Saudis hit back in Yemen,dailymail.com,Dailymail,Lean Right,Lean Right,1791051300.0,Lean Right,99,73,193,101,193
+Xi-Trump summit drew Chinese CEOs. So why couldn’t they get a seat at the table?,thestar.com.my,thestar.com.my,Unrated,Center,1791050400.0,Center,41,77,194,61,194
+Mood at Cornell University darkens amid mounting pressure on investigators of alleged sex assault,ktvz.com,ktvz.com,Unrated,Lean Left,1791069300.0,Lean Left,147,10,195,131,195
+Tucker Carlson sparks backlash with Hitler claim: 'He needs help',newsweek.com,Newsweek,Center,Center,1791043200.0,Center,27,99,196,36,196
+Kashmir: A Call for Peaceful Settlement and Meaningful Participation of Kashmiris in Negotiations,pressenza.com,pressenza.com,Unrated,Center,1791000900.0,Center,61,192,197,82,197
+Two Iranian men appear in UK court over alleged terror plot against Jewish targets,dw.com,dw.com,Unrated,Center,1791045000.0,Center,69,94,198,89,198
+"EU pledges more funding for Nigerian artists, cultural events",punchng.com,punchng.com,Unrated,Lean Right,1791069300.0,Lean Right,112,8,199,115,199
+Nurse will face 6 murder charges for Windsor Hills collision,dailybreeze.com,dailybreeze.com,Unrated,Lean Left,1790990100.0,Lean Left,45,206,200,30,200
+"Walz Cuts Fuel Costs for Farmers and Truckers, Wraps Nordic Trade Trip",newsroomamerica.com,newsroomamerica.com,Unrated,Lean Right,1791036000.0,Lean Right,70,116,201,60,201
+Prince Harry put firmly in his place after making demand to Charles and William,dailystar.co.uk,dailystar.co.uk,Unrated,Lean Right,1791012600.0,Lean Right,32,174,202,32,202
+St Kitts and Nevis Geothermal Plant Gets EU Offer,riotimesonline.com,riotimesonline.com,Unrated,Center,1791019800.0,Center,40,160,203,59,203
+Suriname Sends Second Rice Aid Shipment to Venezuela,riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791052200.0,Lean Right,109,69,204,112,204
+"Victim of fatal Culver CityBus shooting was longtime bus driver, loving family man",latimes.com,Los Angeles Times,Lean Left,Lean Left,1791068400.0,Lean Left,133,11,205,117,205
+"UK Ambassador to Kuwait: Britain Has Changed Its Policy, Tone and Actions on Israel",arabtimesonline.com,arabtimesonline.com,Unrated,Center,1791060300.0,Center,89,37,206,105,206
+ANALYSIS | Netanyahu is flying freely over Canada as his international arrest warrant remains in place | CBC News,cbc.ca,Cbc,Lean Left,Lean Left,1791018000.0,Lean Left,15,166,207,6,207
+Bulgaria Honors Tsar Samuel with Grand State Ceremony in Sofia-Novinite.com-Sofia News Agency,novinite.com,novinite.com,Unrated,Lean Right,1791039600.0,Lean Right,18,107,208,20,208
+The strategy and program of the SEP in the fight against the JVP government and capitalism,wsws.org,wsws.org,Unrated,Center,1791023400.0,Center,42,143,209,64,209
+King Charles put Prince Harry firmly in his place over Meghan demands-AOL,aol.co.uk,aol.co.uk,Unrated,Lean Right,1791009000.0,Lean Right,57,185,210,53,210
+Was a Warning Missed? flydubai Co-Pilot’s Reported Past Puts Hiring Under Scrutiny,openthemagazine.com,openthemagazine.com,Unrated,Lean Left,1791001800.0,Lean Left,75,191,211,55,211
+"Obasanjo, Jonathan, Gowon, others pay tribute to late Aso Rock chaplain, William Okoye",premiumtimesng.com,premiumtimesng.com,Unrated,Lean Right,1791051300.0,Lean Right,208,76,212,216,212
+Saudi Arabia plans major offensive against Houthis,samaa.tv,samaa.tv,Unrated,Center,1791021600.0,Center,49,152,213,71,213
+"Federal Judge Blocks Medicaid Cutoff for More Than 800 Washington Immigrants on SSI as 10,000 Others Lose Coverage",medicaldaily.com,medicaldaily.com,Unrated,Lean Left,1791048600.0,Lean Left,50,87,214,33,214
+"Chile, El Salvador Back Morocco’s Sahara Autonomy Plan at UN",moroccoworldnews.com,moroccoworldnews.com,Unrated,Center,1791049500.0,Center,34,82,215,46,215
+"US Muslim group urges White House, Congress to demand releas-Pakistan Today",pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Center,1791055800.0,Center,103,53,216,129,216
+UK Court Hears Men Surveyed Synagogue Previously Targeted in Attack,jowhar.com,jowhar.com,Unrated,Lean Right,1791063000.0,Lean Right,101,28,217,102,217
+Mahmoud Khalil: “We Can’t Afford to Stay Silent”,theintercept.com,theintercept.com,Unrated,Lean Left,1791013500.0,Lean Left,54,173,218,37,218
+"Israeli PM Netanyahu invites 'true hero' Captain Smit, PM Modi to light Independence Day flame",ianslive.in,ianslive.in,Unrated,Lean Left,1791055800.0,Lean Left,158,55,219,143,219
+Texas seniors are getting a huge property tax break. Everyone else is picking up the tab.,sacurrent.com,sacurrent.com,Unrated,Lean Left,1791054900.0,Lean Left,211,60,220,190,220

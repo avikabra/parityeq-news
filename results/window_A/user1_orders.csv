@@ -1,11 +1,221 @@
-title,domain,outlet,lean,seendate_epoch,Before (ingested order),Newest first,Utility sorted,Label balance,Swap repair (ours)
-No one expected Leo to be pope — except everyone who knew him as 'Bob',npr.org,NPR,Lean Left,1791028800.0,5,8,7,1,9
-Waco is getting wealthier — but housing is getting harder to afford-The Baylor Lariat,baylorlariat.com,baylorlariat.com,Unrated,1791026100.0,7,9,10,7,2
-War on Iran could end soon: US president-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,1791055800.0,8,1,1,8,4
-"María Elvira Salazar and her broken promise to half a million Cubans: ‘She presented herself as our advocate, but she manipulated us’",elpais.com,english.elpais.com,Unrated,1791039600.0,6,5,8,6,5
-The strategy and program of the SEP in the fight against the JVP government and capitalism,wsws.org,wsws.org,Unrated,1791023400.0,4,10,9,5,6
-"Netanyahu shared new intelligence on Iran’s nuclear ambitions with UAE leader, source says-Egypt Independent",egyptindependent.com,egyptindependent.com,Unrated,1791043200.0,3,4,2,4,1
-Thousands march in Cape Town for freedom in Palestine,groundup.org.za,groundup.org.za,Unrated,1791050400.0,9,2,3,9,7
-"Dar, British envoy discuss Pakistan-UK ties, regional situation: FO | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,1791036000.0,2,6,4,3,3
-"Missionary pilot in Africa recounts harrowing hijacking experience, visits campus for Liberty’s Global Focus Week | Liberty News",liberty.edu,liberty.edu,Unrated,1791045900.0,10,3,5,10,8
-Will The Horn Of Africa Become The Latest Regional Battleground? – Analysis,eurasiareview.com,Eurasiareview,Lean Right,1791032400.0,1,7,6,2,10
+title,domain,outlet,lean_source,lean_article,seendate_epoch,lean,Before (ingested order),Newest first,Utility sorted,Label balance,Swap repair (ours)
+"Hearing truth, honouring survivors: Orange Shirt Society hosts community breakfast-Williams Lake Tribune",wltribune.com,wltribune.com,Unrated,Lean Left,1791063900.0,Lean Left,192,24,1,172,5
+"Chile, El Salvador Back Morocco’s Sahara Autonomy Plan at UN",moroccoworldnews.com,moroccoworldnews.com,Unrated,Center,1791049500.0,Center,43,74,2,53,7
+War on Iran could end soon: US president-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Center,1791055800.0,Center,139,47,3,151,105
+"CaRWAN protests ‘unlawful’ arrests of Noida workers, activists near Jantar Mantar, 70 detained",thehindu.com,thehindu.com,Unrated,Lean Right,1791059400.0,Lean Right,101,35,4,96,4
+"Chivayo, gold and guns: How does Malawi fit in? - Malawi24",malawi24.com,malawi24.com,Unrated,Lean Right,1791051300.0,Lean Right,140,66,5,139,9
+"Netanyahu shared new intelligence on Iran’s nuclear ambitions with UAE leader, source says-Egypt Independent",egyptindependent.com,egyptindependent.com,Unrated,Center,1791043200.0,Center,47,97,6,61,13
+Thousands march in Cape Town for freedom in Palestine,groundup.org.za,groundup.org.za,Unrated,Center,1791050400.0,Center,169,72,7,173,116
+"Dar, British envoy discuss Pakistan-UK ties, regional situation: FO | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,Center,1791036000.0,Center,37,112,8,48,8
+"Missionary pilot in Africa recounts harrowing hijacking experience, visits campus for Liberty’s Global Focus Week | Liberty News",liberty.edu,liberty.edu,Unrated,Lean Left,1791045900.0,Lean Left,202,84,9,187,1
+King Charles will not apologize over slavery issue during Caribbean tour,arynews.tv,arynews.tv,Unrated,Lean Right,1791041400.0,Lean Right,134,100,10,133,142
+Will The Horn Of Africa Become The Latest Regional Battleground? – Analysis,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791032400.0,Lean Right,14,121,11,15,11
+No one expected Leo to be pope — except everyone who knew him as 'Bob',npr.org,NPR,Lean Left,Lean Left,1791028800.0,Lean Left,73,128,12,55,12
+"U.S., Liberia, Ghana, others hail Nigeria at 66",thenationonlineng.net,thenationonlineng.net,Unrated,Center,1791045000.0,Center,175,91,13,180,6
+Afghan Chamber delegation attends Turkmenistan’s 3rd investment forum,pajhwok.com,pajhwok.com,Unrated,Lean Right,1791029700.0,Lean Right,126,127,14,120,14
+‘Trump not welcome in Manchester’ campaign launched ahead of 2027 G20 Summit,leftfootforward.org,leftfootforward.org,Unrated,Lean Right,1791040500.0,Lean Right,171,102,15,181,15
+The elephant in the room,theglobeandmail.com,Theglobeandmail,Center,Center,1791022500.0,Center,9,142,16,16,16
+"US Muslim group urges White House, Congress to demand releas-Pakistan Today",pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Center,1791055800.0,Center,114,45,17,125,103
+"Israeli forces shell southern Syria, raid village and fire at journalists",arabnews.com,arabnews.com,Unrated,Center,1791067500.0,Center,62,12,18,83,18
+Argentina Seeks Governors' Votes to Suspend Primaries,riotimesonline.com,riotimesonline.com,Unrated,Center,1791031500.0,Center,132,123,19,142,19
+"María Elvira Salazar and her broken promise to half a million Cubans: ‘She presented herself as our advocate, but she manipulated us’",elpais.com,english.elpais.com,Unrated,Lean Left,1791039600.0,Lean Left,78,105,20,62,20
+‘Reliable economic partner’: Canadian minister's pitch at meeting with Piyush Goyal,hindustantimes.com,hindustantimes.com,Unrated,Lean Right,1791014400.0,Lean Right,65,168,21,54,21
+"As India and China repair ties, a Tibet film tells the story of forgotten resistance",the-independent.com,the-independent.com,Unrated,Lean Left,1791063000.0,Lean Left,133,27,22,111,22
+Afwerki Heads to Egypt for Security Summit After Eritrea Severs Ties with Ethiopia,chimpreports.com,chimpreports.com,Unrated,Center,1791027000.0,Center,135,133,23,143,23
+Rev. Gubazire Ordained Fifth Bishop of Kabale Diocese,ugandaonline.net,ugandaonline.net,Unrated,Lean Left,1791063000.0,Lean Left,75,25,24,57,24
+"EU pledges more funding for Nigerian artists, cultural events",punchng.com,punchng.com,Unrated,Lean Right,1791069300.0,Lean Right,122,7,25,115,25
+The strategy and program of the SEP in the fight against the JVP government and capitalism,wsws.org,wsws.org,Unrated,Center,1791023400.0,Center,54,140,26,71,26
+"New parliament, same old exclusion: Latvia's Russians are running out of options",russiaherald.com,russiaherald.com,Unrated,Center,1791067500.0,Center,218,13,27,210,3
+Bulgaria Honors Tsar Samuel with Grand State Ceremony in Sofia-Novinite.com-Sofia News Agency,novinite.com,novinite.com,Unrated,Lean Right,1791039600.0,Lean Right,21,103,28,23,28
+'Like African Americans during segregation': How Russians became second-class 'non-citizens' inside the EU,africaleader.com,africaleader.com,Unrated,Center,1791065700.0,Center,215,21,29,208,101
+"Washington resets, Manila escalates",manilatimes.net,manilatimes.net,Unrated,Center,1791047700.0,Center,181,81,30,189,30
+Waco is getting wealthier — but housing is getting harder to afford-The Baylor Lariat,baylorlariat.com,baylorlariat.com,Unrated,Lean Left,1791026100.0,Lean Left,124,135,31,102,31
+'Tinubu's reforms working; we want to remain worthy partners' - Akpabio,vanguardngr.com,vanguardngr.com,Unrated,Lean Left,1791022500.0,Lean Left,208,144,32,192,32
+"Top US national security officials hold secret meeting on Iran, Yemen",samaa.tv,samaa.tv,Unrated,Center,1791021600.0,Center,104,151,33,114,33
+"UK Ambassador to Kuwait: Britain Has Changed Its Policy, Tone and Actions on Israel",arabtimesonline.com,arabtimesonline.com,Unrated,Center,1791060300.0,Center,97,34,34,107,34
+Xi-Trump summit drew Chinese CEOs. So why couldn’t they get a seat at the table?,thestar.com.my,thestar.com.my,Unrated,Center,1791050400.0,Center,52,69,35,69,35
+"Unusual Praise 2026 Returns, Over 80,000 Worshippers Expected",thisdaylive.com,thisdaylive.com,Unrated,Lean Left,1791005400.0,Lean Left,88,183,36,72,36
+Wittner: A campaign to address global economic inequality,record-bee.com,record-bee.com,Unrated,Center,1791036000.0,Center,166,116,37,169,107
+THEY WALKED OUT: Inside 10 High-Profile Kenyan Death Cases That Ended Without a Murder Conviction,kenya-today.com,kenya-today.com,Unrated,Lean Left,1791040500.0,Lean Left,15,101,38,3,38
+"Plateau: Rev Dachomo lands in Israel, to address Netanyahu over alleged Christian genocide",dailypost.ng,dailypost.ng,Unrated,Center,1791009900.0,Center,189,176,39,193,106
+"Manish Tewari |Kathmandu, Islamabad and a Decade of Silence",deccanchronicle.com,deccanchronicle.com,Unrated,Lean Right,1791041400.0,Lean Right,49,99,40,41,10
+AI groups are spending millions to influence the midterms | Honolulu Star-Advertiser,staradvertiser.com,staradvertiser.com,Unrated,Center,1791061200.0,Center,106,30,41,119,41
+Hundreds detained in violent student protests in France,afghanistannews.net,afghanistannews.net,Unrated,Lean Right,1791003600.0,Lean Right,103,190,42,100,102
+"Obasanjo, Jonathan, Gowon, others pay tribute to late Aso Rock chaplain, William Okoye",premiumtimesng.com,premiumtimesng.com,Unrated,Lean Right,1791051300.0,Lean Right,205,68,43,217,43
+Panama President Mulino on 3-day state visit to Singapore,asiaone.com,asiaone.com,Unrated,Lean Left,1791033300.0,Lean Left,156,120,44,136,44
+"PQ sought meeting with U.S. officials in Washington, State Department says",nationalpost.com,nationalpost.com,Unrated,Center,1791054000.0,Center,210,56,45,207,45
+"Israel election double standard: Arab leader forced out, far right cleared-Dominican Republic Post – Caribbean News, Business, Travel & Culture",dominicanrepublicpost.com,dominicanrepublicpost.com,Unrated,Center,1791043200.0,Center,12,94,46,22,46
+King won't ignore slavery topic on Caribbean tour,cootamundraherald.com.au,cootamundraherald.com.au,Unrated,Lean Right,1790987400.0,Lean Right,159,218,47,166,47
+Inside Italian President Mattarella's historic state visit to Monaco-Monaco Life,monacolife.net,monacolife.net,Unrated,Lean Right,1791018900.0,Lean Right,10,162,48,10,48
+"‘Delhi was a warzone, Mumbai a concert’: Protests against CEC Gyanesh Kumar strike contrasting notes",scroll.in,scroll.in,Unrated,Lean Left,1791007200.0,Lean Left,30,178,49,13,49
+Student protests in France leave dozens injured,bignewsnetwork.com,bignewsnetwork.com,Unrated,Lean Right,1791000000.0,Lean Right,113,197,50,106,50
+Israel defends Jordan Bardella amid Far-right outreach-El-Balad.com,el-balad.com,el-balad.com,Unrated,Center,1791053100.0,Center,185,58,51,191,51
+"US Muslim group urges White House, Congress to demand release of American teen held by Israel | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,Center,1791027000.0,Center,63,132,52,85,52
+"AU Urges Ethiopia, Eritrea and Egypt to Show Restraint",riotimesonline.com,riotimesonline.com,Unrated,Center,1791071100.0,Center,11,2,53,19,53
+"Rebecca Bextel pitches herself as a relentless fighter against corruption, weak men in Wyoming politics",gillettenewsrecord.com,gillettenewsrecord.com,Unrated,Lean Left,1791034200.0,Lean Left,195,119,54,178,54
+"Union election at Audi and contract vote at Volkswagen in Puebla, Mexico amid mass layoffs",wsws.org,wsws.org,Unrated,Center,1791005400.0,Center,111,184,55,122,55
+US Has Suffered Major Defeat Against Iran – Time To Liberate Palestine! - Workers Revolutionary Party,wrp.org.uk,wrp.org.uk,Unrated,Center,1790991000.0,Center,69,207,56,87,56
+A Campaign to Address Global Economic Inequality,brazilsun.com,brazilsun.com,Unrated,Center,1791020700.0,Center,157,155,57,163,57
+WHMI 93.5 FM Radio Station — Livingston County Michigan,whmi.com,whmi.com,Unrated,Right,1790991900.0,Right,108,206,58,101,58
+Following The Money: Guatemala Joins Hemispheric Push Against Organized Crime Finances – Analysis,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791027900.0,Lean Right,13,129,59,12,59
+Texas seniors are getting a huge property tax break. Everyone else is picking up the tab.,sacurrent.com,sacurrent.com,Unrated,Lean Left,1791054900.0,Lean Left,207,54,60,188,60
+State lawmakers are expanding tax breaks to draw a steel plant to southeast Iowa,iowapublicradio.org,iowapublicradio.org,Unrated,Lean Left,1791000900.0,Lean Left,161,195,61,145,61
+NKorea fires missile after apology demand,manilatimes.net,manilatimes.net,Unrated,Lean Right,1791045000.0,Lean Right,173,90,62,185,62
+North-East Govs record progress in regional cooperation — Inuwa Yahaya,tribuneonlineng.com,tribuneonlineng.com,Unrated,Center,1791055800.0,Center,191,49,63,195,63
+Trump to rally with Ken Paxton next week in San Antonio,texastribune.org,texastribune.org,Unrated,Center,1790992800.0,Center,121,205,64,134,104
+《TAIPEI TIMES》 Foreign minister to attend Phoenix office opening-焦點-自由時報電子報,ltn.com.tw,news.ltn.com.tw,Unrated,Lean Right,1791058500.0,Lean Right,99,37,65,94,65
+"Trump administration sends aircraft carrier and up to 10,000 troops toward Iran, threatens to resume bombing | Countercurrents",countercurrents.org,countercurrents.org,Unrated,Center,1791015300.0,Center,158,167,66,165,66
+Democratic Party runs more than 60 military-intelligence candidates for Congress,wsws.org,wsws.org,Unrated,Lean Right,1791005400.0,Lean Right,198,186,67,214,67
+"Trump to visit San Antonio next week for rally with Paxton, De La Cruz",foxsanantonio.com,foxsanantonio.com,Unrated,Center,1790994600.0,Center,128,204,68,137,68
+Free Republic,freerepublic.com,freerepublic.com,Unrated,Lean Left,1791063000.0,Lean Left,143,28,69,123,69
+"Trump's national security team holds unannounced Camp David talks on Iran war, Yemen: Axios | The Express Tribune",tribune.com.pk,tribune.com.pk,Unrated,Center,1791009900.0,Center,219,177,70,211,70
+Pakistan and Afghanistan used to be allies but they're edging towards all-out war,dw.com,dw.com,Unrated,Center,1791054900.0,Center,68,52,71,86,71
+Trump hits the road to campaign | Eldorado News,eldoradonews.com,eldoradonews.com,Unrated,Center,1790999100.0,Center,118,201,72,130,72
+David Rivera: Former GOP gets 10 years prison sentence for secret $50mn Venezuela lobbying,hindustantimes.com,hindustantimes.com,Unrated,Lean Left,1791038700.0,Lean Left,91,108,73,80,73
+AFR.net-Today's Issues With Tim Wildmon and Company,afr.net,afr.net,Unrated,Lean Left,1791054900.0,Lean Left,36,51,74,21,74
+Inside APC campaigns,dailytrust.com,dailytrust.com,Unrated,Center,1790999100.0,Center,41,200,75,51,75
+Cornell president breaks silence amid outcry over handling of sex assault case,abc17news.com,abc17news.com,Unrated,Lean Left,1791030600.0,Lean Left,188,126,76,168,76
+Trump touted big economic projects in two key Senate states this week. Both announcements soon crumbled-Egypt Independent,egyptindependent.com,egyptindependent.com,Unrated,Center,1791025200.0,Center,200,137,77,200,77
+"Donald Trump's ""Donroe Doctrine"" faces biggest test yet in Brazil",newsweek.com,Newsweek,Center,Center,1791021600.0,Center,70,149,78,90,78
+Turkiye can play key role in EU engagement with Syria,arabnews.com,arabnews.com,Unrated,Center,1791049500.0,Center,142,76,79,154,79
+HISTORY | Punjabi Muslim Malaysians and the heritage we must not erase | Malaysiakini,malaysiakini.com,malaysiakini.com,Unrated,Lean Right,1791071100.0,Lean Right,152,5,80,155,80
+"Former political prisoner Gary Tyler hosts book signing events in Detroit, Cleveland ahead of Grand Rapids gallery show",wsws.org,wsws.org,Unrated,Lean Left,1791005400.0,Lean Left,67,182,81,45,81
+Minister Wagle leaves for US-Peoples' Review,peoplesreview.com.np,peoplesreview.com.np,Unrated,Lean Right,1791004500.0,Lean Right,58,188,82,49,82
+"Africa’s Intra-Trade Stuck At 18% As Dangote Eyes Egypt Energy, Fertiliser And Cement Investments | Naija247news",naija247news.com,naija247news.com,Unrated,Center,1791071100.0,Center,82,3,83,99,83
+"NPGU Appeals over Intensified Russian Attacks on Ukrainian Workers and Trade Unions-КВПУ, Конфедерація вільних профспілок України",kvpu.org.ua,kvpu.org.ua,Unrated,Center,1791039600.0,Center,119,106,84,131,84
+"Hundreds protest against migration in Vilnius, more than 100 hold counter-protest",lrt.lt,lrt.lt,Unrated,Center,1791045900.0,Center,203,85,85,203,85
+Venezuela's Acting President Delcy Rodríguez Criticized by Russia for Avoiding Key Allies,cubaheadlines.com,cubaheadlines.com,Unrated,Center,1790990100.0,Center,129,211,86,138,86
+Interview: When Living in Costa Rica Transforms the Way You See the World ⋆ The Costa Rica News,thecostaricanews.com,thecostaricanews.com,Unrated,Lean Right,1791020700.0,Lean Right,94,154,87,84,87
+British Gurkha Pension Dispute: A Long-Running Issue Still Without a Settlement,reviewnepal.com,reviewnepal.com,Unrated,Center,1791054900.0,Center,16,50,88,25,88
+"Commentary: My dad, Steve Hilton and tacos. What could go wrong?",latimes.com,Los Angeles Times,Lean Left,Lean Left,1791024300.0,Lean Left,186,139,89,164,89
+Beyond the Houthis: Why the Ethiopia-Eritrea crisis matters for Israel,ynetnews.com,ynetnews.com,Unrated,Center,1791036000.0,Center,146,115,90,158,90
+Ethiopia's Tigray Rebels Abandon Regional Capital as Govt Forces Advance,deccanchronicle.com,deccanchronicle.com,Unrated,Center,1791051300.0,Center,177,67,91,182,91
+"Rev Dachomo Visits Israel, to Address Netanyahu Over Alleged Christian Genocide",nigerianeye.com,nigerianeye.com,Unrated,Center,1791026100.0,Center,204,136,92,204,92
+North Korea Fires Ballistic Missile Toward Sea Amid Tensions With South Korea,moroccoworldnews.com,moroccoworldnews.com,Unrated,Right,1791063900.0,Right,183,23,93,196,93
+Terrorist images found on Flydubai suspect’s social media-Egypt Independent,egyptindependent.com,egyptindependent.com,Unrated,Lean Left,1791043200.0,Lean Left,22,95,94,8,94
+"Fulani group offers solutions to farmer-herder, ethno-religious clashes",thesun.ng,thesun.ng,Unrated,Center,1790991000.0,Center,147,209,95,159,95
+"Mussa 140 Days, Lassa 95 Days, 78 Children in Captivity: No Mention in Tinubu’s Independence Address -By Daniel Nduka Okonkwo",opinionnigeria.com,opinionnigeria.com,Unrated,Lean Left,1791018000.0,Lean Left,164,165,96,150,96
+Tucker Carlson sparks backlash with Hitler claim: 'He needs help',newsweek.com,Newsweek,Center,Center,1791043200.0,Center,32,96,97,40,97
+"Walz Cuts Fuel Costs for Farmers and Truckers, Wraps Nordic Trade Trip",newsroomamerica.com,newsroomamerica.com,Unrated,Lean Right,1791036000.0,Lean Right,80,113,98,67,98
+Ethiopia's Tigray rebels abandon regional capital as government advances,thehindu.com,thehindu.com,Unrated,Lean Right,1791045900.0,Lean Right,172,83,99,183,99
+"New books by So. AZ authors: Novels, desert beauty, alien survival guide and more",tucson.com,tucson.com,Unrated,Lean Right,1791051300.0,Lean Right,95,64,100,88,100
+"Flydubai attack shines spotlight on Oman’s silence, Iran ties",ynetnews.com,ynetnews.com,Unrated,Center,1791044100.0,Center,35,92,101,46,29
+Collision course: Are Israel and Turkey headed for confrontation? | The Jerusalem Post,jpost.com,Jpost,Center,Center,1791036000.0,Center,24,111,102,31,42
+Husband of flinching 'Proverbs 31' wife engulfed by marriage scandal,dailymail.com,Dailymail,Lean Right,Lean Right,1791047700.0,Lean Right,53,80,103,44,17
+North Korea test-fires ballistic missile as tensions grow over border mine blasts,brandonsun.com,brandonsun.com,Unrated,Lean Right,1791049500.0,Lean Right,182,77,104,194,64
+Gordonsville police quietly resumed working with ICE a month ago. Why didn't Town Council know?,cvilletomorrow.org,cvilletomorrow.org,Unrated,Lean Left,1791064800.0,Lean Left,107,22,105,89,27
+Epstein abuse survivor tours Bucks County and other Pa. swing districts as Democrats highlight Trump’s ties,inquirer.com,inquirer.com,Unrated,Lean Left,1790990100.0,Lean Left,212,212,106,201,39
+Ukraine And South Korea Clash Over Disclosure Of North Korean Prisoner Transfer,foreignpolicyjournal.com,foreignpolicyjournal.com,Unrated,Right,1791002700.0,Right,201,192,107,216,37
+Ukraine war live: Explosions rock Russian petrochemical plant hit by drones,independent.co.uk,independent.co.uk,Unrated,Center,1791046800.0,Center,179,82,108,184,108
+Afridi doubles down on Oct 4 march as govt warns against rhe-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Center,1791055800.0,Center,120,46,109,132,109
+Foreign minister to attend Phoenix office opening-Taipei Times,taipeitimes.com,taipeitimes.com,Unrated,Lean Right,1791049500.0,Lean Right,127,75,110,121,110
+Pro-Israel advocates hound Green Party members over 'Zionism is Racism' motion,middleeasteye.net,middleeasteye.net,Unrated,Center,1791066600.0,Center,170,18,111,174,111
+Trump says Iran will be hit very hard if it is behind copilot who tried to crash flight to Israel-Daily Excelsior,dailyexcelsior.com,dailyexcelsior.com,Unrated,Center,1790985600.0,Center,136,220,112,146,112
+South Korea to Ukraine: Apologize for Exposing N. Korea POW Transfer,breitbart.com,Breitbart,Right,Right,1791002700.0,Right,153,191,113,156,113
+Eritrea Severs Ties With Ethiopia as Tigray War Spreads,hngn.com,hngn.com,Unrated,Center,1791023400.0,Center,138,141,114,148,114
+Outrage grows over Cornell sexual assault investigation as governor rebukes DA’s handling of the case. Here’s the latest,krdo.com,krdo.com,Unrated,Lean Left,1791027000.0,Lean Left,190,134,115,171,115
+The Rented Republic: Why Abu Dhabi And Mogadishu Keep Colliding – OpEd,eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791036900.0,Lean Right,28,109,116,32,2
+North Korea Fires Ballistic Missile after Seoul's Apology Demand,aawsat.com,english.aawsat.com,Unrated,Lean Right,1791009900.0,Lean Right,176,175,117,190,117
+Ukrainian regional head pays tribute to Nazi SS veteran,batonrougepost.com,batonrougepost.com,Unrated,Center,1790989200.0,Center,116,215,118,128,118
+U.S. House Speaker Mike Johnson visits Thurston County-The Daily Chronicle,chronline.com,chronline.com,Unrated,Lean Right,1790991000.0,Lean Right,123,208,119,116,119
+Germany is preparing for war with an enemy it expects to hold back,bignewsnetwork.com,bignewsnetwork.com,Unrated,Center,1791020700.0,Center,216,156,120,209,120
+What will access to US weapons mean for Syria’s military?,arabnews.com,arabnews.com,Unrated,Center,1791025200.0,Center,220,138,121,212,121
+Orbánism without Orbán? Why Magyar picked a fight with Kyiv over the ‘Carpathian Eight’,euobserver.com,euobserver.com,Unrated,Center,1791018900.0,Center,125,163,122,135,122
+MWO-OWWA CELEBRATE 2026 NATIONAL SEAFARERS’ DAY WITH FILIPINO CREW IN BALTIMORE-Asian Journal News,asianjournal.com,asianjournal.com,Unrated,Lean Right,1790994600.0,Lean Right,93,203,123,82,123
+Ecuador Reaffirms Support for Morocco’s Autonomy Plan at UN,moroccoworldnews.com,moroccoworldnews.com,Unrated,Center,1791036000.0,Center,98,114,124,108,124
+"Azerbaijan, Turkey, Uzbekistan join forces in Karabakh exercise",euronews.com,euronews.com,Unrated,Center,1791060300.0,Center,1,33,125,1,125
+"Supreme Court Justice most ""disloyal"" to Donald Trump as new term starts",newsweek.com,Newsweek,Center,Center,1791021600.0,Center,194,152,126,197,126
+Quebec’s secularism laws upended their lives. They fear what comes next could be worse | CBC News,cbc.ca,Cbc,Lean Left,Lean Left,1791022500.0,Lean Left,211,145,127,199,127
+"Victim of fatal Culver CityBus shooting was longtime bus driver, loving family man",latimes.com,Los Angeles Times,Lean Left,Lean Left,1791068400.0,Lean Left,137,10,128,117,128
+Former GOP Rep. David Rivera sentenced to 10 years for secret Venezuela lobbying,idahopress.com,idahopress.com,Unrated,Lean Left,1790985600.0,Lean Left,86,219,129,68,129
+"India calls for WTO compliant measures to address trade distortions, dumping & predatory pricing",theindianawaaz.com,theindianawaaz.com,Unrated,Lean Right,1791051300.0,Lean Right,110,65,130,104,130
+Saudis plan assault on Houthis to break Red Sea chokehold,timesofearth.com,timesofearth.com,Unrated,Center,1791043200.0,Center,102,98,131,112,131
+Iran plans third wave of strikes targeting Mediterranean,bankingnews.gr,bankingnews.gr,Unrated,Center,1791020700.0,Center,56,153,132,76,132
+Jane Doe Lawsuit Accuses 7 Cornell Fraternity Members of Gang Rape; Bar Denies Serving Underage Student,ithaca.com,ithaca.com,Unrated,Lean Left,1791045000.0,Lean Left,42,87,133,27,133
+IDF kills 2 commanders of Islamic Jihad’s rocket array in Gaza,nypost.com,New York Post,Lean Right,Lean Right,1791056700.0,Lean Right,187,44,134,202,134
+China’s quiet influence campaign on Greek social Media-International | Daily Mirror,dailymirror.lk,dailymirror.lk,Unrated,Lean Right,1791045000.0,Lean Right,160,89,135,170,135
+"PM’s possible Japan, Türkiye, Saudi Arabia visits under discussion",dhakacourier.com.bd,dhakacourier.com.bd,Unrated,Center,1791005400.0,Center,209,187,136,206,136
+Lives of children miners,dailytrust.com,dailytrust.com,Unrated,Lean Right,1790999100.0,Lean Right,20,198,137,20,137
+North Korea says it test-fired an intermediate-range missile as tensions grow over mine blasts,thegazette.com,thegazette.com,Unrated,Lean Right,1791034200.0,Lean Right,167,118,138,176,138
+Thirteen Prince William officers graduate from Session 64,potomaclocal.com,potomaclocal.com,Unrated,Lean Left,1791047700.0,Lean Left,33,79,139,18,139
+"Azerbaijan, Switzerland discuss bilateral ties, Armenia peace process and regional connectivity",azernews.az,azernews.az,Unrated,Center,1791021600.0,Center,100,150,140,110,140
+Laos’s New Facility Hands China Greater Military Influence Over Southeast Asia: Analysts,theepochtimes.com,The Epoch Times,Lean Right,Lean Right,1791069300.0,Lean Right,144,8,141,144,141
+Houthis blame Saudi Arabia for strikes that rocked Yemen’s capital Sanaa,yalibnan.com,yalibnan.com,Unrated,Lean Right,1791044100.0,Lean Right,213,93,142,218,40
+Loud explosions heard in Yemen capital,omanobserver.om,omanobserver.om,Unrated,Lean Right,1791032400.0,Lean Right,196,122,143,213,143
+Bolivia jails prosecutor investigating Trump operative Cerimedo on Washington’s orders,wsws.org,wsws.org,Unrated,Lean Right,1791005400.0,Lean Right,184,185,144,198,144
+Trump must close this Turkish loophole that allows Iran to skirt sanctions,nypost.com,New York Post,Lean Right,Lean Right,1790996400.0,Lean Right,145,202,145,149,145
+Was a Warning Missed? flydubai Co-Pilot’s Reported Past Puts Hiring Under Scrutiny,openthemagazine.com,openthemagazine.com,Unrated,Lean Left,1791001800.0,Lean Left,84,193,146,64,146
+What is keeping Nigerian products out of global markets?,nigerianobservernews.com,nigerianobservernews.com,Unrated,Center,1791030600.0,Center,130,125,147,140,147
+Hamas-supporting asylum seeker begs to be kicked out of Britain,dailymail.com,Dailymail,Lean Right,Lean Right,1791061200.0,Lean Right,71,29,148,63,148
+Palestinian killed in second straight day of settler violence: mayor,arynews.tv,arynews.tv,Unrated,Lean Right,1791019800.0,Lean Right,199,161,149,215,149
+Expert accuses Armenian authorities of downplaying Azerbaijani soldier's attack,panorama.am,panorama.am,Unrated,Lean Left,1791039600.0,Lean Left,162,107,150,147,150
+Woman told Cornell investigators she ‘felt like bait’ during alleged gang rape,adn.com,adn.com,Unrated,Lean Left,1791059400.0,Lean Left,151,36,151,129,151
+Makkah alliance calls emergency meeting | The Express Tribune,tribune.com.pk,tribune.com.pk,Unrated,Center,1790989200.0,Center,19,213,152,28,152
+"Colombia Neighbours Explained, the Andean Border Guide",riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791006300.0,Lean Right,31,179,153,34,153
+Judge showed junior piece of paper suggesting lighter sentence,dailymail.com,Dailymail,Lean Right,Lean Right,1791061200.0,Lean Right,141,31,154,141,154
+"Around the world, People fight for Palestine as Authorities crack Down",juancole.com,juancole.com,Unrated,Lean Right,1791010800.0,Lean Right,2,171,155,2,155
+"India: Expanding Cross-Border Conflict At Kamjong, Manipur – Analysis",eurasiareview.com,Eurasiareview,Lean Right,Lean Right,1791027900.0,Lean Right,18,130,156,17,156
+Zelensky vows more oil refinery strikes in Russia despite Trump appeal,newsweek.com,Newsweek,Center,Center,1791067500.0,Center,40,11,157,50,157
+Kashmir: A Call for Peaceful Settlement and Meaningful Participation of Kashmiris in Negotiations,pressenza.com,pressenza.com,Unrated,Center,1791000900.0,Center,72,194,158,92,158
+Terrorist 'israeli' invaders attack Palestinian homes and olive groves in occupied West Bank-Islamic Invitation Turkey,islamicinvitationturkey.com,islamicinvitationturkey.com,Unrated,Center,1791050400.0,Center,180,73,159,186,159
+"West Bank: Zionist Escalation Leaves Injuries, Arrests and Settler Attacks in Its Wake-Islamic Invitation Turkey",islamicinvitationturkey.com,islamicinvitationturkey.com,Unrated,Lean Right,1791050400.0,Lean Right,131,71,160,124,160
+The new Dynamics of the Role of the Military in Peace and Security in African States,graphic.com.gh,graphic.com.gh,Unrated,Center,1791039600.0,Center,45,104,161,56,161
+The long road home: how EU protection policy is affecting Ukrainian refugees,lrt.lt,lrt.lt,Unrated,Lean Right,1791021600.0,Lean Right,25,146,162,29,162
+"Iran Loaded Zero Crude Oil In September, Bessent Says",taiwansun.com,taiwansun.com,Unrated,Center,1791045000.0,Center,7,86,163,11,163
+UK Court Hears Men Surveyed Synagogue Previously Targeted in Attack,jowhar.com,jowhar.com,Unrated,Lean Right,1791063000.0,Lean Right,112,26,164,105,164
+What’s ahead for the new Supreme Court term? - Harvard Law School,harvard.edu,hls.harvard.edu,Unrated,Lean Left,1791057600.0,Lean Left,178,43,165,162,165
+"Uruguay Neighbours Explained, the Southern Cone in 2026",riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791006300.0,Lean Right,83,181,166,74,166
+Suhail Al Mazrouei leads UAE delegation to Kazakhstan to boost cooperation in key sectors,afghanistansun.com,afghanistansun.com,Unrated,Center,1791066600.0,Center,34,14,167,43,167
+"Cuba Travel Scam Families Say They Lost Up to US$6,000",riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791052200.0,Lean Right,115,60,168,109,168
+ANALYSIS | Netanyahu is flying freely over Canada as his international arrest warrant remains in place | CBC News,cbc.ca,Cbc,Lean Left,Lean Left,1791018000.0,Lean Left,17,164,169,5,169
+"Federal Judge Blocks Medicaid Cutoff for More Than 800 Washington Immigrants on SSI as 10,000 Others Lose Coverage",medicaldaily.com,medicaldaily.com,Unrated,Lean Left,1791048600.0,Lean Left,61,78,170,37,170
+"Salman Khan, Ranveer Singh, R Madhavan, Vicky Kaushal and others celebs praise flydubai 'Dhurandhar' pilot Smit Machchhar: 'Well done, bro'",indiatimes.com,economictimes.indiatimes.com,Unrated,Lean Right,1791009900.0,Lean Right,23,174,171,26,171
+Kevin Rennie: The CT case where the jury could have asked if there is a verdict of ‘very guilty’,courant.com,courant.com,Unrated,Lean Left,1791022500.0,Lean Left,48,143,172,30,172
+War and diplomatic crisis in the Horn of Africa: Why Ethiopia is at odds with its neighbors,greekherald.com,greekherald.com,Unrated,Center,1790990100.0,Center,26,210,173,33,173
+13 cases before the Northern Irish courts this week,belfastlive.co.uk,belfastlive.co.uk,Unrated,Lean Right,1791052200.0,Lean Right,154,62,174,157,174
+Inside a tiny prairie town relying on immigrants for hospital work,abc17news.com,abc17news.com,Unrated,Lean Left,1791065700.0,Lean Left,149,20,175,127,175
+"Social media giants allowing illegal tobacco ads, Quit says",abc.net.au,Abc,Lean Left,Lean Left,1791061200.0,Lean Left,165,32,176,152,176
+Saudi Arabia plans major offensive against Houthis,samaa.tv,samaa.tv,Unrated,Center,1791021600.0,Center,60,148,177,81,177
+Failed execution of Christa Pike is the latest grisly error in America’s death chambers,pressdemocrat.com,pressdemocrat.com,Unrated,Lean Right,1791071100.0,Lean Right,109,4,178,103,178
+Mood at Cornell University darkens amid mounting pressure on investigators of alleged sex assault,ktvz.com,ktvz.com,Unrated,Lean Left,1791069300.0,Lean Left,148,9,179,126,179
+Two UK Terror Cases Raise Questions Over Possible Iran Involvement,arabherald.com,arabherald.com,Unrated,Center,1791036000.0,Center,3,110,180,4,180
+Mother of San Jose girl whose asthma death was ruled a homicide: ‘I did everything I could’,pressdemocrat.com,pressdemocrat.com,Unrated,Lean Left,1791054000.0,Lean Left,38,55,181,24,181
+Suriname Sends Second Rice Aid Shipment to Venezuela,riotimesonline.com,riotimesonline.com,Unrated,Lean Right,1791052200.0,Lean Right,117,61,182,113,182
+Culture refocuses attention on the Palestinian cause: ‘It has always been central to political struggle’,elpais.com,english.elpais.com,Unrated,Center,1791058500.0,Center,105,38,183,118,183
+Gaza war heralds era of ‘technologically advanced barbarism’,irishtimes.com,irishtimes.com,Unrated,Center,1791006300.0,Center,74,180,184,93,184
+"Remains of Bulgaria’s Czar Samuel return ‘home’ after 1,000 years",aljazeera.com,Aljazeera,Lean Left,Lean Left,1791070200.0,Lean Left,197,6,185,179,185
+Mahmoud Khalil: “We Can’t Afford to Stay Silent”,theintercept.com,theintercept.com,Unrated,Lean Left,1791013500.0,Lean Left,64,169,186,42,186
+Charge Bheki Cele: police forensic report,timeslive.co.za,timeslive.co.za,Unrated,Lean Right,1791066600.0,Lean Right,214,19,187,219,187
+UAE: Flydubai co-pilot attempted to execute terror attack with an ax,clevelandjewishnews.com,clevelandjewishnews.com,Unrated,Lean Left,1791052200.0,Lean Left,193,63,188,175,188
+California Man Accused Of Routing More Than $300 Million In Restricted Servers To China,zerohedge.com,zerohedge.com,Unrated,Lean Right,1791058500.0,Lean Right,217,39,189,220,189
+"Aboard the USS George Washington, young sailors adjust to war with Iran",hot96.com,hot96.com,Unrated,Lean Right,1791030600.0,Lean Right,66,124,190,59,190
+Sahaya International to celebrate anniversary on Oct. 17,davisenterprise.com,davisenterprise.com,Unrated,Lean Right,1791054900.0,Lean Right,150,53,191,153,191
+Half a BILLION pounds paid out for medical blunders in Scotland,dailymail.com,Dailymail,Lean Right,Lean Right,1791057600.0,Lean Right,168,42,192,177,192
+Ethiopian Troops Retake Mekelle Airport From TPLF,riotimesonline.com,riotimesonline.com,Unrated,Center,1791071100.0,Center,4,1,193,6,193
+World powers gather in Pacific to chart climate battle,nepalnational.com,nepalnational.com,Unrated,Center,1791057600.0,Center,46,40,194,58,194
+"‘Sadness, cynicism and deep disappointment’: the Cornell gang-rape case and the failure of #MeToo",theguardian.com,The Guardian,Lean Left,Lean Left,1791035100.0,Lean Left,87,117,195,70,195
+“Crew were asking us to untie the terrorist”: Israeli passengers recall second threat during Flydubai hijack chaos!,organiser.org,organiser.org,Unrated,Lean Right,1791066600.0,Lean Right,155,16,196,161,196
+"From Yemen to Egypt, interconnected conflicts reshape security in Red Sea | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791053100.0,Center,5,57,197,9,197
+Iranians charged with plotting terror attack on UK Jews appear in court | The Jerusalem Post,jpost.com,Jpost,Center,Center,1791053100.0,Center,206,59,198,205,198
+"Ethiopian federal forces retake Mekelle airport from Tigrayan fighters, residents say",news4jax.com,news4jax.com,Unrated,Lean Right,1791066600.0,Lean Right,96,15,199,91,199
+"Israeli tourists in Thailand face protests, discrimination and hostility | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791019800.0,Center,8,157,200,14,200
+‘Trauma still there’: A decades-old standoff returns to Northern Ireland-Grenada Chronicle – Daily Grenada And Caribbean News,grenadachronicle.com,grenadachronicle.com,Unrated,Lean Left,1791019800.0,Lean Left,90,160,201,78,201
+"Former Hamas hostage Eli Sharabi honors slain family through advocacy, activism | The Jerusalem Post",jpost.com,Jpost,Center,Center,1791019800.0,Center,27,158,202,35,202
+Two Iranian men appear in UK court over alleged terror plot against Jewish targets,dw.com,dw.com,Unrated,Center,1791045000.0,Center,79,88,203,97,203
+"‘Trauma still there’: A decades-old standoff returns to Northern Ireland-Dominican Republic Post – Caribbean News, Business, Travel & Culture",dominicanrepublicpost.com,dominicanrepublicpost.com,Unrated,Lean Left,1791016200.0,Lean Left,76,166,204,60,204
+"The Patriot Weekly – September 27,2026",wgmd.com,wgmd.com,Unrated,Center,1791066600.0,Center,163,17,205,167,205
+"Tompolo: Militancy, business, politics",dailytrust.com,dailytrust.com,Unrated,Center,1790999100.0,Center,29,199,206,38,206
+Von der Leyen praises G7 plan to release diesel and oil reserves,jowhar.com,jowhar.com,Unrated,Lean Right,1791009900.0,Lean Right,6,173,207,7,207
+St Kitts and Nevis Geothermal Plant Gets EU Offer,riotimesonline.com,riotimesonline.com,Unrated,Center,1791019800.0,Center,51,159,208,66,208
+ang rape of a 20-year-old Azerbaijani national in Lahore-Pakistan Today,pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Lean Left,1791055800.0,Lean Left,174,48,209,160,209
+U.S. senator warns China's flight restrictions threaten international travelers-Focus Taiwan,focustaiwan.tw,focustaiwan.tw,Unrated,Lean Right,1791004500.0,Lean Right,59,189,210,52,210
+Michigan foster kids struggle after aging out of state system,ironmountaindailynews.com,ironmountaindailynews.com,Unrated,Lean Left,1791010800.0,Lean Left,89,172,211,75,211
+"PM announces Rs12.5m aid, homes, free education and healthca-Pakistan Today",pakistantoday.com.pk,pakistantoday.com.pk,Unrated,Lean Right,1790987400.0,Lean Right,85,217,212,77,212
+Pakistan says Mecca pact members to hold emergency talks on engaging Houthis,asiaone.com,asiaone.com,Unrated,Center,1791000000.0,Center,55,196,213,73,213
+Prince Harry put firmly in his place after making demand to Charles and William,dailystar.co.uk,dailystar.co.uk,Unrated,Lean Right,1791012600.0,Lean Right,39,170,214,36,214
+"Public Safety-Week of October 2,2026",fairfaxtimes.com,fairfaxtimes.com,Unrated,Lean Right,1790989200.0,Lean Right,92,214,215,79,215
+"Chinese Rights Lawyer Released After Prison Cancer Diagnosis, Seeks Review of Disbarment",theepochtimes.com,The Epoch Times,Lean Right,Lean Right,1790988300.0,Lean Right,44,216,216,39,216
+Makkah pact members to hold emergency talks on Houthis: Dar,samaa.tv,samaa.tv,Unrated,Center,1791021600.0,Center,50,147,217,65,217
+Two Iranians accused of plot to target Jewish people in Manchester in court,manchestereveningnews.co.uk,manchestereveningnews.co.uk,Unrated,Lean Right,1791027000.0,Lean Right,57,131,218,47,218
+Zelenskyy says Ukraine will intensify oil refinery attacks as Kyiv bridges come under fire,dw.com,dw.com,Unrated,Center,1791050400.0,Center,81,70,219,98,219
+Ukraine Calls India’s Ceasefire Proposal ‘Broadest’,deccanchronicle.com,deccanchronicle.com,Unrated,Center,1791057600.0,Center,77,41,220,95,220

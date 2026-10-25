@@ -9,15 +9,19 @@ def exposure(n):
     return 1.0 / np.log2(k + 1)
 
 
-def lean_imbalance(pool, order, target="pool"):
+def lean_imbalance(pool, order, target="pool", top=None):
     """L = 1/2 * sum over groups |exposure share - target share|. 0 = perfectly balanced, 1 = worst.
     target="pool" compares to how common each group is in the pool,
     target="equal" compares to equal shares across the groups that are present.
+    top: measure over the first `top` slots only (exposure renormalised within
+    the slice) — lean tilt is a top-of-feed harm.
 
     Article level: each article's exposure is weighted by w(a) = 0.5 + 0.5 * loaded(a),
     where loaded(a) is the article's own loaded-language score (0..1). A straight-news
     article therefore counts less toward lean exposure than a loaded article carrying
     the same source-level label. The pool target shares use the same weights."""
+    if top is not None:
+        order = order[:top]
     n = len(order)
     e = exposure(n)
     if "loaded" in pool:
@@ -101,6 +105,132 @@ def objective(pool, order, weights, m):
     return (weights["L"] * lean_imbalance(pool, order)
             + weights["R"] * repetition(pool, order)
             + weights["F"] * frame_concentration(pool, order, m))
+
+
+def objective_feed(pool, order, weights, l_depth=10, r_depth=100, f_depth=3):
+    """Feed objective: each term at the depth where that harm operates.
+    Lean tilt over the top l_depth slots (what everyone sees first), claim
+    repetition over the top r_depth (a deep scroll), frame concentration over
+    the top f_depth."""
+    return (weights["L"] * lean_imbalance(pool, order, top=l_depth)
+            + weights["R"] * repetition(pool, order, top=r_depth)
+            + weights["F"] * frame_concentration(pool, order, f_depth))
+
+
+class FeedObjective:
+    """Fast feed-objective evaluator over one band pool.
+
+    Semantically identical to objective_feed + the relevance/coverage floor
+    penalties, but built for the swap-repair inner loop: claim sets are
+    Python-int bitmasks (bit_count instead of matrix accumulates) and every
+    term touches only the slots it is measured on. A full cost evaluation is
+    ~10 microseconds instead of ~0.5 ms, which is the difference between a
+    30-minute window run and a one-minute one. Equivalence with
+    objective_feed is locked by a test."""
+
+    def __init__(self, pool, weights, l_depth=10, r_depth=100, f_depth=3,
+                 rel_floor=None, cov_floor=None):
+        self.w = weights
+        self.l_depth, self.r_depth, self.f_depth = l_depth, r_depth, f_depth
+        self.rel_floor, self.cov_floor = rel_floor, cov_floor
+        self.lean = np.asarray(pool["lean"])
+        loaded = np.clip(pool["loaded"], 0.0, 1.0) if "loaded" in pool else np.zeros(len(self.lean))
+        self.w_lean = 0.5 + 0.5 * loaded
+        self.rel = np.asarray(pool["rel"], dtype=float)
+        self.frames = np.asarray(pool["frames"], dtype=float)
+        self.frame_mass = self.frames.sum(axis=1)
+        self.target = np.asarray(pool["lean_target"], dtype=float)
+        has = np.asarray(pool["claims"], dtype=bool)
+        self.masks = []
+        for row in has:
+            m = 0
+            for j in np.flatnonzero(row):
+                m |= 1 << int(j)
+            self.masks.append(m)
+        self.cnts = has.sum(axis=1)
+        self.claim_weights = np.asarray(pool["weight"], dtype=float)
+        self.total_claim_weight = float(self.claim_weights.sum())
+        self.e10 = exposure(l_depth)
+        self.e100 = exposure(r_depth)
+        self.e3 = exposure(f_depth)
+
+    def lean10(self, order):
+        ew = self.e10 * self.w_lean[order[:self.l_depth]]
+        shares = np.zeros(len(LEAN_LABELS))
+        np.add.at(shares, self.lean[order[:self.l_depth]], ew)
+        shares /= ew.sum()
+        return 0.5 * float(np.abs(shares - self.target).sum())
+
+    def repetition100(self, order):
+        seen = 0
+        num = 0.0
+        den = 0.0
+        for k, a in enumerate(order[:self.r_depth]):
+            m = self.masks[a]
+            c = self.cnts[a]
+            if c:
+                num += self.e100[k] * ((m & seen).bit_count() / c)
+            den += self.e100[k]
+            seen |= m
+        return num / den if den else 0.0
+
+    def frame3(self, order):
+        idx = order[:self.f_depth]
+        e = self.e3
+        mass = self.frame_mass[idx]
+        denom = float((e * mass).sum())
+        if denom <= 0:
+            return 1.0
+        shares = (e[:, None] * self.frames[idx]).sum(axis=0) / denom
+        return float((shares ** 2).sum())
+
+    def relevance10(self, order):
+        return float((self.e10 * self.rel[order[:self.l_depth]]).sum() / self.e10.sum())
+
+    def coverage100(self, order):
+        if self.total_claim_weight <= 0:
+            return float("nan")
+        seen = 0
+        for a in order[:self.r_depth]:
+            seen |= self.masks[a]
+        got = 0.0
+        while seen:
+            b = seen & -seen
+            got += self.claim_weights[b.bit_length() - 1]
+            seen ^= b
+        return got / self.total_claim_weight
+
+    def J(self, order):
+        return (self.w["L"] * self.lean10(order)
+                + self.w["R"] * self.repetition100(order)
+                + self.w["F"] * self.frame3(order))
+
+    def cost(self, order):
+        c = self.J(order)
+        if self.rel_floor is not None:
+            c += 100.0 * max(0.0, self.rel_floor - self.relevance10(order))
+        if self.cov_floor is not None:
+            cov = self.coverage100(order)
+            if cov == cov:  # not NaN
+                c += 100.0 * max(0.0, self.cov_floor - cov)
+        return c
+
+
+def score_feed(pool, order, weights, l_depth=10, r_depth=100, f_depth=3,
+               best_rel_top10=None, best_rel_top100=None):
+    order = np.asarray(order)
+    rel10 = relevance(pool, order[:10])
+    rel100 = relevance(pool, order[:100])
+    return {
+        "lean_imbalance": lean_imbalance(pool, order, top=l_depth),
+        "repetition_top100": repetition(pool, order, top=r_depth),
+        "frame_concentration": frame_concentration(pool, order, f_depth),
+        "objective_J": objective_feed(pool, order, weights, l_depth, r_depth, f_depth),
+        "freshness": freshness(pool, order, top=10),
+        "relevance_kept": rel10 / best_rel_top10 if best_rel_top10 else float("nan"),
+        "relevance_kept_100": rel100 / best_rel_top100 if best_rel_top100 else float("nan"),
+        "top100_claim_coverage": claim_coverage(pool, order, 100),
+    }
 
 
 def score_order(pool, order, weights, m, best_relevance):

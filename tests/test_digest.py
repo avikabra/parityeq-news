@@ -228,3 +228,81 @@ def test_lean_imbalance_against_pool_target():
             "lean_target": target}
     L = metrics.lean_imbalance(pool, np.array([0, 1, 2, 3]))
     assert L > 0.4, L
+
+
+def _feed_day(n_per_topic=6):
+    import numpy as np
+    import pandas as pd
+    from parityeq import digest as dm
+    pool = dm.synthetic_pool(n_per_topic=n_per_topic)
+    pool = dm.prepare_pool(pool, 1759276800 + 72 * 3600)
+    pool["pool_day"] = "2026-10-01"
+    pool["lean_article"] = pool["lean"]
+    return pool
+
+
+def test_feed_ranks_full_pool_and_scores_depths():
+    import config_digest as C
+    from parityeq import digest as dm
+    day = _feed_day()
+    user = C.USERS[0]
+    band, pool, orders, scores, info, full = dm.build_user_feed(day, user, 1759276800 + 72 * 3600)
+    assert len(full) == len(day)                      # every article gets a feed position
+    assert sorted(full) == list(range(len(day)))
+    for name in ["Before (ingested order)", "Swap repair (ours)"]:
+        assert name in scores.index
+    ours = scores.loc["Swap repair (ours)"]
+    before = scores.loc["Before (ingested order)"]
+    assert ours["objective_J"] <= before["objective_J"] + 1e-9
+    assert 0.0 <= ours["repetition_top100"] <= 1.0
+    assert ours["relevance_kept"] > 0.7  # toy pool: exposure tail is heavy at n=36
+
+
+def test_leanscore_falls_back_when_too_few_rated():
+    import pandas as pd
+    from parityeq import leanscore
+    df = pd.DataFrame({"text": ["a b c"] * 10, "lean": ["Unrated"] * 9 + ["Center"]})
+    labels, info = leanscore.estimate_article_lean(df)
+    assert labels == list(df["lean"])
+    assert info["n_rated"] == 1
+
+
+def test_leanscore_trains_and_estimates_unrated():
+    import pandas as pd
+    from parityeq import leanscore
+    rows = []
+    for i in range(25):
+        rows.append({"text": "senate vote tax policy republican conservative bill " * 3, "lean": "Lean Right"})
+        rows.append({"text": "climate justice protest progressive democrat equity " * 3, "lean": "Lean Left"})
+        rows.append({"text": "officials announced tuesday meeting schedule report " * 3, "lean": "Center"})
+    for i in range(10):
+        rows.append({"text": "senate vote tax policy republican conservative bill " * 3, "lean": "Unrated"})
+    labels, info = leanscore.estimate_article_lean(pd.DataFrame(rows))
+    assert info["cv_accuracy"] is not None
+    assert all(l != "Unrated" for l in labels[-10:])
+
+
+def test_feed_objective_matches_reference():
+    import numpy as np
+    from parityeq.metrics import FeedObjective, objective_feed
+    rng = np.random.default_rng(7)
+    n, nc = 60, 9
+    pool = {
+        "lean": rng.integers(0, 6, n),
+        "loaded": rng.random(n),
+        "rel": rng.random(n),
+        "claims": rng.random((n, nc)) < 0.3,
+        "weight": rng.random(nc) + 0.1,
+        "frames": rng.random((n, 5)),
+        "fresh": rng.random(n),
+    }
+    tgt = rng.random(6)
+    pool["lean_target"] = tgt / tgt.sum()
+    W = {"L": 1.0, "R": 1.0, "F": 1.0}
+    ev = FeedObjective(pool, W, rel_floor=0.30, cov_floor=0.50)
+    from parityeq.metrics import claim_coverage, relevance
+    for _ in range(25):
+        order = list(rng.permutation(n))
+        assert abs(ev.J(order) - objective_feed(pool, np.array(order), W, 10, 100, 3)) < 1e-9
+        assert abs(ev.relevance10(order) - relevance(pool, np.array(order[:10]))) < 1e-9
+        assert abs(ev.coverage100(order) - claim_coverage(pool, np.array(order), 100)) < 1e-9

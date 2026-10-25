@@ -27,14 +27,19 @@ USERS = {1: "User 1 · Policy & Economy", 2: "User 2 · Health & Tech", 3: "User
 SCORE_COLS = [("ordering", "Ordering"), ("objective_J", "Objective J"),
               ("lean_imbalance", "Lean imbalance"), ("repetition_all_slots", "Claim repetition"),
               ("frame_concentration", "Frame concentration"),
-              ("top3_claim_coverage", "Top-3 coverage"), ("freshness", "Freshness"),
+              ("freshness", "Freshness"),
               ("relevance_kept", "Utility kept")]
-LABELS_NOTE = ("Labels are source level first: each outlet carries its published AllSides rating "
-               "(Left, Lean Left, Center, Lean Right, Right), matched by domain, with Unrated when "
-               "an outlet has no rating. At article level, every article's own loaded language is "
-               "scored from its text, and that score weights how strongly its outlet's label counts "
-               "in the lean imbalance, so straight reporting counts less than loaded writing from "
-               "the same outlet.")
+FEED_COLS = [("ordering", "Ordering"), ("objective_J", "Objective J"),
+             ("lean_imbalance", "Lean imbalance · top 10"),
+             ("repetition_top100", "Claim repetition · top 100"),
+             ("frame_concentration", "Frame concentration · top 3"),
+             ("freshness", "Freshness"), ("relevance_kept", "Utility kept")]
+SCOPE_FLAG = "Scope: tilt is measured on the political dimension only."
+LABELS_NOTE = ("Labels are two-level: an article from a rated outlet carries that outlet's published "
+               "AllSides rating (Left, Lean Left, Center, Lean Right, Right), matched by domain. "
+               "An article from an unrated outlet carries an estimate from its own text, from a "
+               "classifier trained on the rated outlets' articles; each article's loaded-language "
+               "score also weights how strongly its label counts in the lean imbalance.")
 ORDER_SHOW = ["Before (ingested order)", "Swap repair (ours)", "Newest first",
               "Utility sorted", "Label balance"]
 LEAN_CLASS = {"Left": "l-left", "Lean Left": "l-lleft", "Center": "l-center",
@@ -99,6 +104,8 @@ table.scores tr.ours td { background: var(--amber-bg); font-weight: 650; }
 .chip.major { background: #16181d; color: #fff; }
 .labels { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
           padding: 18px 24px; margin-top: 34px; font-size: 13.5px; line-height: 1.55; color: #374151; }
+.flag { display: inline-block; background: #fff8e6; border: 1px solid #ecd28a; color: #7a5b00;
+        font-weight: 650; font-size: 13px; padding: 6px 12px; border-radius: 999px; margin: 6px 0 2px; }
 .labels b { color: var(--ink); }
 """
 
@@ -141,14 +148,15 @@ def user_block(source, user_no):
             imp_of[(d["title"], d["domain"])] = float(d.get("importance") or 0)
         except ValueError:
             pass
+    cols = FEED_COLS if source != "synthetic" else SCORE_COLS
     out = [f"<div class='usercard'><h3>{USERS[user_no]}</h3>"]
     out.append("<div class='twrap'><table class='scores'><tr>" +
-               "".join(f"<th>{n}</th>" for _, n in SCORE_COLS) + "</tr>")
+               "".join(f"<th>{n}</th>" for _, n in cols) + "</tr>")
     for r in scores:
         cls = ' class="ours"' if r["ordering"].startswith("Swap repair") else ""
         label = {"Swap repair (ours)": "Ours", "Before (ingested order)": "Before",
                  "Random (average of 200)": "Random (avg of 200)"}.get(r["ordering"], r["ordering"])
-        cells = [f"<td>{esc(label)}</td>"] + [f"<td>{fmt(r.get(k, ''))}</td>" for k, _ in SCORE_COLS[1:]]
+        cells = [f"<td>{esc(label)}</td>"] + [f"<td>{fmt(r.get(k, ''))}</td>" for k, _ in cols[1:]]
         out.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
     out.append("</table></div>")
 
@@ -159,7 +167,7 @@ def user_block(source, user_no):
         for name in ORDER_SHOW:
             if name not in orders[0]:
                 continue
-            ranked = sorted(orders, key=lambda r: int(r[name]))
+            ranked = sorted(orders, key=lambda r: int(r[name]))[:10]
             is_before, is_ours = name.startswith("Before"), name.startswith("Swap")
             hl = " hl" if is_ours else ""
             tag = "<span class='pilltag'>OURS</span>" if is_ours else \
@@ -210,7 +218,7 @@ def main():
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ParityEQ News — dashboard</title><style>{CSS}</style></head><body>
 <div class="topbar"><div class="in"><div class="logo">Parity<span>EQ</span> News</div>
-<div class="tag">Minimum-bias daily digest</div></div></div>
+<div class="tag">Minimum-bias daily feed</div></div></div>
 <div class="wrap">
 <div class="hero">
 <h1>ParityEQ News</h1>
@@ -222,6 +230,8 @@ def main():
             continue
         title, note = LABELS.get(source, (source, ""))
         parts.append(f"<section class='src'><h2>{title}</h2><p class='note'>{note}</p><p class='note'>{pool_line(source)}</p>")
+        if source != "synthetic":
+            parts.append(f"<p class='flag'>{SCOPE_FLAG}</p>")
         for u in (1, 2, 3):
             parts.append(user_block(source, u))
         parts.append("</section>")
