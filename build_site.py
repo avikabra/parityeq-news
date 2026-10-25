@@ -280,7 +280,7 @@ def main():
 <div class="sub">CPSC 4640 · Group 2 · Avi Kabra, Snikitha Banda, Thomas Papavramidis</div>
 </div>
 """]
-    for source in ["window_A", "window_B", "synthetic"]:
+    for source in ["window_A", "window_B"]:
         if not (RESULTS / source).exists():
             continue
         title, note = LABELS.get(source, (source, ""))
@@ -291,9 +291,6 @@ def main():
             parts.append(user_block(source, u))
         parts.append(events_block(source))
         parts.append("</section>")
-    parts.append(f"<div class='labels'><b>Labels.</b> {LABELS_NOTE}</div>")
-    parts.append("<p class='note' style='margin-top:14px'>Code: "
-                 "<a href='https://github.com/avikabra/parityeq-news'>github.com/avikabra/parityeq-news</a></p>")
     parts.append("</div></body></html>")
     (SITE / "index.html").write_text("\n".join(parts))
     print("dashboard built:", SITE / "index.html")
