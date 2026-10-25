@@ -1,0 +1,23 @@
+event,name,articles,distinct_headlines,median_lean,median_lean_value,top3_median_before,top3_median_ours,L_before,L_ours,R_before,R_ours,F_before,F_ours,J_before,J_ours,utility_kept
+E1,Israel to start repatriation flights for passengers stranded in UAE following FlyDubai attack | 101.7 Chuck FM,37,37,Center,0.0,Center,Center,0.0,0.0,0.905,0.905,0.218,0.218,1.123,1.123,1.0
+E2,Trump Spoke To Netanyahu About Jet Incident | News Radio 101.9 Big WAAX,40,40,Right,2.0,Right,Right,0.0,0.0,0.91,0.91,0.295,0.295,1.205,1.205,1.0
+E3,President Trump heads to Mobile to try to shore up the GOP before the mid-terms,9,9,Center,0.0,Center,Center,0.027,0.01,0.659,0.65,0.811,0.779,1.497,1.439,0.978
+E4,Pilot stabs fellow pilot on flight to Israel before passengers intervene to stop attack,11,11,Lean Left,-1.0,Lean Right,Lean Left,0.041,0.0,0.667,0.593,0.258,0.186,0.967,0.78,0.948
+E5,North Korea Fires Ballistic Missile Toward Sea Amid Tensions With South Korea,9,9,Right,2.0,Right,Lean Right,0.072,0.053,0.581,0.391,0.311,0.253,0.964,0.698,0.938
+E6,Modi has 'very good ideas' to end Ukraine conflict - Putin,6,6,Center,0.0,Center,Center,0.0,0.0,0.437,0.268,0.555,0.452,0.993,0.72,0.961
+E7,Saudi Arabia plans major offensive against Houthis,10,10,Center,0.0,Center,Center,0.0,0.0,0.634,0.59,0.334,0.344,0.968,0.934,0.964
+E8,Immigration Judge Rules US Can Deport President of Wisconsin's Largest Mosque,5,5,Center,0.0,Center,Center,0.0,0.0,0.661,0.44,0.328,0.314,0.989,0.754,0.986
+E9,Gypsy Rose Blanchard's relationship history after partner Ken Urker dies aged 34,9,9,Lean Right,1.0,Lean Right,Lean Right,0.027,0.014,0.453,0.304,0.24,0.18,0.719,0.498,1.0
+E10,Trump hails the US military’s exit from Iraq after its 12-year mission,10,10,Center,0.0,Center,Center,0.0,0.0,0.78,0.78,0.716,0.703,1.495,1.482,0.987
+E11,South Korea’s President Lee threatens action against Ukraine over transfer of North Korean soldiers,6,6,Right,2.0,Right,Right,0.081,0.011,0.546,0.268,0.595,0.442,1.222,0.721,0.978
+E12,North Korea says it test-fired an intermediate-range missile as tensions grow over mine blasts,8,8,Lean Right,1.0,Lean Right,Lean Right,0.088,0.015,0.534,0.444,0.207,0.206,0.83,0.665,0.965
+E13,《TAIPEI TIMES》Taiwan receives first 2 F-16V Block 70s - 焦點 - 自由時報電子報,10,10,Center,0.5,Lean Left,Center,0.157,0.005,0.682,0.487,0.332,0.275,1.171,0.767,0.969
+E15,"Passengers foil bid to crash Dubai-Tel Aviv flight, Israel says, after co-pilot stabs pilot",10,10,Right,2.0,Right,Right,0.0,0.0,0.773,0.759,0.214,0.205,0.988,0.964,0.987
+E17,India goes FTA shopping at G20 as Piyush Goyal works the room with a cart full of trade deals,6,6,Center,0.0,Lean Right,Lean Right,0.16,0.009,0.355,0.355,0.319,0.265,0.834,0.629,0.956
+E18,Eritrea cuts ties with Ethiopia over Asmara embassy closure,8,8,Center,0.0,Center,Center,0.0,0.0,0.548,0.343,0.35,0.18,0.898,0.523,0.983
+E19,"As diplomacy reels, Iran readies stronger military response to US",6,6,Center,0.0,Center,Center,0.0,0.0,0.688,0.688,0.261,0.257,0.949,0.945,0.992
+E20,Trade Minister Sidhu set to speak with U.S. trade rep at G20 meeting in Wisconsin,7,7,Lean Right,1.0,Lean Right,Lean Right,0.132,0.005,0.403,0.404,0.308,0.31,0.842,0.72,0.999
+E21,Pilot 'was suicidal' and underwent 'Islamist radical indoctrination',8,8,Center,-0.5,Center,Center,0.13,0.007,0.697,0.722,0.285,0.28,1.112,1.008,0.986
+E22,UAE probes possible 'terror' link in attack on flight to Israel,5,5,Lean Left,-1.0,Lean Left,Lean Left,0.01,0.019,0.661,0.628,0.313,0.237,0.984,0.884,0.989
+E23,Ethiopia's Tigray rebels abandon regional capital as government advances,7,7,Center,0.0,Center,Center,0.101,0.033,0.725,0.589,0.24,0.232,1.066,0.854,0.971
+E24,"In private remarks, Ken Paxton said Trump’s midterm convention hurt his Senate campaign",5,5,Center,0.0,Center,Center,0.0,0.0,0.643,0.465,0.573,0.597,1.216,1.062,0.989

@@ -110,3 +110,7 @@ classifier accuracy on rated articles is reported, not assumed.
 TF-IDF claim matching misses paraphrases; loaded language and frames are word lists;
 tilt is measured on the political dimension only; no stance, headline gap,
 trust score, or hand-coding calibration yet.
+
+## 11. Event view (preliminary, added Oct 25)
+
+The same objective applied per story, for the reader who arrives by search rather than by feed. Events are identified from the stored fetched articles (headline + lede TF-IDF, cosine >= 0.5, connected components; exact-title duplicates dropped) — NOT by GDELT event IDs, which were not retained at ingestion. 22 events in Window A qualify (8+ articles after dedupe, diverse headlines). Each event is ranked twice: Before = GDELT mention order; Ours = the same swap repair with the reference lean distribution set to the event's own coverage, depths L at min(10, n), R over the whole event, F at top 3, relevance floor only. Each event also reports a median-account statistic (median article-level lean of its coverage, and of the top 3 before/after). Mean J 1.047 -> 0.881 across the 22 events; gains concentrate in smaller events and the two largest clusters do not improve (objective flat under the floor); one major story fragments across several clusters. Status: preliminary, not part of the headline feed results.

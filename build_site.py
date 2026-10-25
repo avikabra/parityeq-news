@@ -197,6 +197,62 @@ def user_block(source, user_no):
     return "\n".join(out)
 
 
+def events_block(source):
+    base = RESULTS / source
+    events = read_csv(base / "events.csv")
+    orders = read_csv(base / "event_orders.csv")
+    if not events:
+        return ""
+    out = ["<div class='usercard'><h3>Event view · one story at a time</h3>"]
+    out.append("<div class='twrap'><table class='scores'><tr><th>Event</th><th>Articles</th>"
+               "<th>Median account</th><th>Objective J · Before</th><th>Objective J · Ours</th>"
+               "<th>Utility kept</th></tr>")
+    for r in events[:8]:
+        name = esc(r["name"])
+        if len(name) > 70:
+            name = name[:67] + "..."
+        out.append(f"<tr><td>{name}</td><td>{r['articles']}</td><td>{esc(r['median_lean'])}</td>"
+                   f"<td>{fmt(r['J_before'])}</td><td>{fmt(r['J_ours'])}</td>"
+                   f"<td>{float(r['utility_kept']):.0%}</td></tr>")
+    out.append("</table></div>")
+    if orders:
+        by_event = {}
+        for r in orders:
+            by_event.setdefault(r["event"], []).append(r)
+        for ev_id, rows_ in by_event.items():
+            title = esc(rows_[0]["name"])
+            if len(title) > 70:
+                title = title[:67] + "..."
+            out.append(f"<h3 style='margin-top:18px'>{title}</h3>")
+            before_pos = {r["title"] + "|" + r["domain"]: int(r["position_before"]) for r in rows_}
+            out.append("<div class='orders'>")
+            for name, key in (("Before", "position_before"), ("Ours", "position_ours")):
+                ranked = sorted(rows_, key=lambda r: int(r[key]))[:6]
+                is_ours = name == "Ours"
+                hl = " hl" if is_ours else ""
+                tag = "<span class='pilltag'>OURS</span>" if is_ours else "<span class='pilltag'>BEFORE</span>"
+                out.append(f"<div class='ordercol{hl}'><h4>{name} {tag}</h4>")
+                for i, r in enumerate(ranked, start=1):
+                    k = r["title"] + "|" + r["domain"]
+                    move = ""
+                    if is_ours and k in before_pos and before_pos[k] != i:
+                        d = before_pos[k] - i
+                        move = (f"<span class='move up'>&#9650; {d}</span>" if d > 0
+                                else f"<span class='move dn'>&#9660; {-d}</span>")
+                    url = r.get("url", "")
+                    t = f"<a href='{esc(url)}'>{esc(r['title'])}</a>" if url else esc(r["title"])
+                    lean = r.get("lean", "")
+                    chip = f"<span class='chip {LEAN_CLASS.get(lean, '')}'>{esc(lean)}</span>" if lean else ""
+                    out.append(
+                        f"<div class='art'><span class='rank'>{i}</span><div><div class='t'>{t}</div>"
+                        f"<div class='meta'><span class='chip src'>{esc(r.get('outlet') or r['domain'])}</span>"
+                        f"{chip}<span class='chip when'>{when(r.get('seendate_epoch'))} UTC</span>{move}</div></div></div>")
+                out.append("</div>")
+            out.append("</div>")
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def pool_line(source):
     md = RESULTS / source / "summary.md"
     if md.exists():
@@ -234,6 +290,7 @@ def main():
             parts.append(f"<p class='flag'>{SCOPE_FLAG}</p>")
         for u in (1, 2, 3):
             parts.append(user_block(source, u))
+        parts.append(events_block(source))
         parts.append("</section>")
     parts.append(f"<div class='labels'><b>Labels.</b> {LABELS_NOTE}</div>")
     parts.append("<p class='note' style='margin-top:14px'>Code: "

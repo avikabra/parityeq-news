@@ -143,3 +143,4 @@ Design spec: `docs/SPEC.md`.
   headline gap, trust scores, and hand-label calibration are not built yet.
 - Everything is free by design: GDELT, AllSides lookups, open models run
   locally. No paid data source is used anywhere.
+- Event view (preliminary): the same objective ranked within 22 single-story clusters from the stored articles (mean J 1.047 -> 0.881) — see `results/window_A/events.md`.
