@@ -203,7 +203,7 @@ def events_block(source):
     orders = read_csv(base / "event_orders.csv")
     if not events:
         return ""
-    out = ["<div class='usercard'><h3>Event view · one story at a time</h3>"]
+    out = ["<div class='usercard'><h3>Event view</h3>"]
     out.append("<div class='twrap'><table class='scores'><tr><th>Event</th><th>Articles</th>"
                "<th>Median account</th><th>Objective J · Before</th><th>Objective J · Ours</th>"
                "<th>Utility kept</th></tr>")
@@ -273,8 +273,7 @@ def main():
     parts = [f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ParityEQ News — dashboard</title><style>{CSS}</style></head><body>
-<div class="topbar"><div class="in"><div class="logo">Parity<span>EQ</span> News</div>
-<div class="tag">Minimum-bias daily feed</div></div></div>
+<div class="topbar"><div class="in"><div class="logo">Parity<span>EQ</span> News</div></div></div>
 <div class="wrap">
 <div class="hero">
 <h1>ParityEQ News</h1>
