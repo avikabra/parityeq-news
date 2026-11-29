@@ -117,7 +117,7 @@ def main():
     max_log = np.log1p(df["mentions"].max())
     df["rel"] = (np.log1p(df["mentions"]) / max_log) * (0.5 + 0.5 * df["fresh"])
 
-    rows, showcase, showcase_candidates = [], [], []
+    rows, showcase, showcase_candidates, members = [], [], [], []
     events = sorted(df.groupby("event"), key=lambda kv: -len(kv[1]))
     for rank, (lab, grp) in enumerate(events, start=1):
         grp = grp.sort_values("mentions", ascending=False)
@@ -173,6 +173,9 @@ def main():
                      "J_ours": round(so["L"] + so["R"] + so["F"], 3),
                      "utility_kept": round(relevance(epool, np.array(ours[:l_depth])) /
                                            relevance(epool, np.array(before[:l_depth])), 3)})
+        for u, ep in zip(grp["url"], grp["seendate_epoch"]):
+            members.append({"event": f"E{rank}", "url": u,
+                            "seendate_epoch": float(ep)})
         if n >= 8:
             showcase_candidates.append((rows[-1]["J_before"] - rows[-1]["J_ours"],
                                         rank, grp, before, ours, name))
@@ -195,6 +198,7 @@ def main():
 
     ev_df = pd.DataFrame(rows)
     ev_df.to_csv(OUT / "events.csv", index=False)
+    pd.DataFrame(members).to_csv(OUT / "event_members.csv", index=False)
     pd.DataFrame(showcase).to_csv(OUT / "event_orders.csv", index=False)
     lines = ["# Event view — Window A", "",
              "Same objective as the feed (L + R + F), applied per event; the reference "

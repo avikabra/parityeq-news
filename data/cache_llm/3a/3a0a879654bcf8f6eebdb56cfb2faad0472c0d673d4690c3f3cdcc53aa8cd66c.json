@@ -1,0 +1,1 @@
+{"model": "qwen2.5:3b", "key": "3a0a879654bcf8f6eebdb56cfb2faad0472c0d673d4690c3f3cdcc53aa8cd66c", "response": "{\n  \"lean\": \"Right\",\n  \"frames\": [\n    \"Economic\",\n    \"Capacity and resources\",\n    \"Political\"\n  ],\n  \"loaded_language\": 7\n}", "eval_count": 40, "total_duration": 111901014269}

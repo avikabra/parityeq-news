@@ -1,0 +1,1 @@
+{"model": "qwen2.5:3b", "key": "634f9b50bf84263ea48f99963d305099e126dfc11bec030432e60ce4f27882f4", "response": "{\n  \"lean\": \"Lean Left\",\n  \"frames\": [\"Policy prescription\", \"Political\", \"Quality of life\"],\n  \"loaded_language\": 7\n}", "eval_count": 35, "total_duration": 22027882503}

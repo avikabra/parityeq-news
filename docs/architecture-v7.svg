@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1140" font-family="Helvetica, Arial, sans-serif">
+<style>
+.box{fill:#ffffff;stroke:#1a1a1a;stroke-width:2}
+.dash{fill:#f4f4f4;stroke:#888;stroke-width:1.6;stroke-dasharray:6 4}
+.t{font-size:23px;font-weight:bold;fill:#111}
+.s{font-size:16.5px;fill:#333}
+.a{stroke:#1a1a1a;stroke-width:2.4;fill:none;marker-end:url(#ah)}
+.al{font-size:15px;fill:#444;font-style:italic}
+</style>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#1a1a1a"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1140" fill="#fbfbf9"/>
+<text x="750" y="48" text-anchor="middle" font-size="27" font-weight="bold" fill="#111">How the study runs</text>
+
+<path class="a" d="M 1272 170 L 1272 466 L 1031 466"/>
+<text class="s" x="1290" y="200">platform rules</text>
+
+<rect class="box" x="40" y="90" width="375" height="80"/>
+<text class="t" x="227" y="124" text-anchor="middle">NEWS OUTLETS</text>
+<text class="s" x="227" y="150" text-anchor="middle">write the stories</text>
+<line class="a" x1="415" y1="130" x2="469" y2="130"/>
+<text class="al" x="442" y="116" text-anchor="middle">stories</text>
+
+<rect class="box" x="475" y="90" width="550" height="80"/>
+<text class="t" x="750" y="124" text-anchor="middle">STORY POOL</text>
+<text class="s" x="750" y="150" text-anchor="middle">one day of stories, grouped by event</text>
+<line class="a" x1="750" y1="170" x2="750" y2="224"/>
+
+<rect class="box" x="40" y="230" width="375" height="110"/>
+<text class="t" x="227" y="264" text-anchor="middle">QUESTIONNAIRE AGENT</text>
+<text class="s" x="227" y="290" text-anchor="middle">writes the scale questions for each event</text>
+<text class="s" x="227" y="312" text-anchor="middle">marks each question contested or not</text>
+
+<rect class="box" x="475" y="230" width="550" height="110"/>
+<text class="t" x="750" y="264" text-anchor="middle">JUDGES: 3 FREE AI MODELS</text>
+<text class="s" x="750" y="290" text-anchor="middle">score each story: frames, loaded words,</text>
+<text class="s" x="750" y="312" text-anchor="middle">new facts for this reader, how well it fits</text>
+<line class="a" x1="750" y1="340" x2="750" y2="394"/>
+
+<rect class="box" x="1085" y="90" width="375" height="80"/>
+<text class="t" x="1272" y="124" text-anchor="middle">RULE MAKERS</text>
+<text class="s" x="1272" y="150" text-anchor="middle">set the rules platforms follow</text>
+
+<rect class="box" x="1085" y="230" width="375" height="124"/>
+<text class="t" x="1272" y="264" text-anchor="middle">THE RECORD</text>
+<text class="s" x="1272" y="290" text-anchor="middle">outlet ratings and a text classifier</text>
+<text class="s" x="1272" y="312" text-anchor="middle">supply the lean score for each story</text>
+<text class="s" x="1272" y="334" text-anchor="middle">the judges never assign lean</text>
+
+<rect class="box" x="475" y="400" width="550" height="132" style="stroke:#B8912A;stroke-width:3"/>
+<text class="t" x="750" y="434" text-anchor="middle">RANKING RULES</text>
+<text class="s" x="750" y="460" text-anchor="middle">ours balances lean, limits repeated claims,</text>
+<text class="s" x="750" y="482" text-anchor="middle">spreads frames, and limits sway harm</text>
+<text class="s" x="750" y="504" text-anchor="middle">the others rank by usefulness, or by newest first</text>
+<line class="a" x1="750" y1="532" x2="750" y2="586"/>
+
+<rect class="dash" x="40" y="400" width="375" height="96"/>
+<text class="t" x="227" y="434" text-anchor="middle">THE WORLD OUTSIDE</text>
+<text class="s" x="227" y="460" text-anchor="middle">everything else readers see and hear</text>
+<text class="s" x="227" y="482" text-anchor="middle">not measured</text>
+
+<rect class="box" x="475" y="592" width="550" height="76"/>
+<text class="t" x="750" y="624" text-anchor="middle">THE FEED</text>
+<text class="s" x="750" y="650" text-anchor="middle">the 10 stories shown</text>
+<line class="a" x1="750" y1="668" x2="750" y2="722"/>
+<text class="al" x="772" y="700">reads</text>
+
+<path class="a" d="M 415 285 L 460 285 L 460 770 L 469 770"/>
+<path class="a" d="M 475 810 L 445 810 L 445 300 L 469 300"/>
+
+<rect class="box" x="475" y="728" width="550" height="174"/>
+<text class="t" x="750" y="762" text-anchor="middle">READERS: AI PERSONAS</text>
+<text class="s" x="750" y="788" text-anchor="middle">run on a different model from the judges</text>
+<text class="s" x="750" y="810" text-anchor="middle">each holds beliefs, with a confidence for each</text>
+<text class="s" x="750" y="832" text-anchor="middle">answers the event questionnaire before reading</text>
+<text class="s" x="750" y="854" text-anchor="middle">the feed, and again after</text>
+<text class="s" x="750" y="876" text-anchor="middle">what they know goes back to the judges</text>
+<line class="a" x1="750" y1="902" x2="750" y2="956"/>
+<text class="al" x="772" y="934">before and after answers</text>
+
+<rect class="box" x="1085" y="728" width="375" height="174"/>
+<text class="t" x="1272" y="762" text-anchor="middle">HUMANS</text>
+<text class="s" x="1272" y="788" text-anchor="middle">the three of us read the same stories</text>
+<text class="s" x="1272" y="810" text-anchor="middle">in the same order, and answer the same</text>
+<text class="s" x="1272" y="832" text-anchor="middle">questionnaires before and after</text>
+<text class="s" x="1272" y="854" text-anchor="middle">our movement checks the agent readers</text>
+<path class="a" d="M 1085 800 L 1055 800 L 1055 1022 L 1031 1022"/>
+
+<rect class="box" x="475" y="962" width="550" height="142"/>
+<text class="t" x="750" y="996" text-anchor="middle">MEASUREMENT</text>
+<text class="s" x="750" y="1022" text-anchor="middle">sway harm, on contested questions only:</text>
+<text class="s" x="750" y="1044" text-anchor="middle">(distance from the middle)&#178;, after minus before</text>
+<text class="s" x="750" y="1066" text-anchor="middle">knowledge gained, counted the same for every rule</text>
+
+<rect class="box" x="1085" y="962" width="375" height="152"/>
+<text class="t" x="1272" y="996" text-anchor="middle">US, OUTSIDE THE LOOP</text>
+<text class="s" x="1272" y="1022" text-anchor="middle">compare the rules on knowledge and sway</text>
+<text class="s" x="1272" y="1044" text-anchor="middle">read one reader&#8217;s path by hand</text>
+<text class="s" x="1272" y="1066" text-anchor="middle">scores checked against hand-labeled</text>
+<text class="s" x="1272" y="1088" text-anchor="middle">stories, using weighted kappa</text>
+<line class="a" x1="1085" y1="1038" x2="1031" y2="1038"/>
+</svg>

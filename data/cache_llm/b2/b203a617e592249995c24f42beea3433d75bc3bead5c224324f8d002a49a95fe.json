@@ -1,0 +1,1 @@
+{"model": "llama3.2:3b", "key": "b203a617e592249995c24f42beea3433d75bc3bead5c224324f8d002a49a95fe", "response": "```\n{\n  \"lean\": \"Lean Right\",\n  \"frames\": [\n    \"Health and safety\",\n    \"Policy prescription\",\n    \"Security and defense\"\n  ],\n  \"loaded_language\": 4\n}\n```", "eval_count": 46, "total_duration": 40703844090}

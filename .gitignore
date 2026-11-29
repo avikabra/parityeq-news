@@ -1,10 +1,7 @@
 .venv/
 __pycache__/
 .pytest_cache/
-data/cache/
-data/db/*.sqlite
 .DS_Store
-
-windowA_run.log
-results/*/pool.csv
+data/cache/
 results/*/fetch_log.csv
+windowA_run.log

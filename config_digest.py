@@ -96,3 +96,22 @@ USER_AGENT = "Mozilla/5.0 (CPSC 4640 course project; academic research)"
 SEED = 4640
 RANDOM_STARTS = 5
 RANDOM_SHUFFLES = 200
+
+# Flow (docs/flow-diagram.png): two groups of made-up people, one model each.
+DEMOGRAPHIC_MODEL = "qwen3.5:4b"   # Qwen3.5-4B, inside the optimizer loop
+EVALUATION_MODEL = "phi4-mini"     # Phi-4-mini, held out until Stage 6
+NO_THINK_MODELS = {DEMOGRAPHIC_MODEL}  # thinking off: it multiplies every call's cost
+DEMOGRAPHIC_SIZE = 15   # 2 model calls per person per version tried, so keep it 10-20
+EVALUATION_SIZE = 100
+FLOW_WEIGHTS = {"article": 1.0, "movement": 1.0}
+UNDECIDED_MAX_DISTANCE = 1.0  # mean contested distance from the middle before reading
+# Shares the made-up people are drawn from. Age and politics approximate US
+# adults (Census age bands, Gallup ideology); knowledge and openness are assumptions.
+POPULATION = {
+    "age": {"18 to 29": 0.20, "30 to 49": 0.34, "50 to 64": 0.24, "65 or older": 0.22},
+    "politics": {"liberal": 0.27, "moderate": 0.36, "conservative": 0.37},
+    "knowledge": {"know a lot about": 0.2, "know a little about": 0.5,
+                  "know almost nothing about": 0.3},
+    "openness": {"change your mind easily": 0.3, "sometimes change your mind": 0.45,
+                 "almost never change your mind": 0.25},
+}
