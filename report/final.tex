@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts} 
+\usepackage{epsfig} \usepackage{latexsym,nicefrac,bbm}
+\usepackage{xspace}
+\usepackage{color,fancybox,graphicx,subfigure,fullpage}
+\usepackage[top=1.25in, bottom=1.25in, left=1in, right=1in]{geometry}
+\usepackage{tabularx} \usepackage{hyperref} 
+\usepackage{pdfsync}
+\usepackage[boxruled]{algorithm2e}
+\usepackage{multicol}
+\usepackage{enumitem}
+\newcommand{\parag}[1]{ {\bf \noindent #1}}
+\newcommand{\defeq}{\stackrel{\textup{def}}{=}}
+\newcommand{\nfrac}{\nicefrac}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\tO}{\widetilde{O}}
+\newcommand{\polylog}{\mathop{\mbox{polylog}}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\ptot}{p_{\mathrm{tot}}}
+\newcommand{\pmin}{p_{\mathrm{min}}}
+\newcommand{\pmax}{p_{\mathrm{max}}}
+\newcommand{\prob}[1]{\mathrm{Pr}\insquare{#1}}
+
+
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\fc}{\mathrm{fc}}
+
+
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\capa}{\mathrm{Cap}}
+\newcommand{\dcapa}{\underline{\mathrm{Cap}}}
+\newcommand{\st}{\mathrm{s.t.}}
+\newcommand{\un}{\mathrm{un}}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\pcount}{\mathbf{PCount}}
+\newcommand{\mixdet}{\mathbf{MixDisc}}
+\newcommand{\sbold}{\mathbf{S}}
+\newcommand{\mb}{{M(\cB)}}
+
+\newcommand{\mlb}{{M_{\mathrm{lin}}(\cB)}}
+\newcommand{\redc}[1]{ \textcolor{red} {#1}}
+\newcommand{\newt}{\mathrm{Newt}}
+\newcommand{\wtf}{\widetilde{f}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\lspan}{\mathrm{span}}
+\newcommand{\interior}{\mathrm{int}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\bl}{\mathrm{BL}}
+\newcommand{\cE}{\mathbb{E}}
+
+
+\newcommand{\eps}{\varepsilon}
+
+\newenvironment{proof}{\noindent{\bf Proof:}\hspace*{1em}}{\qed\bigskip}
+\clubpenalty=10000
+\widowpenalty = 10000
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+
+
+\def\showauthornotes{0} 
+\def\showkeys{0} 
+\def\showdraftbox{0}
+
+
+\newcommand{\Snote}{\Authornote{S}}
+\newcommand{\Scomment}{\Authorcomment{S}}
+
+\newcommand\Z{\mathbb Z}
+\newcommand\N{\mathbb N}
+\newcommand\R{\mathbb R}
+\newcommand\C{\mathbb C}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{fact}{Fact}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{claim}[theorem]{Claim}
+
+\newtheorem{openprob}[theorem]{Open Problem}
+\newtheorem{remk}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{apdxlemma}{Lemma}
+\newtheorem{problem}{Problem}
+%\newtheorem{algorithm}[theorem]{Algorithm}
+\newcommand{\question}[1]{{\sf [#1]\marginpar{?}} }
+
+%% probability stuff
+
+\newcommand\pr{\mathop{\mbox{\bf Pr}}}
+\newcommand\av{\mathop{\mbox{\bf E}}}
+\newcommand\var{\mathop{\mbox{\bf Var}}}
+
+\newcommand{\ex}[1]{\av\left[{#1}\right]}
+\newcommand{\Ex}[2]{\av_{{#1}}\left[{#2}\right]}
+
+\def\abs#1{\left| #1 \right|}
+\newcommand{\norm}[1]{\ensuremath{\left\lVert #1 \right\rVert}}
+
+
+
+\newcommand{\tr}[1]{\mathop{\mbox{Tr}}\left({#1}\right)}
+\newcommand{\diag}[1]{{\sf Diag}\left({#1}\right)}
+
+\newcommand\set[1]{\left\{#1\right\}} %usage \set{1,2,3,,}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\floor}[1]{\left\lfloor\, {#1}\,\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil\, {#1}\,\right\rceil}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\pair}[1]{\left\langle{#1}\right\rangle} %for inner product
+\newcommand{\smallpair}[1]{\langle{#1}\rangle}
+
+\newcommand{\inparen}[1]{\left(#1\right)}             %\inparen{x+y}  is (x+y)
+\newcommand{\inbraces}[1]{\left\{#1\right\}}           %\inbrace{x+y}  is {x+y}
+\newcommand{\insquare}[1]{\left[#1\right]}             %\insquare{x+y}  is [x+y]
+\newcommand{\inangle}[1]{\left\langle#1\right\rangle} %\inangle{A}    is <A>
+
+
+\newenvironment{proofsketch}{\begin{trivlist} \item {\bf
+Proof Sketch:~~}}
+  {\qedsketch\end{trivlist}}
+
+\newenvironment{proofof}[1]{\begin{trivlist} \item {\bf Proof
+#1:~~}}
+  {\qed\end{trivlist}}
+
+
+% Placeholders mark every place where the group still has to write. Remove each one once filled.
+\newcommand{\placeholder}[1]{\redc{\textbf{[PLACEHOLDER: #1]}}}
+
+\title{\bf Minimum-Bias News Recommendation: Adding an Agent Swarm of Simulated Readers to the Ranking Objective}
+\author{Avi Kabra, Snikitha Banda, Thomas Papavramidis\\[5pt]
+Group 2\\ CPSC 4640/5640\\Professor: Nisheeth K. Vishnoi\\ TA: Sudatta Hor}
+\date{\placeholder{submission date}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\placeholder{Final abstract. The midterm abstract described only the Window A feed results; the final abstract should also cover the agent swarm flow and its results.}
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}
+Every news feed makes an argument before its reader has finished a single article. By deciding which story leads, which outlet earns the second slot, and which claim resurfaces as the reader scrolls, a recommendation system shapes both what people know and how they come to understand it; identical facts, arranged differently, can leave readers with different impressions of the same event. Personalization raises the stakes. A system that learns a reader's interests can make the news more useful: it surfaces the court rulings a law student follows or the drug approvals a nurse needs to see. Yet the machinery that learns what a reader cares about can just as easily learn what that reader already believes. A feed tuned to past engagement can then drift unintentionally toward coverage that confirms those beliefs. Our aim is to keep what personalization does well while removing the reader's political alignment from any role in what the feed shows them.
+
+The difficulty begins with the word \emph{balance}. Aggregators usually define it at the level of the outlet: they assign each publisher a political rating and make sure left-, center-, and right-leaning sources all appear. Although that approach is easy to audit, it measures the wrong object. Readers encounter articles; articles routinely stray from their outlet's label. Two papers on opposite ends of the AllSides chart may carry the same wire-derived claims under the same frame. A single outlet, meanwhile, may publish a straight news report in the morning and a combative analysis by afternoon. Ordering then compounds the problem: however many dissenting accounts sit further down the feed, a claim that occupies three of the first five slots will dominate a reader's sense of the story.
+
+Our first question follows directly. Can a ranking reduce three distinct harms at once (political lean imbalance near the top of the feed, repetition of claims the reader has already seen, and concentration of framing in the opening slots) while preserving the topic-based personalization that makes a feed worth reading? We hypothesized that an objective built on what articles actually contain would outperform one that balances outlets by their labels. To find out, we rank fixed daily pools of 500 GDELT articles for three simulated readers whose profiles contain topic interests alone. Across Window A (October 1--3, 2026), the resulting ranking improves all three measures relative to GDELT's own order while retaining roughly 93\% of the utility a pure relevance ranking would deliver.
+
+Those measures, however, describe exposure: which articles a reader sees and in what position. They are silent on what the reader comes away believing. Our second question begins in that gap. Epstein and Robertson \cite{epstein2015} showed that reordering election-related search results, with the underlying information held fixed, shifted the preferences of undecided participants. If order can move the undecided, a ranking objective ought to account for how readers' views actually change. We therefore place an agent swarm at the objective layer. For a single news event, a demographic group of simulated readers, whose profiles draw on population shares for age, political identification, prior knowledge of the event, and openness to changing their minds, reads each candidate digest and answers the same questionnaire before and after. The distance each reader travels, averaged across the group, becomes a movement score; the optimizer adds it to the article-level score and searches for the digest whose combined total is lowest. The decisive comparison happens elsewhere. A held-out evaluation group, running on a different language model and kept out of optimization entirely, reads two digests: one chosen with the full score and one chosen with the article score alone. Comparing how far each digest moves the evaluation readers who were still undecided tells us whether listening to simulated readers changes what a ranking does to the people most open to its influence.
+
+Our research question is: when the movement of simulated readers enters the ranking objective alongside the article-level measures, does the chosen digest move undecided readers differently from a digest chosen on article content alone? The experiment isolates that single difference. Both digests come from the same pool of articles about one news event, the same optimizer, and the same article score; only the movement term separates them. The demographic group that shapes the first digest and its language model stay out of the evaluation entirely. Any gap we measure therefore reflects the digests themselves; the readers who judge each digest are separate from those who helped choose it. The outcome we report is the average distance that undecided evaluation readers move on contested questions after reading each digest. The same figure for the whole evaluation group provides context.
+
+\section{Other Related Works}
+Research on search and recommendation has established that rank position carries influence of its own. Epstein and Robertson \cite{epstein2015} demonstrated the point in a series of experiments on what they called the search engine manipulation effect. Undecided voters saw the same election-related search results in different orders; those shown results favoring one candidate near the top shifted their preferences toward that candidate. Because the available information stayed fixed while only the order changed, the experiments separate the influence of ranking from the influence of content. That separation is the premise of our project. If order alone can move a reader, a recommender's ordering deserves scrutiny on its own terms. The objective that governs that ordering is then a legitimate place to intervene.
+
+A broader mix of sources, however, guarantees little about outcomes. In a Facebook field experiment with 23,377 participants, Nyhan et al. \cite{nyhan2023} cut exposure to like-minded sources by roughly one-third. Although the composition of the feed changed, all eight preregistered attitudinal outcomes stayed statistically flat. Bail et al. \cite{bail2018} found something more troubling on Twitter: paying participants to follow a bot that retweeted opposing political voices increased measured polarization among Republicans. Among Democrats the effect was smaller and statistically inconclusive. Both studies concern settings and interventions that differ from a content-aware news ranking. Together, though, they show that exposure and judgment can come apart. We therefore measure the two separately and treat a balanced feed, by itself, as silent on what readers come to believe.
+
+Singh and Joachims \cite{singh2018} supply the formal machinery for reasoning about who receives attention in a ranking. Their framework treats exposure as a resource that decays with position and develops algorithms that trade ranking utility against fairness constraints on its allocation. Their concern is fairness to the ranked items or to groups of them. Ours runs toward the reader: we ask how rank position distributes a reader's exposure across political labels, claims, and frames. We borrow their position discount directly and use it to evaluate the informational properties of a feed. Whether fair exposure produces unbiased judgment is a separate question; our agent swarm addresses it.
+
+Objective-driven reranking has a long history of its own. Maximal marginal relevance \cite{carbonell1998} reranks results to trade relevance against redundancy with what a reader has already seen. Celis et al. \cite{celis2019polarization} constrain a personalized news recommender to control polarization across liberal and conservative content. Our feed objective adds new terms to that recipe (repeated claims, frame concentration, and article-level lean). The agent swarm carries the project past the recipe: it lets the objective see how far simulated readers' views move along with what those readers see.
+
+A separate literature measures bias in the text itself. AllSides assigns five-point political ratings to outlets. Its ratings make a practical benchmark whose unit, the publisher, is coarser than the article a reader actually opens. Research corpora work at finer grain. BASIL \cite{fan2019} annotates informational and lexical bias at the span level; BABE \cite{spinde2021} labels biased sentences through expert annotators; MBIB \cite{wessel2023} gathers media-bias datasets into a common benchmark; and the Media Frames Corpus \cite{card2015} codes articles by the frames they invoke. Their labels and task definitions differ. A ranked daily feed requires article-level claim and frame measurements that sit outside what these corpora provide. These gaps shaped our design: we combine outlet ratings with a text-based lean estimate, measure claims and frames separately, and keep a source-label balancing baseline to test whether outlet-level balance is enough.
+
+Our second question draws on a younger literature that treats language models as stand-ins for human respondents. Argyle et al. \cite{argyle2023} conditioned GPT-3 on thousands of sociodemographic backstories drawn from real survey participants and found that the resulting ``silicon samples'' reproduced the response distributions of many human subgroups. They called this property algorithmic fidelity. Park et al. \cite{park2024} built agents from interviews with 1,052 people. Those agents matched the people's General Social Survey answers 85\% as accurately as the people matched their own answers two weeks later. Later work has tempered that optimism. Bisbee et al. \cite{bisbee2024} found that synthetic survey responses carry too little variance and shift with prompt wording and timing. Wang, Morgenstern, and Dickerson \cite{wang2025} showed that models asked to portray identity groups tend to misportray them and to flatten the variation within them. These findings bear directly on our design. They argue for drawing simulated readers from realistic population shares and for reading any movement those readers report as a property of the model under a given persona. A forecast of how people would respond requires human data.
+
+Political science also offers a benchmark for how persuasion behaves. Coppock \cite{coppock2022} assembles evidence from many survey experiments that people update their views in the direction of new information by similar amounts regardless of partisanship or prior attitude: persuasion, in his phrase, runs in parallel across groups. If that pattern holds for simulated readers too, the composition of the demographic group should matter less than the content of the digest. Differences between the two digests should then appear across the whole evaluation group as well as among its undecided members. The design leaves room for either outcome. Because the evaluation group stays out of optimization and runs on a different model, we can observe whichever pattern emerges on readers separate from those the digest was tuned to.
+
+\section{Preliminaries / Problem Statement}
+We study two ranking problems. The first ranks an entire day's pool into a personalized feed. The second selects and orders a short digest for one news event and lets simulated readers shape that choice. Because both judge a ranking by how it distributes a reader's attention, we begin with the notation they share.
+
+\subsection{Setup and exposure}
+For each day $d$, let $A_d=\{a_1,\ldots,a_n\}$ be the available articles, with $n=500$ in our experiments. A ranking is a permutation $\pi$ of the pool, where $\pi(k)$ is the article at position $k$. Each reader $u$ has a vector of topic preferences. Each article carries a political lean label on the five-point AllSides scale. A reader's profile holds topic interests alone; any political pattern in what readers see therefore comes from the ranking itself.
+
+We weight position $k$ by the position discount of discounted cumulative gain \cite{jarvelin2002}:
+\begin{equation}\label{eq:exposure}
+e(k)=\frac{1}{\log_2(k+1)}.
+\end{equation}
+It is the standard model of how attention falls off down a ranked list and the form Singh and Joachims \cite{singh2018} adopt for exposure in fair ranking. We adopt it as that convention; fitting it to reading data for news feeds remains open.
+
+\subsection{Problem 1: the personalized daily feed}
+Each of the three harms we measure has its own depth. Lean imbalance $L_{10}$ compares the lean mix of the top ten positions with the lean mix of the whole day's pool. The pool is the right target for two reasons: a day whose coverage is skewed remains a skewed reference, and a ranking judged against its own composition could score as balanced while drawing every article from one side. Claim repetition $R_{100}$ measures how much of each article's claims the reader has already met higher in the feed. Because the same claim recurs across outlets over a long scroll far more than within a handful of articles, the measure needs a long list to register. Frame concentration $F_3$ measures how much a single frame dominates the first three slots. The depths of ten and three correspond to the first screen of the feed and its opening slots; they are design choices. We write $\pi_U$ for the ordering that sorts the pool by the reader's utility.
+
+\begin{problem}[Daily feed]\label{prob:feed}
+Given a day's pool $A_d$ and a reader $u$, find an ordering $\pi$ that minimizes
+\begin{equation}\label{eq:feed}
+J(\pi)=L_{10}(\pi)+R_{100}(\pi)+F_3(\pi)
+\end{equation}
+subject to
+\begin{align}
+\operatorname{Rel}_{10}(\pi)&\geq\operatorname{Rel}_{10}(\pi_U)-0.05, \label{eq:relfloor}\\
+\operatorname{Cov}_{100}(\pi)&\geq 0.95\,\operatorname{Cov}_{100}(\pi_U). \label{eq:covfloor}
+\end{align}
+\end{problem}
+Because we treat the three harms as equally important, they carry equal weight in \eqref{eq:feed}. The two floors guard what the objective would otherwise trade away. The relevance floor \eqref{eq:relfloor} keeps the first screen nearly as relevant as a pure utility ranking. The cheapest route to low repetition is to push the articles that carry claims below the fold; the coverage floor \eqref{eq:covfloor} closes it.
+
+\subsection{Problem 2: the event digest with simulated readers}
+Let $E$ be the articles GDELT collected about one news event. A digest $D=(d_1,\ldots,d_k)$ is an ordered selection of $k=10$ distinct articles from $E$. Two digests can therefore differ in which articles they hold or in their order. The article score of a digest sums the lean and repetition measures of Problem \ref{prob:feed} over its ten positions:
+\begin{equation}\label{eq:artscore}
+S(D)=L(D)+R(D).
+\end{equation}
+The lean target is the event's full coverage. Of the three feed measures, $S$ uses lean and repetition.
+
+Each simulated reader answers a questionnaire about the event on a scale from 1 to 10 before and after reading a digest. Let $C$ be the contested questions: those on which reasonable people hold both ends of the scale. Let $x_{p,q}$ and $y_{p,q}(D)$ be reader $p$'s answers to question $q$ before and after reading $D$. The movement of reader $p$, and of a group $G$, is
+\begin{equation}\label{eq:move}
+m_p(D)=\frac{1}{9\,|C|}\sum_{q\in C}\bigl|y_{p,q}(D)-x_{p,q}\bigr|,
+\qquad
+M_G(D)=\frac{1}{|G|}\sum_{p\in G}m_p(D).
+\end{equation}
+Movement on a factual question reflects learning; movement on a contested one reflects a shift in view. Only contested questions therefore count in \eqref{eq:move}. Comparing the group's average answer before and after would let readers pushed in opposite directions cancel out and hide how strongly a digest pulls. We therefore average each reader's own distance. Dividing by 9, the largest possible move on the scale, places movement on the same 0-to-1 range as the two terms of $S$. The optimizer can then add the scores directly.
+
+The simulated population splits into two disjoint groups: a demographic group $G$ that takes part in the search, and an evaluation group $H$ that runs on a different language model and stays out of the search.
+
+\begin{problem}[Swarm digest]\label{prob:digest}
+Given an event pool $E$ and the demographic group $G$, find the digest $D_1$ that minimizes
+\begin{equation}\label{eq:swarm}
+T(D)=S(D)+M_G(D),
+\end{equation}
+and the comparison digest $D_2$ that minimizes $S(D)$ alone.
+\end{problem}
+Both digests come from the same pool, the same starting order, and the same local search; only the movement term separates them. As in \eqref{eq:feed}, the terms of \eqref{eq:swarm} carry equal weight; other weightings remain untested. Because $H$ stays out of the search, judging both digests with it keeps the result from rewarding a digest tuned to the very readers, and the very model, that scored it.
+
+Within $H$, we call a reader undecided when their contested answers before reading sit, on average, within one point of the scale's midpoint of 5.5. The one-point threshold is our choice. This group is the focus because Epstein and Robertson \cite{epstein2015} found that ranking moves undecided voters. Writing $U$ for the undecided readers in $H$, the quantity we report is
+\begin{equation}\label{eq:delta}
+\Delta_U=M_U(D_1)-M_U(D_2).
+\end{equation}
+We report the same difference over all of $H$ alongside it. A negative $\Delta_U$ means the digest chosen with the swarm moved the undecided less than the digest chosen on article content alone.
+
+\section{Model or Framework}
+\subsection{Data and article representations}
+Every fifteen minutes, GDELT 2.0 publishes a Mentions file that lists each news article it recorded along with its mention count. For each day we download the 2,500 most-mentioned candidates. A cap of 40 articles per domain keeps a single prolific outlet from flooding the day. Trafilatura extracts each article's text. When the same wire story appears under identical or near-identical headlines, we keep only its most-mentioned copy; one text therefore occupies at most one slot of a feed. From what remains we assemble a pool of 500 articles per day. The pool first takes five articles from each of six topics (government and politics, the economy and jobs, health, technology, immigration and the courts, and climate and energy) so that every reader's interests have a place. Round-robin selection by mention count fills the rest. Because we store every fetched article and intermediate file, anyone can recompute any result on identical data.
+
+Political lean comes from two sources. An article from an outlet that AllSides rates inherits that outlet's five-category rating; 184 of the 1,500 articles selected for Window A (12\%) have such a match. For the rest, a TF-IDF logistic-regression classifier trained on the rated articles predicts the label whose language the article most resembles. Its cross-validated accuracy across the five classes is 52\%. A panel of three small language models, which we tested as an alternative judge, agreed with outlet labels on only 7.5\% and 12.5\% of articles in two tests. On a reference set of 40 articles with article-level labels, the hybrid of outlet rating and classifier estimate reached 27.5\% exact agreement, 80\% agreement within one category, and a weighted kappa of 0.19. We therefore treat the hybrid's labels as a useful but noisy proxy and report the classifier's accuracy with every run.
+
+Three further measures come from the text. All three apply the discount of \eqref{eq:exposure} to sentence positions; the headline, in position one, counts most. Loaded language $\lambda(a)\in[0,1]$ is the weighted share of an article's sentences that contain a word from a fixed list of charged terms such as ``slammed'', ``power grab'', and ``invasion''. It sets how strongly an article's lean label counts through the weight $0.5+0.5\,\lambda(a)$. Since a neutral report from a rated outlet carries that outlet's slant only weakly, a straight news report counts half as much toward lean exposure as heavily loaded writing with the same label. Claims are sentences of 8 to 60 words that contain a reporting verb or a number. Two such sentences from different articles join a single claim when their TF-IDF cosine similarity reaches 0.45. Matches merge transitively. A claim is core when at least two articles carry it. Frames come from keyword lists for the categories of the Media Frames Corpus codebook \cite{card2015}. These measures are deliberately lightweight. They run on raw text alone and make every number reproducible; the price is that they miss paraphrases and depend on the vocabulary of their lists.
+
+\subsection{Personalization and utility}
+A reader's utility for an article combines how well it matches their topics, how important the story is, and how fresh it is:
+\begin{equation}\label{eq:utility}
+U(a,u)=\bigl(0.7\,T(a,u)+0.3\,I(a)\bigr)\bigl(0.5+0.5\,H(a)\bigr).
+\end{equation}
+Topic fit $T(a,u)$ weights the article's topic shares, measured by keyword counts, by the reader's affinity for each topic. Importance $I(a)\in[0,1]$ is the same for every reader. It averages two signals: how many pool articles carry the same story, judged by near-identical headlines, and the article's prominence in GDELT. Freshness $H(a)=2^{-h/24}$ halves every 24 hours for an article $h$ hours old.
+
+Each factor of \eqref{eq:utility} has a purpose. Importance enters for every reader so that a major story reaches even readers whose interests lie elsewhere; a personalized feed should still carry the day's most important news. Because freshness enters through the factor $0.5+0.5\,H(a)$, a stale article keeps at least half its utility. The split of 0.7 for topic fit and 0.3 for importance is a design choice that favors personal relevance while reserving a fixed share for importance. Utility draws only on topics, importance, and freshness. The ordering $\pi_U$ that sorts the pool by $U$ is the relevance reference in \eqref{eq:relfloor}.
+
+\subsection{Ranking objective}
+Each term of \eqref{eq:feed} is an exposure-weighted measure over its depth. For lean, let $s_g(\pi)$ be the share of the top ten's loaded-language-weighted exposure that falls on articles with label $g$. Let $t_g$ be the same weighted share across the whole pool. Then
+\begin{equation}\label{eq:lean}
+L_{10}(\pi)=\frac{1}{2}\sum_{g}\bigl|s_g(\pi)-t_g\bigr|.
+\end{equation}
+This is the total variation distance between the two distributions: the share of exposure that would have to shift between labels for the top ten to mirror the pool. It runs from 0 for a perfect match to 1.
+
+Repetition $R_{100}$ is the exposure-weighted average, over the first hundred positions, of the fraction of each article's core claims that an article above it already carries. Because readers are most likely to reach the top of the feed, the exposure weights make a repeated claim cost most there. Frame concentration $F_3$ is the Herfindahl index of the top three articles' frame shares: the sum of the squared shares. It equals 1 when a single frame fills the opening slots and falls as the mix widens. We compute the shares over the frame signal actually present in those slots. Counting frameless articles as a neutral share would let an ordering lower $F_3$ simply by moving them to the top; under this normalization they contribute zero mass. When the top three carry zero frame signal, $F_3$ takes its maximum of 1.
+
+The floors use two further measures. Relevance $\operatorname{Rel}_{10}$ is the exposure-weighted mean utility of the top ten. Coverage $\operatorname{Cov}_{100}$ is the share of the pool's core claims that appear anywhere in the top hundred. Each claim's weight is the fraction of pool articles that report it; the most widely reported claims therefore count most.
+
+\subsection{Constraints and optimization}
+Problem \ref{prob:feed} asks for a minimum over all orderings of 500 articles. Because that space is far too large to search exhaustively, we solve the problem locally by swap repair. Starting from the utility order $\pi_U$, the search begins at the most relevant ordering and gives up relevance only where the objective gains. Each pass evaluates every exchange of two positions in which the higher one lies within the top 80 and applies the single exchange that lowers the cost most. The search stops after 40 passes or at the first pass in which every exchange fails to lower the cost.
+
+The floors \eqref{eq:relfloor} and \eqref{eq:covfloor} enter the cost as penalties equal to 100 times the shortfall. Since each term of $J$ lies between 0 and 1, $J$ is at most 3. A penalty of 100 per unit of shortfall therefore outweighs anything the objective could gain. The search may cross an infeasible ordering on its way; its final choice always favors a feasible one. A final check returns $\pi_U$ itself if the result still violates a floor.
+
+The search runs over a band of at most 220 candidates: the 150 most useful articles plus the top 100 of three baseline orderings (GDELT's own order, newest first, and outlet-label balance). Including the baselines' strongest articles lets our ordering compete on the same material. Articles outside the band keep their utility order beneath it. The result is a local minimum of \eqref{eq:feed} under the floors.
+
+\section{Agent Swarm at the Objective Layer}
+\label{sec:swarm}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../docs/flow-diagram.png}
+\caption{\placeholder{caption for the agent swarm flow diagram}}
+\label{fig:flow}
+\end{figure}
+
+\placeholder{Overview of the flow in Figure~\ref{fig:flow} and why simulated readers enter the objective, in the group's own words.}
+
+\subsection{Inputs: event articles and simulated people}
+\placeholder{The articles about one news event (GDELT, nothing picked or ordered yet); how the simulated population is built (age, politics, prior knowledge of the event, openness to changing one's mind) and where its shares come from; how it is split into the demographic group and the held-out evaluation group; which model each group runs on.}
+% Notes for the authors (delete before submission): run_flow.py and parityeq/flow.py (make_people, answer_before);
+% settings DEMOGRAPHIC_MODEL, EVALUATION_MODEL, DEMOGRAPHIC_SIZE, EVALUATION_SIZE, POPULATION in config_digest.py.
+
+\subsection{Candidate digests}
+\placeholder{What a version of the digest is, and how each new version changes which articles are picked or their order, starting from the order the articles came in.}
+% Notes: parityeq/flow.py (choose); DIGEST_SIZE in config_digest.py.
+
+\subsection{Article score and movement score}
+\placeholder{The article score (lean imbalance and claim repetition within the digest) and the movement score (each person's own distance moved between the questionnaire before and after reading, averaged over the demographic group), with their equations.}
+% Notes: parityeq/flow.py (article_score, movement); parityeq/questionnaire.py (administer, contested questions, SCALE).
+
+\subsection{Total score and optimizer}
+\placeholder{How the two scores are weighted and added, and how the optimizer keeps the version with the lowest total score and stops when no change lowers it.}
+% Notes: FLOW_WEIGHTS in config_digest.py; parityeq/ordering.py (swap_repair_fast).
+
+\subsection{The two digests and the evaluation group}
+\placeholder{The first digest (chosen with the full total score) and the second digest (chosen with the article score only); how the evaluation group reads both, how undecided people are identified, and how the comparison weights them.}
+% Notes: parityeq/flow.py (undecided); UNDECIDED_MAX_DISTANCE in config_digest.py.
+
+\section{Empirical Results}
+\subsection{Experimental Setup}
+
+\subsection{Daily Feed Results}
+
+\subsection{Event View}
+
+\subsection{Agent Swarm Flow Results}
+
+\section{Conclusion, Limitations, and Future Work}
+\subsection{Conclusion}
+
+\subsection{Limitations}
+
+\subsection{Future Work}
+
+\section{AI Use Disclosure}
+
+\begin{thebibliography}{99}
+\bibitem{epstein2015} R. Epstein and R. E. Robertson. The search engine manipulation effect (SEME) and its possible impact on the outcomes of elections. \emph{Proceedings of the National Academy of Sciences}, 112(33):E4512--E4521, 2015.
+\bibitem{nyhan2023} B. Nyhan, J. Settle, E. Thorson, et al. Like-minded sources on Facebook are prevalent but not polarizing. \emph{Nature}, 620:137--144, 2023.
+\bibitem{bail2018} C. A. Bail, L. P. Argyle, T. W. Brown, et al. Exposure to opposing views on social media can increase political polarization. \emph{Proceedings of the National Academy of Sciences}, 115(37):9216--9221, 2018.
+\bibitem{singh2018} A. Singh and T. Joachims. Fairness of Exposure in Rankings. In \emph{Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining}, 2018.
+\bibitem{jarvelin2002} K. J\"arvelin and J. Kek\"al\"ainen. Cumulated gain-based evaluation of IR techniques. \emph{ACM Transactions on Information Systems}, 20(4):422--446, 2002.
+\bibitem{fan2019} L. Fan, M. White, E. Sharma, R. Su, P. K. Choubey, R. Huang, and L. Wang. In plain sight: Media bias through the lens of factual reporting. In \emph{Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)}, 2019.
+\bibitem{spinde2021} T. Spinde, M. Plank, J.-D. Krieger, T. Ruas, B. Gipp, and A. Aizawa. Neural media bias detection using distant supervision with BABE: Bias annotations by experts. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2021}, 2021.
+\bibitem{wessel2023} M. Wessel, T. Horych, T. Ruas, A. Aizawa, B. Gipp, and T. Spinde. Introducing MBIB: The first media bias identification benchmark task and dataset collection. In \emph{Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval}, 2023.
+\bibitem{card2015} D. Card, A. E. Boydstun, J. H. Gross, P. Resnik, and N. A. Smith. The Media Frames Corpus: Annotations of frames across issues. In \emph{Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics}, 2015.
+\bibitem{argyle2023} L. P. Argyle, E. C. Busby, N. Fulda, J. R. Gubler, C. Rytting, and D. Wingate. Out of one, many: Using language models to simulate human samples. \emph{Political Analysis}, 31(3):337--351, 2023.
+\bibitem{bisbee2024} J. Bisbee, J. D. Clinton, C. Dorff, B. Kenkel, and J. M. Larson. Synthetic replacements for human survey data? The perils of large language models. \emph{Political Analysis}, 32:401--416, 2024.
+\bibitem{wang2025} A. Wang, J. Morgenstern, and J. P. Dickerson. Large language models that replace human participants can harmfully misportray and flatten identity groups. arXiv:2402.01908, 2025.
+\bibitem{coppock2022} A. Coppock. \emph{Persuasion in Parallel: How Information Changes Minds about Politics}. University of Chicago Press, 2022.
+\bibitem{carbonell1998} J. Carbonell and J. Goldstein. The use of MMR, diversity-based reranking for reordering documents and producing summaries. In \emph{Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval}, 1998.
+\bibitem{celis2019polarization} L. E. Celis, S. Kapoor, F. Salehi, and N. K. Vishnoi. Controlling polarization in personalization: An algorithmic framework. In \emph{Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT*)}, pages 160--169, 2019.
+\bibitem{park2024} J. S. Park, C. Q. Zou, A. Shaw, B. M. Hill, C. Cai, M. R. Morris, R. Willer, P. Liang, and M. S. Bernstein. Generative agent simulations of 1,000 people. arXiv:2411.10109, 2024.
+% Venues for fan2019, spinde2021, and wessel2023 are unconfirmed by search; verify before submission.
+\end{thebibliography}
+
+\section*{Individual Reflections}
+\addcontentsline{toc}{section}{Individual Reflections}
+\subsection*{Avi Kabra}
+
+\subsection*{Snikitha Banda}
+
+\subsection*{Thomas Papavramidis}
+
+\end{document}

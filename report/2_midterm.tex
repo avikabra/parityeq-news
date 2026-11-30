@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts} 
+\usepackage{epsfig} \usepackage{latexsym,nicefrac,bbm}
+\usepackage{xspace}
+\usepackage{color,fancybox,graphicx,subfigure,fullpage}
+\usepackage[top=1.25in, bottom=1.25in, left=1in, right=1in]{geometry}
+\usepackage{tabularx} \usepackage{hyperref} 
+\usepackage{pdfsync}
+\usepackage[boxruled]{algorithm2e}
+\usepackage{multicol}
+\usepackage{enumitem}
+\newcommand{\parag}[1]{ {\bf \noindent #1}}
+\newcommand{\defeq}{\stackrel{\textup{def}}{=}}
+\newcommand{\nfrac}{\nicefrac}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\tO}{\widetilde{O}}
+\newcommand{\polylog}{\mathop{\mbox{polylog}}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\ptot}{p_{\mathrm{tot}}}
+\newcommand{\pmin}{p_{\mathrm{min}}}
+\newcommand{\pmax}{p_{\mathrm{max}}}
+\newcommand{\prob}[1]{\mathrm{Pr}\insquare{#1}}
+
+
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\fc}{\mathrm{fc}}
+
+
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\capa}{\mathrm{Cap}}
+\newcommand{\dcapa}{\underline{\mathrm{Cap}}}
+\newcommand{\st}{\mathrm{s.t.}}
+\newcommand{\un}{\mathrm{un}}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\pcount}{\mathbf{PCount}}
+\newcommand{\mixdet}{\mathbf{MixDisc}}
+\newcommand{\sbold}{\mathbf{S}}
+\newcommand{\mb}{{M(\cB)}}
+
+\newcommand{\mlb}{{M_{\mathrm{lin}}(\cB)}}
+\newcommand{\redc}[1]{ \textcolor{red} {#1}}
+\newcommand{\newt}{\mathrm{Newt}}
+\newcommand{\wtf}{\widetilde{f}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\lspan}{\mathrm{span}}
+\newcommand{\interior}{\mathrm{int}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\bl}{\mathrm{BL}}
+\newcommand{\cE}{\mathbb{E}}
+
+
+\newcommand{\eps}{\varepsilon}
+
+\newenvironment{proof}{\noindent{\bf Proof:}\hspace*{1em}}{\qed\bigskip}
+\clubpenalty=10000
+\widowpenalty = 10000
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+
+
+\def\showauthornotes{0} 
+\def\showkeys{0} 
+\def\showdraftbox{0}
+
+
+\newcommand{\Snote}{\Authornote{S}}
+\newcommand{\Scomment}{\Authorcomment{S}}
+
+\newcommand\Z{\mathbb Z}
+\newcommand\N{\mathbb N}
+\newcommand\R{\mathbb R}
+\newcommand\C{\mathbb C}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{fact}{Fact}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{claim}[theorem]{Claim}
+
+\newtheorem{openprob}[theorem]{Open Problem}
+\newtheorem{remk}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{apdxlemma}{Lemma}
+%\newtheorem{algorithm}[theorem]{Algorithm}
+\newcommand{\question}[1]{{\sf [#1]\marginpar{?}} }
+
+%% probability stuff
+
+\newcommand\pr{\mathop{\mbox{\bf Pr}}}
+\newcommand\av{\mathop{\mbox{\bf E}}}
+\newcommand\var{\mathop{\mbox{\bf Var}}}
+
+\newcommand{\ex}[1]{\av\left[{#1}\right]}
+\newcommand{\Ex}[2]{\av_{{#1}}\left[{#2}\right]}
+
+\def\abs#1{\left| #1 \right|}
+\newcommand{\norm}[1]{\ensuremath{\left\lVert #1 \right\rVert}}
+
+
+
+\newcommand{\tr}[1]{\mathop{\mbox{Tr}}\left({#1}\right)}
+\newcommand{\diag}[1]{{\sf Diag}\left({#1}\right)}
+
+\newcommand\set[1]{\left\{#1\right\}} %usage \set{1,2,3,,}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\floor}[1]{\left\lfloor\, {#1}\,\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil\, {#1}\,\right\rceil}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\pair}[1]{\left\langle{#1}\right\rangle} %for inner product
+\newcommand{\smallpair}[1]{\langle{#1}\rangle}
+
+\newcommand{\inparen}[1]{\left(#1\right)}             %\inparen{x+y}  is (x+y)
+\newcommand{\inbraces}[1]{\left\{#1\right\}}           %\inbrace{x+y}  is {x+y}
+\newcommand{\insquare}[1]{\left[#1\right]}             %\insquare{x+y}  is [x+y]
+\newcommand{\inangle}[1]{\left\langle#1\right\rangle} %\inangle{A}    is <A>
+
+
+\newenvironment{proofsketch}{\begin{trivlist} \item {\bf
+Proof Sketch:~~}}
+  {\qedsketch\end{trivlist}}
+
+\newenvironment{proofof}[1]{\begin{trivlist} \item {\bf Proof
+#1:~~}}
+  {\qed\end{trivlist}}
+
+
+\title{\bf Minimum-Bias News Recommendation: Separating Useful Personalization from Political Influence}
+\author{Avi Kabra, Snikitha Banda, Thomas Papavramidis\\[5pt]
+Group 2\\ CPSC 4640/5640\\Professor: Nisheeth K. Vishnoi\\ TA: Sudatta Hor}
+\date{October 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study whether personalized news rankings can reduce political-lean imbalance, repeated claims, and concentrated framing without sacrificing much relevance. Our system ranks a fixed daily pool using topic-specific utility and an exposure-based, three-part objective, subject to relevance and claim-coverage floors. In preliminary experiments on three daily pools of 500 articles and three simulated readers, the resulting order improves all three measured harms relative to GDELT mention order while retaining approximately 93\% of utility. A smaller event-level experiment yields uneven improvements across 22 text-derived story clusters. These results establish feasibility under our proxy measures, while limited political labels, heuristic text analysis, and a short evaluation window constrain generalization.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}
+News recommendation systems shape how readers encounter information. An algorithm determines which articles appear first, which sources receive attention, and which claims become familiar through repetition. These decisions matter because the presentation of information can influence how readers interpret it, even when the underlying facts remain unchanged. Personalization adds another dimension. A recommender that learns what topics interest a reader can make news more useful, but it can also favor coverage that reinforces the reader's existing political views. The challenge is to preserve the benefits of personalization while limiting the influence of political alignment on what readers encounter.
+
+A central difficulty lies in how we define balance. News aggregators often rely on political ratings of outlets, presenting articles from left-, center-, and right-leaning sources to offer a range of perspectives. Yet sources with different political labels can emphasize the same claims or frame a story in similar ways. Conversely, two articles from the same outlet can offer substantially different accounts. Political diversity among publishers therefore provides an incomplete picture of the information a reader actually receives. The order of articles compounds this distinction: claims appearing repeatedly near the top of a feed may dominate a reader's experience even when the full collection contains a wider range of perspectives.
+
+Our project asks whether a news recommendation system can simultaneously reduce political lean imbalance, claim repetition, and frame concentration while preserving topic-based personalization. We hypothesize that a ranking algorithm accounting for article content can perform better on these measures than one balancing sources by political labels alone. The question speaks to a broader problem in recommendation systems: how can algorithms accommodate individual preferences while preserving diversity in the information they present?
+
+\section{Other Related Works}
+Research on ranking and political information provides two useful starting points: the position of an item can shape its influence, and greater exposure to politically different sources need not change readers' beliefs in a predictable direction. Epstein and Robertson~\cite{epstein2015} tested the search engine manipulation effect by changing the order of election-related search results. Their experiments found shifts in voting preferences among undecided participants despite holding the available information fixed. This establishes why a recommender's ordering deserves scrutiny in its own right.
+
+Studies of political exposure complicate the assumption that a broader source mix is sufficient. In a Facebook field experiment involving 23,377 participants, Nyhan et al.~\cite{nyhan2023} reduced exposure to like-minded sources by roughly one-third. The intervention changed the composition of the feed but produced no measurable change in eight preregistered attitudinal outcomes. Bail et al.~\cite{bail2018} likewise found that following opposing political voices on Twitter increased measured polarization among Republican participants, while the corresponding effect among Democrats was smaller and statistically inconclusive. These results concern different settings and interventions, so they do not establish the effects of a content-aware news ranking. They do show why source exposure and changes in political judgment deserve separate measurement.
+
+Singh and Joachims~\cite{singh2018} offer a formal framework for allocating exposure through rankings. Their approach recognizes that high-ranked items receive more attention and develops algorithms that trade off ranking utility with specified fairness constraints. The original framework emphasizes fairness in exposure allocated to items or groups of items. Our setting asks a related question from the reader's perspective: how does rank position distribute exposure to political labels, claims, and frames? We use the position-discounting principle while evaluating informational properties of a feed rather than asserting that exposure fairness alone produces unbiased judgment.
+
+Work on media-bias measurement provides a complementary starting point. AllSides assigns political-lean categories to news outlets; such source labels offer a practical benchmark but cannot fully describe variation among articles from the same publisher. Research corpora including BASIL, BABE, MBIB, and the Media Frames Corpus instead study bias or framing in text. Their labels and task definitions differ, and their coverage does not directly provide the article-level claim and frame measurements needed for a ranked daily feed. These limitations motivate our use of distinct content-level measures and our comparison with a source-label balancing baseline. The next sections define those measures and the ranking problem they support.
+
+\section{Preliminaries / Problem Statement}
+We model news recommendation as a ranking problem over a fixed pool of articles. For each day $d$, let $A_d=\{a_1,\ldots,a_n\}$ denote the available articles, where $n=500$ in our current experiments. A reader $u$ has a vector of topic preferences, representing their relative interest in different subjects. The recommender produces a permutation $\pi_{u,d}$ of the article pool, where $\pi_{u,d}(k)$ identifies the article appearing at position $k$. Each reader receives a personalized ordering of the same daily collection.
+
+We distinguish topic preferences from political lean. Topic preferences determine how useful an article is to a particular reader. Political lean describes the orientation of the article's coverage, measured along a left-to-right political scale. Our reader profiles differ only in their topic interests; political lean never enters the personalization model. This distinction allows us to study whether rankings can remain relevant to different readers while controlling the composition of political information they encounter.
+
+An article's position matters because readers are more likely to encounter articles near the top of a feed. We represent this difference using a logarithmic exposure discount, following the ranking literature:
+\begin{equation}
+ e(k)=\frac{1}{\log_2(k+1)}.
+\end{equation}
+Here, $e(k)$ assigns greater weight to articles appearing earlier in the list. The first article receives a weight of 1, while articles further down receive progressively smaller weights. This function provides a consistent way to evaluate the prominence of different articles and the information they contain.
+
+For each ranking, we examine three properties of the resulting exposure: political lean imbalance, repetition of previously encountered claims, and concentration of frames. Each operates at a different part of the feed. Political lean matters most in the first ten positions, claim repetition accumulates over a longer sequence, and framing is particularly consequential among the first three articles. We therefore evaluate these quantities at different ranking depths rather than treating every position identically.
+
+The resulting problem is to find an ordering that reduces these three measured properties while preserving the information readers have reason to value. Section~4 defines the measurements, the relevance and coverage requirements, and the algorithm used to construct such an ordering.
+
+\section{Model or Framework}
+\subsection{Data and article representations}
+Our pipeline reads GDELT 2.0 Mentions bulk files, retrieves candidate articles with Trafilatura, and removes syndicated duplicates. For each day, it fills a 500-article pool by first securing at least five articles in each of six topics and then adding candidates round-robin. We store the fetched articles and intermediate data for repeatable evaluation.
+
+Political lean has two sources. We match outlet domains against AllSides' five-category ratings, but only 184 of the 1,500 selected articles (12\%) have a matched outlet. For the remainder, a TF-IDF logistic-regression classifier estimates lean from article text. It achieves 52\% cross-validated accuracy on rated articles across five classes, a useful but noisy proxy. An article's loaded-language score weights how strongly its assigned lean counts. Separately, TF-IDF similarity groups overlapping claims across articles, while word lists identify frames. These lightweight measures make the prototype reproducible; they are imperfect substitutes for semantic annotation.
+
+\subsection{Personalization and utility}
+Article utility combines topic fit, importance, and freshness:
+\begin{equation}
+U(a,u)=\bigl(0.7T(a,u)+0.3I(a)\bigr)\bigl(0.5+0.5H(a)\bigr).
+\end{equation}
+Here $T$ varies with the reader's topic preferences. Importance $I$ averages near-identical-headline pickup within the pool and GDELT prominence. Freshness $H$ decays with a 24-hour half-life. The utility-sorted ordering $\pi_U$ serves as the reference for relevance. No political preference enters $U$.
+
+\subsection{Ranking objective}
+We minimize three exposure-sensitive harms with equal weight:
+\begin{equation}
+\min_\pi J(\pi)=L_{10}(\pi)+R_{100}(\pi)+F_3(\pi).
+\end{equation}
+$L_{10}$ compares the exposure-weighted political-lean distribution of the first ten positions with the lean distribution of the \emph{full daily pool}. The pool is the target, rather than equal shares of five categories: a skewed collection remains a skewed reference. $R_{100}$ measures the exposure-weighted fraction of core claims already seen above each article in the first hundred positions. $F_3$ captures concentration of recognized frames in the first three positions, renormalizing by frame mass present so that frameless articles cannot dilute the score. Distinct depths reflect where each problem is most salient.
+
+\subsection{Constraints and optimization}
+We protect usefulness through two separate guardrails:
+\begin{align}
+\operatorname{Rel}_{10}(\pi)&\geq \operatorname{Rel}_{10}(\pi_U)-0.05,\\
+\operatorname{Coverage}_{100}(\pi)&\geq 0.95\operatorname{Coverage}_{100}(\pi_U).
+\end{align}
+The coverage floor prevents a low-repetition score from being obtained by suppressing informative claims. Neither coverage nor relevance is an additional term in $J$. Starting from the utility order, pairwise-swap repair searches a candidate band containing the top 150 by utility and the top 100 from each baseline order. It accepts objective improvements that respect both floors. The method seeks a local improvement, not a certified global minimum.
+
+\section{Progress Overview}
+Since the September 28 proposal, we have built a reproducible collection and ranking pipeline, implemented article-level measurements, and completed an initial three-day evaluation with three topic-specific readers. The main unit is now a \emph{daily personalized feed}, which ranks the full pool rather than ordering articles only within a preselected event. This shift makes selection and ordering one decision, closer to an operational recommender. It also supersedes the original idea of a universal list for each event.
+
+We replaced an initial GDELT DOC API workflow after rate limits obstructed collection. The current pipeline uses bulk Mentions files and stores fetched data for re-runs. Metric audits also revealed two exploitable definitions: frameless articles could artificially reduce frame concentration, and comparing lean against a ranking's own composition could reward a homogeneous list. We corrected both before reporting current results. Repetition was identically zero in an earlier ten-article digest, motivating its evaluation over the first 100 positions of a full feed.
+
+We also implemented a smaller \emph{event view} on the same stored articles. It clusters headline-and-lede text, identifies 22 candidate stories, and reorders articles within each story using the three-term objective. This extension remains preliminary, especially because the clustering sometimes splits one story across multiple groups. The current priority is evaluating the main feed across more data, then improving and validating the event view.
+
+\section{(Desired) Theoretical Results}
+Our theoretical objective is to characterize when a ranking can improve the three exposure metrics while satisfying relevance and coverage floors. The formulation separates the desired properties from the minimum acceptable utility, so the feasible set and the objective can be examined independently. It also raises a central tradeoff: a pool concentrated in one kind of coverage may leave few swaps that improve exposure measures without displacing highly relevant articles.
+
+\subsection{Preliminary Results}
+We have an implemented constrained local-search procedure and empirically feasible rankings for Window A, but no formal approximation guarantee or theorem about the existence of a substantially improved ordering for arbitrary article pools. A natural next step is to study conditions under which feasible improving swaps exist, how the objective behaves under different starting orders, and the sensitivity of the attainable improvement to the two floors. We therefore treat theoretical guarantees as desired results rather than established claims.
+
+\section{(Desired) Empirical Results}
+\subsection{Experimental Setup}
+\paragraph{Dataset and readers.} Window A covers October 1--3, 2026, using 500 selected articles per day. Three simulated readers differ only in topic affinity: Policy \& Economy, Health \& Tech, and Courts \& Climate. The comparison fixes the article pool for each day and changes its order.
+
+\paragraph{Baselines and metrics.} We compare our ordering with GDELT's original mention order (\emph{Before}), newest-first, utility-sorted, source-label balancing, and random order averaged over shuffles. All orders are evaluated under the same $L_{10}$, $R_{100}$, and $F_3$ definitions, as well as utility retention and top-100 claim coverage. The source-label baseline tests whether outlet-level balancing is sufficient when claims and frames are measured separately.
+
+\subsection{Preliminary Feed Results}
+\begin{table}[htbp]
+\centering\small
+\caption{Window A: three-day mean objective, comparing original GDELT order and our ranking. Lower is better.}
+\label{tab:objective}
+\begin{tabular}{lrr}\hline
+Reader & Before & Ours\\\hline
+Policy \& Economy & 0.775 & 0.159\\
+Health \& Tech & 0.722 & 0.205\\
+Courts \& Climate & 0.757 & 0.168\\\hline
+\end{tabular}
+\end{table}
+The composite objective decreases for all three readers, with improvements across all three component measures (Table~\ref{tab:components}). These are measurements of the ranking under our proxies, not observations of changed political beliefs. The resulting rankings retain approximately 93\% of utility relative to the utility-sorted order.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Window A: ranges of three-day means across the three readers. Lower is better.}
+\label{tab:components}
+\begin{tabular}{lcc}\hline
+Measure & Before & Ours\\\hline
+Lean imbalance (top 10) & 0.315--0.404 & 0.017--0.053\\
+Claim repetition (top 100) & 0.106--0.166 & 0.002--0.014\\
+Frame concentration (top 3) & 0.240--0.266 & 0.138--0.145\\\hline
+\end{tabular}
+\end{table}
+
+The low repetition score does not arise from simply removing distinct information: our top-100 claim coverage ranges from 0.568 to 0.599, compared with 0.558 to 0.574 under the utility-sorted ranking, and is at least as high for every reader. The full baseline comparisons show that each alternative ordering performs worse on at least one of the three harms, whereas ours improves them together. In a weight-sensitivity check, perturbing the objective weights by $\pm 50\%$ leaves our ordering the best-scoring choice in all 21 reported configurations across readers. This robustness concerns re-scoring the tested orders; it does not establish performance on unseen dates or articles.
+
+\subsection{Preliminary Event View}
+To examine the same objective at another ranking scale, we constructed story clusters from headline text and the first 60 words of articles with usable text (6,953 fetched articles). TF-IDF cosine similarity of at least 0.5 links articles, and connected components form candidate events. We retain groups with at least eight articles after exact-headline deduplication and at least one-third distinct headlines, yielding 22 events with 5--40 articles each. These are text-derived clusters, not GDELT event IDs.
+
+Within each event, lean imbalance targets the event's own article mix, repetition is measured over the full event, and frame concentration over the top three. A top-relevance floor remains, while the daily-feed claim-coverage floor is omitted because all event articles remain in the ranking. Mean $J$ falls from 1.047 to 0.881 across the 22 events, a smaller and uneven improvement compared with the feed. Both largest events (37 and 40 articles) remain unchanged, and one major story fragments into several clusters. The event view therefore supports only a preliminary claim that the objective can be applied to lists at a different scale; its clustering and small samples require further validation.
+
+\section{Conclusion, Limitations, and Future Work}
+The Window A experiment shows that a content-aware ranking can reduce three measured forms of potentially distorting exposure at once while retaining roughly 93\% of the utility of a relevance-sorted feed. The claim-coverage check matters: lower repetition coincides with at least as much distinct information in the first 100 positions. These results support feasibility for the tested pool and metrics, rather than a demonstrated reduction in persuasion or polarization.
+
+The measurements impose substantial limits. AllSides covers about 12\% of selected articles, and the five-class estimator for the rest achieves 52\% cross-validated accuracy. \emph{Lean is measured only on the political dimension}; the system does not yet measure other ideological or institutional forms of bias. TF-IDF claim matching can miss paraphrases, while word-list measures of loaded language and framing depend on vocabulary choices. We have not completed hand-labeled calibration or incorporated stance, headline-body gaps, or trust scores. The evaluation covers only three days and three simulated readers, using free sources whose collection and extraction can shape the pool. Finally, the event view adds uncertainty from imperfect story clustering.
+
+\subsection{Plan for the Remainder of the Semester}
+We plan to run Window B (October 10--12) with the same evaluation protocol and test whether the gains persist across dates. We will strengthen the evaluation measures through blind human annotation, inter-annotator agreement checks, and sensitivity tests for errors in lean, claim, and frame labels. For the event view, we will refine story clustering, investigate why the two largest events showed no improvement, and address stories fragmented across clusters. We will also examine the feasibility limits imposed by our ranking constraints.
+
+A further priority is to evaluate how rankings affect interpretation rather than relying solely on content-based exposure scores. One possible approach is to use AI agents representing distinct reader personas, administer structured questionnaires before and after exposure to different article orderings, and compare shifts in their answers. This would require substantial design and validation: questionnaires must distinguish comprehension from attitude change, personas must remain consistent, and simulated responses must be tested for sensitivity to prompts and ordering. Agent responses cannot substitute for evidence about human perception without external validation. We therefore treat this as exploratory work, with research, pilot tests, and repeated revisions needed before drawing conclusions about judgment change.
+
+\section{AI Usage Declaration}
+We used AI tools for LaTeX formatting, dashboard UI, comments and documentation in the code, and drafting and revising portions of the report.
+\begin{thebibliography}{9}
+\bibitem{epstein2015} R. Epstein and R. E. Robertson. The search engine manipulation effect (SEME) and its possible impact on the outcomes of elections. \emph{Proceedings of the National Academy of Sciences}, 112(33):E4512--E4521, 2015.
+\bibitem{nyhan2023} B. Nyhan, J. Settle, E. Thorson, et al. Like-minded sources on Facebook are prevalent but not polarizing. \emph{Nature}, 620:137--144, 2023.
+\bibitem{bail2018} C. A. Bail, L. P. Argyle, T. W. Brown, et al. Exposure to opposing views on social media can increase political polarization. \emph{Proceedings of the National Academy of Sciences}, 115(37):9216--9221, 2018.
+\bibitem{singh2018} A. Singh and T. Joachims. Fairness of Exposure in Rankings. In \emph{Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining}, 2018.
+% Bibliographic entries for BASIL, BABE, MBIB, and Media Frames Corpus need verified metadata before final submission.
+\end{thebibliography}
+\end{document}

@@ -14,8 +14,7 @@ import os
 import numpy as np
 
 import config_digest as C
-from parityeq import flow, questionnaire
-from run_simulation import load_pools
+from parityeq import flow, pools, questionnaire
 
 
 def main():
@@ -28,7 +27,7 @@ def main():
     root = os.path.dirname(os.path.abspath(__file__))
 
     # Stage 1: the event's articles and the two groups of made-up people.
-    articles = load_pools(args.window, root, None, args.event_id)[0][0]
+    articles = pools.load_event(args.window, root, args.event_id)
     if args.questionnaire:
         with open(args.questionnaire) as f:
             questions = json.load(f)

@@ -17,8 +17,8 @@ README) labels articles themselves. This script grades, on that one set:
 It also tests pairwise lean comparison, the panel's remaining lean job.
 
 Writes data/panel_calibration.json (consumed by evaluators.py) and
-results/reference_validation_window_A.csv (consumed by the
-run_simulation.py gate).
+results/reference_validation_window_A.csv (the lean-accuracy figures
+the report cites).
 
 Usage: python calibrate_panel.py [--pairs 40]
 """

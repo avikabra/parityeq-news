@@ -10,8 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import run_simulation
-from parityeq import questionnaire
+from parityeq import pools, questionnaire
 
 
 def main():
@@ -21,14 +20,7 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     root = os.path.dirname(os.path.abspath(__file__))
-    pools, _ends = run_simulation.load_pools(args.window, root, 60,
-                                             args.event_id)
-    seen, articles = set(), []
-    for pool in pools:
-        for a in pool:
-            if a["url"] not in seen:
-                seen.add(a["url"])
-                articles.append(a)
+    articles = pools.load_event(args.window, root, args.event_id)
     print("event articles:", len(articles))
     qs = questionnaire.generate_questionnaire(articles)
     if qs is None:

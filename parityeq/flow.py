@@ -12,10 +12,9 @@ questions (0..1), averaged over the group.
 import numpy as np
 
 import config_digest as C
-from . import questionnaire, readers, scoring
+from . import claims, questionnaire, readers, scoring
 from .metrics import lean_imbalance, repetition
 from .ordering import swap_repair_fast
-from .simulate import _claim_groups
 
 
 def make_people(n, rng):
@@ -41,19 +40,25 @@ def answer_before(people, questions, model):
 
 def article_pool(articles):
     """The metrics pool: lean, loaded language, claims and the pool's lean shares."""
-    core, claims_by_art = _claim_groups(articles)
-    # Unrated or missing lean counts as Center, as in simulate._ours_order.
+    thr = C.EMBEDDING_THRESHOLD if C.USE_EMBEDDINGS else C.CLAIM_THRESHOLD
+    by_art, all_claims = claims.group_claims(
+        list(range(len(articles))), [a.get("text", "") for a in articles],
+        thr, C.USE_EMBEDDINGS)
+    core = [c for c in all_claims if c["num_articles"] >= 2]
+    col = {c["claim_id"]: j for j, c in enumerate(core)}
+    has = np.zeros((len(articles), len(core)), dtype=bool)
+    claims_by_art = {}
+    for i, cids in by_art.items():
+        mine = sorted(col[cid] for cid in cids if cid in col)
+        has[i, mine] = True
+        claims_by_art[i] = [core[j]["example_sentence"] for j in mine]
+    # Unrated or missing lean counts as Center.
     lean = np.array([scoring.LEAN_LABELS.index(a.get("lean_article"))
                      if a.get("lean_article") in scoring.LEAN_LABELS[:5]
                      else scoring.LEAN_LABELS.index("Center") for a in articles])
     loaded = np.array([scoring.loaded_language_score(a.get("title", ""),
                                                      a.get("text", ""))[0]
                        for a in articles])
-    col = {c["text"]: j for j, c in enumerate(core)}
-    has = np.zeros((len(articles), len(core)), dtype=bool)
-    for i, texts in claims_by_art.items():
-        for t in texts:
-            has[i, col[t]] = True
     target = np.zeros(len(scoring.LEAN_LABELS))
     np.add.at(target, lean, 0.5 + 0.5 * loaded)
     pool = {"lean": lean, "loaded": loaded, "claims": has,
