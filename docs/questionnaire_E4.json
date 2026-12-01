@@ -8,12 +8,20 @@
   "contested": true
  },
  {
+  "question": "How many people were on board the plane when the attack occurred?",
+  "contested": false
+ },
+ {
   "question": "How capable is the Israeli Prime Minister to handle a crisis like this?",
   "contested": false
  },
  {
   "question": "How justified is the action of passengers storming the cockpit to stop the attack?",
   "contested": true
+ },
+ {
+  "question": "How many people were arrested in connection with the attack?",
+  "contested": false
  },
  {
   "question": "How quickly did the plane make an emergency landing after the attack?",

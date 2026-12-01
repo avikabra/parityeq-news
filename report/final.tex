@@ -317,6 +317,12 @@ The search runs over a band of at most 220 candidates: the 150 most useful artic
 
 \subsection{Agent Swarm Flow Results}
 
+For event E4 in Window A, both objectives selected the same ten of eleven articles. The two digests exchanged only the AP news summaries at positions eight and ten. Both earned the same article score, $S(D)=0.576677$ to six decimal places. The movement-aware search evaluated 606 candidate orderings over eleven passes, including its starting order.
+
+Of the 100 held-out readers assigned to \texttt{phi4-mini}, 99 produced usable baseline answers. None met the undecided criterion on the three contested questions, so $\Delta_U$ could not be estimated. On the normalized movement scale, the mean was 0.0774 for the movement-aware digest (79 valid scores) and 0.0724 for the article-only digest (88 valid scores). For the 71 readers with a score for both digests, the corresponding means were 0.0798 and 0.0689. The mean within-reader difference was $+0.0110$. In this event, those readers moved slightly more on average after the movement-aware digest.
+
+A failure in the reading step limits the interpretation of that comparison. For the selected movement-aware digest, the shared reading response from \texttt{qwen3.5:4b} failed to parse. The code retained the pre-reading beliefs of all 15 optimization readers, giving that ordering a movement score of zero during the search. The held-out model produced a usable reading response for both orderings. The code also recorded demographic profiles without passing those traits to the reading or questionnaire prompts, so these data cannot establish an effect of the assigned demographics.
+
 \section{Conclusion, Limitations, and Future Work}
 \subsection{Conclusion}
 
