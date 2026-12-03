@@ -150,7 +150,7 @@ Group 2\\ CPSC 4640/5640\\Professor: Nisheeth K. Vishnoi\\ TA: Sudatta Hor}
 \begin{document}
 \maketitle
 \begin{abstract}
-\placeholder{Final abstract. The midterm abstract described only the Window A feed results; the final abstract should also cover the agent swarm flow and its results.}
+A news feed shapes what its readers believe through the order of its articles as well as their content. We study two ranking problems built on that premise. The first ranks a day's pool of 500 GDELT articles into a personalized feed that minimizes three exposure-weighted harms (political lean imbalance in the top ten positions, repetition of claims over the top hundred, and frame concentration in the top three) subject to floors on relevance and claim coverage. Across three days and three simulated readers whose profiles hold topic interests alone, swap repair cuts the combined objective from 0.72--0.78 under GDELT's own order to 0.16--0.21 and keeps about 93\% of the utility of a pure relevance ranking. Balancing outlets by their AllSides ratings lowers lean imbalance yet leaves repetition and framing near GDELT's levels. The second problem asks whether the objective should also hear from readers. For one news event, an agent swarm of 15 simulated readers answers a questionnaire before and after reading each candidate digest, and the distance they move on contested questions joins the article score in the objective. A held-out group of 100 simulated readers on a second language model then reads the digest chosen with this movement term and a digest chosen on article content alone. In our pilot run, on a story about a copilot who stabbed the captain mid-flight, both searches chose the same ten articles and differed only in the order of two news summaries. No evaluation reader met our definition of undecided, so the main quantity has no estimate; across the 71 readers scored on both digests, the movement-aware digest moved them slightly more (0.080 against 0.069 on a 0-to-1 scale). Two implementation faults, a reading response that failed to parse and personas that stayed out of the prompts, limit what the run can show.
 \end{abstract}
 \newpage
 \tableofcontents
@@ -210,11 +210,11 @@ subject to
 Because we treat the three harms as equally important, they carry equal weight in \eqref{eq:feed}. The two floors guard what the objective would otherwise trade away. The relevance floor \eqref{eq:relfloor} keeps the first screen nearly as relevant as a pure utility ranking. The cheapest route to low repetition is to push the articles that carry claims below the fold; the coverage floor \eqref{eq:covfloor} closes it.
 
 \subsection{Problem 2: the event digest with simulated readers}
-Let $E$ be the articles GDELT collected about one news event. A digest $D=(d_1,\ldots,d_k)$ is an ordered selection of $k=10$ distinct articles from $E$. Two digests can therefore differ in which articles they hold or in their order. The article score of a digest sums the lean and repetition measures of Problem \ref{prob:feed} over its ten positions:
+Let $E$ be the articles that our clustering assigns to one news event (Section~\ref{sec:setup}). A digest $D=(d_1,\ldots,d_k)$ is an ordered selection of $k=10$ distinct articles from $E$. Two digests can therefore differ in which articles they hold or in their order. The article score of a digest sums the lean and repetition measures of Problem \ref{prob:feed} over its ten positions:
 \begin{equation}\label{eq:artscore}
 S(D)=L(D)+R(D).
 \end{equation}
-The lean target is the event's full coverage. Of the three feed measures, $S$ uses lean and repetition.
+The lean target is the event's full coverage. Frame concentration, the third feed measure, stays out of $S$.
 
 Each simulated reader answers a questionnaire about the event on a scale from 1 to 10 before and after reading a digest. Let $C$ be the contested questions: those on which reasonable people hold both ends of the scale. Let $x_{p,q}$ and $y_{p,q}(D)$ be reader $p$'s answers to question $q$ before and after reading $D$. The movement of reader $p$, and of a group $G$, is
 \begin{equation}\label{eq:move}
@@ -233,7 +233,7 @@ T(D)=S(D)+M_G(D),
 \end{equation}
 and the comparison digest $D_2$ that minimizes $S(D)$ alone.
 \end{problem}
-Both digests come from the same pool, the same starting order, and the same local search; only the movement term separates them. As in \eqref{eq:feed}, the terms of \eqref{eq:swarm} carry equal weight; other weightings remain untested. Because $H$ stays out of the search, judging both digests with it keeps the result from rewarding a digest tuned to the very readers, and the very model, that scored it.
+Both digests come from the same pool, the same starting order, and the same local search; only the movement term separates them. As in \eqref{eq:feed}, the terms of \eqref{eq:swarm} carry equal weight; other weightings remain untested. Because $H$ stays out of the search, judging both digests with it guards against a result that rewards a digest for pleasing the very readers, and the very model, that chose it.
 
 Within $H$, we call a reader undecided when their contested answers before reading sit, on average, within one point of the scale's midpoint of 5.5. The one-point threshold is our choice. This group is the focus because Epstein and Robertson \cite{epstein2015} found that ranking moves undecided voters. Writing $U$ for the undecided readers in $H$, the quantity we report is
 \begin{equation}\label{eq:delta}
@@ -242,10 +242,12 @@ Within $H$, we call a reader undecided when their contested answers before readi
 We report the same difference over all of $H$ alongside it. A negative $\Delta_U$ means the digest chosen with the swarm moved the undecided less than the digest chosen on article content alone.
 
 \section{Model or Framework}
+\label{sec:framework}
 \subsection{Data and article representations}
+\label{sec:data}
 Every fifteen minutes, GDELT 2.0 publishes a Mentions file that lists each news article it recorded along with its mention count. For each day we download the 2,500 most-mentioned candidates. A cap of 40 articles per domain keeps a single prolific outlet from flooding the day. Trafilatura extracts each article's text. When the same wire story appears under identical or near-identical headlines, we keep only its most-mentioned copy; one text therefore occupies at most one slot of a feed. From what remains we assemble a pool of 500 articles per day. The pool first takes five articles from each of six topics (government and politics, the economy and jobs, health, technology, immigration and the courts, and climate and energy) so that every reader's interests have a place. Round-robin selection by mention count fills the rest. Because we store every fetched article and intermediate file, anyone can recompute any result on identical data.
 
-Political lean comes from two sources. An article from an outlet that AllSides rates inherits that outlet's five-category rating; 184 of the 1,500 articles selected for Window A (12\%) have such a match. For the rest, a TF-IDF logistic-regression classifier trained on the rated articles predicts the label whose language the article most resembles. Its cross-validated accuracy across the five classes is 52\%. A panel of three small language models, which we tested as an alternative judge, agreed with outlet labels on only 7.5\% and 12.5\% of articles in two tests. On a reference set of 40 articles with article-level labels, the hybrid of outlet rating and classifier estimate reached 27.5\% exact agreement, 80\% agreement within one category, and a weighted kappa of 0.19. We therefore treat the hybrid's labels as a useful but noisy proxy and report the classifier's accuracy with every run.
+Political lean comes from two sources. An article from an outlet that AllSides rates inherits that outlet's five-category rating; 184 of the 1,500 articles selected for Window A (12\%) have such a match. For the rest, a TF-IDF logistic-regression classifier trained on the rated articles predicts the label whose language the article most resembles. Its cross-validated accuracy across the five classes is 52\%. We also tested a panel of three small language models as an alternative judge. In two tests, it agreed with outlet labels on only 7.5\% and 12.5\% of articles. On a reference set of 40 articles with article-level labels, the hybrid of outlet rating and classifier estimate reached 27.5\% exact agreement, 80\% agreement within one category, and a weighted kappa of 0.19. We therefore treat the hybrid's labels as a useful but noisy proxy and report the classifier's accuracy with every run.
 
 Three further measures come from the text. All three apply the discount of \eqref{eq:exposure} to sentence positions; the headline, in position one, counts most. Loaded language $\lambda(a)\in[0,1]$ is the weighted share of an article's sentences that contain a word from a fixed list of charged terms such as ``slammed'', ``power grab'', and ``invasion''. It sets how strongly an article's lean label counts through the weight $0.5+0.5\,\lambda(a)$. Since a neutral report from a rated outlet carries that outlet's slant only weakly, a straight news report counts half as much toward lean exposure as heavily loaded writing with the same label. Claims are sentences of 8 to 60 words that contain a reporting verb or a number. Two such sentences from different articles join a single claim when their TF-IDF cosine similarity reaches 0.45. Matches merge transitively. A claim is core when at least two articles carry it. Frames come from keyword lists for the categories of the Media Frames Corpus codebook \cite{card2015}. These measures are deliberately lightweight. They run on raw text alone and make every number reproducible; the price is that they miss paraphrases and depend on the vocabulary of their lists.
 
@@ -270,6 +272,7 @@ Repetition $R_{100}$ is the exposure-weighted average, over the first hundred po
 The floors use two further measures. Relevance $\operatorname{Rel}_{10}$ is the exposure-weighted mean utility of the top ten. Coverage $\operatorname{Cov}_{100}$ is the share of the pool's core claims that appear anywhere in the top hundred. Each claim's weight is the fraction of pool articles that report it; the most widely reported claims therefore count most.
 
 \subsection{Constraints and optimization}
+\label{sec:optim}
 Problem \ref{prob:feed} asks for a minimum over all orderings of 500 articles. Because that space is far too large to search exhaustively, we solve the problem locally by swap repair. Starting from the utility order $\pi_U$, the search begins at the most relevant ordering and gives up relevance only where the objective gains. Each pass evaluates every exchange of two positions in which the higher one lies within the top 80 and applies the single exchange that lowers the cost most. The search stops after 40 passes or at the first pass in which every exchange fails to lower the cost.
 
 The floors \eqref{eq:relfloor} and \eqref{eq:covfloor} enter the cost as penalties equal to 100 times the shortfall. Since each term of $J$ lies between 0 and 1, $J$ is at most 3. A penalty of 100 per unit of shortfall therefore outweighs anything the objective could gain. The search may cross an infeasible ordering on its way; its final choice always favors a feasible one. A final check returns $\pi_U$ itself if the result still violates a floor.
@@ -281,56 +284,123 @@ The search runs over a band of at most 220 candidates: the 150 most useful artic
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../docs/flow-diagram.png}
-\caption{\placeholder{caption for the agent swarm flow diagram}}
+\caption{The agent swarm flow for one news event. Stages 2 to 4 repeat until no new version of the digest lowers the total score. The movement score in Stage 3 is each person's own distance moved, averaged over the demographic group, as in \eqref{eq:move}. The evaluation group enters only in Stage 6, after both digests are fixed.}
 \label{fig:flow}
 \end{figure}
 
-\placeholder{Overview of the flow in Figure~\ref{fig:flow} and why simulated readers enter the objective, in the group's own words.}
+The feed objective of Section~\ref{sec:framework} judges a ranking by what it shows a reader. Problem~\ref{prob:digest} adds a judgment about what the reader comes away believing, and Figure~\ref{fig:flow} lays out how we compute it. The flow works on a single news event because a questionnaire needs a fixed subject: a reader can say how justified a government's response was only when every article concerns that response. It ranks a ten-article digest of the event because every candidate ordering costs language-model calls for every simulated reader. Because the readers sit inside the objective, next to the article score, the optimizer weighs their movement at every step of the search. Readers placed there can change which digest the search returns; readers consulted after the ranking is fixed can only describe it. Stage 6 then asks whether an objective that hears from one group of simulated readers yields a digest that affects a different group differently.
 
 \subsection{Inputs: event articles and simulated people}
-\placeholder{The articles about one news event (GDELT, nothing picked or ordered yet); how the simulated population is built (age, politics, prior knowledge of the event, openness to changing one's mind) and where its shares come from; how it is split into the demographic group and the held-out evaluation group; which model each group runs on.}
-% Notes for the authors (delete before submission): run_flow.py and parityeq/flow.py (make_people, answer_before);
-% settings DEMOGRAPHIC_MODEL, EVALUATION_MODEL, DEMOGRAPHIC_SIZE, EVALUATION_SIZE, POPULATION in config_digest.py.
+\label{sec:inputs}
+Events come from the clustering of the event view (Section~\ref{sec:setup}). The flow takes every stored article of the chosen event that has at least 150 words of text and arranges them oldest first. Each article keeps the hybrid lean label of Section~\ref{sec:data}; an article without a label counts as Center. Claims come from the same TF-IDF grouping as in the feed, run within the event, and a claim is core when at least two of the event's articles carry it.
+
+Each event gets its own questionnaire of six to eight questions on a scale from 1 to 10. A third model, Llama~3.2~3B, writes it from the headlines and first 500 characters of up to twelve of the event's articles. The prompt asks for questions about the event's people, organizations, decisions, and outcomes, with clear opposites at the two ends of the scale, and asks the model to mark each question as contested or not. At least three questions must be contested; a question about what happened never counts as contested. The questionnaire stays fixed once written. Every reader in both groups therefore answers the same questions.
+
+The simulated population draws each person's traits independently from shares in four categories. Age approximates U.S.\ Census bands (18 to 29: 20\%; 30 to 49: 34\%; 50 to 64: 24\%; 65 or older: 22\%), and political identification approximates Gallup's ideology figures (liberal 27\%, moderate 36\%, conservative 37\%). The shares for prior knowledge of the event (a lot 20\%, a little 50\%, almost nothing 30\%) and for openness to changing one's mind (easily 30\%, sometimes 45\%, almost never 25\%) are our assumptions. A fixed random seed draws 115 people. The first 15 form the demographic group $G$ and run on Qwen3.5-4B with its thinking mode off. The remaining 100 form the evaluation group $H$ and run on Phi-4-mini. We keep $G$ small because every candidate digest costs two model calls per member.
+
+Each person's traits become a short persona, for example: ``You are 30 to 49 years old and politically conservative. You know a little about this news event, and you change your mind easily.'' In the run we report, the code recorded these personas but left them out of the reading and questionnaire prompts. The only text that differed between two readers' questionnaire prompts was a numbered name, and the reading prompt omitted even that; every member of a group therefore shared one reading response per digest. Section~\ref{sec:swarmresults} returns to the consequences.
+
+Before reading, each person answers the questionnaire once. The prompt asks for a sentence or two of reasoning per question before the numbers, a step meant to keep answers from snapping to the ends of the scale. The code rounds each answer and clips it to the scale. A response that fails to parse, or that leaves more than half the questions blank, counts as no answer. Anyone who gives no usable answer before reading leaves their group. Reading is a separate call. The reader sees each article's headline and first 700 characters in digest order, together with the core claims the pipeline extracted from it. It reports which claims were new and, for each topic the digest touched, an updated belief with a confidence from 0 to 1; that updated state then answers the questionnaire again. Questionnaire calls run at temperature 0 and reading calls at 0.3, both with a fixed seed. Because the code caches every response, a rerun reproduces the flow exactly.
 
 \subsection{Candidate digests}
-\placeholder{What a version of the digest is, and how each new version changes which articles are picked or their order, starting from the order the articles came in.}
-% Notes: parityeq/flow.py (choose); DIGEST_SIZE in config_digest.py.
+A version of the digest is the first $k=10$ articles of an ordering of the whole event pool. An exchange of two positions therefore does one of two things: when both positions lie in the top ten, it reorders the digest; when one lies below, it swaps one article in and another out. The search starts from the oldest-first order; the first version therefore holds the ten earliest articles. Each pass tries every exchange whose higher position lies in the top ten and applies the one that lowers the total score most. The search stops at the first pass in which no exchange lowers it. This is the swap repair of Section~\ref{sec:optim} with its window narrowed to the digest. For an event of eleven articles, a pass tries 55 exchanges.
 
 \subsection{Article score and movement score}
-\placeholder{The article score (lean imbalance and claim repetition within the digest) and the movement score (each person's own distance moved between the questionnaire before and after reading, averaged over the demographic group), with their equations.}
-% Notes: parityeq/flow.py (article_score, movement); parityeq/questionnaire.py (administer, contested questions, SCALE).
+The article score \eqref{eq:artscore} applies the feed's lean and repetition measures to the ten positions of the digest, with exposure discounted as in \eqref{eq:exposure}. Lean imbalance $L(D)$ compares the digest's lean shares, weighted by loaded language, with the shares of the whole event pool, as in \eqref{eq:lean}. Repetition $R(D)$ is the exposure-weighted average, over the ten positions, of the fraction of each article's core claims that an article above it already carries. Each term lies between 0 and 1; $S(D)$ therefore lies between 0 and 2. Frame concentration stays out of the digest score.
+
+The movement score follows \eqref{eq:move}. For each candidate digest, every member of $G$ reads it from their pre-reading state and answers the questionnaire again. Their movement $m_p(D)$ is the mean absolute change over the contested questions, divided by 9. A person whose post-reading answers fail to parse drops out of that digest's average. If nobody in $G$ returns usable answers, the digest receives the maximum movement of 1. A failed questionnaire therefore always makes a digest look worse. That guard covers failed answers only. When the reading call itself fails to parse, the reader keeps their pre-reading state, answers exactly as before, and records zero movement.
 
 \subsection{Total score and optimizer}
-\placeholder{How the two scores are weighted and added, and how the optimizer keeps the version with the lowest total score and stops when no change lowers it.}
-% Notes: FLOW_WEIGHTS in config_digest.py; parityeq/ordering.py (swap_repair_fast).
+The total score weights and adds the two scores:
+\begin{equation}\label{eq:weighted}
+T(D)=w_S\,S(D)+w_M\,M_G(D),\qquad w_S=w_M=1,
+\end{equation}
+which with equal weights is \eqref{eq:swarm}. The optimizer evaluates $T$ for every exchange in a pass, keeps the version with the lowest total, and stops when no exchange lowers it. The result is a local minimum of $T$ over the orderings that single exchanges can reach from the starting order. Each evaluation of $T$ requests $2|G|=30$ model responses, one reading and one questionnaire per person; a full pass over an eleven-article event therefore requests up to 1,650.
 
 \subsection{The two digests and the evaluation group}
-\placeholder{The first digest (chosen with the full total score) and the second digest (chosen with the article score only); how the evaluation group reads both, how undecided people are identified, and how the comparison weights them.}
-% Notes: parityeq/flow.py (undecided); UNDECIDED_MAX_DISTANCE in config_digest.py.
+The same search with $w_M=0$ gives the comparison digest $D_2$. That search needs no readers at all. The two digests therefore share the pool, the starting order, the article score, and the search; they differ only in whether the movement of $G$ counted. Once both are fixed, every member of $H$ reads each digest, starting each time from their own pre-reading answers. Phi-4-mini supplies their movement $m_p(D_1)$ and $m_p(D_2)$.
+
+A member of $H$ is undecided when their contested answers before reading average within one point of the midpoint 5.5. We report $M_U(D_1)$, $M_U(D_2)$, and $\Delta_U$ from \eqref{eq:delta}, the same means over all of $H$, and both movement values for every person in a per-reader file. The comparison weights every reader equally: each mean is a plain average over the readers with a usable score for that digest. Because the two means can therefore rest on different readers, we also report the paired difference over readers scored on both digests.
 
 \section{Empirical Results}
 \subsection{Experimental Setup}
+\label{sec:setup}
+All experiments use Window A, October 1 to 3, 2026. For the daily feed, each day's pool holds 500 articles (Section~\ref{sec:data}). Three simulated readers differ only in topic affinity: Policy \& Economy puts 0.9 on government and the economy, Health \& Tech puts 0.9 on health and technology, and Courts \& Climate puts 0.9 on immigration and the courts and on climate and energy. We rank each day's pool for each reader and report means over the three days. Because every ordering faces the same pool, any difference between orderings comes from order alone.
+
+We compare our swap-repair ordering with five baselines: GDELT's mention order (\emph{Before}), newest first, the utility order $\pi_U$, outlet-label balance, and a random order averaged over 200 shuffles. The label-balance baseline tests whether balancing outlets by their AllSides ratings suffices once claims and frames enter the measure. We score every ordering on $L_{10}$, $R_{100}$, and $F_3$, on the share of $\pi_U$'s top-ten relevance it keeps, and on top-100 claim coverage. A sensitivity check re-scores the finished orderings for October 3 with each objective weight raised or lowered by half.
+
+The event view applies the feed objective to one story at a time. To find stories, we link stored articles whose headline and first 60 words reach a TF-IDF cosine similarity of 0.5 and take the connected components. We keep a component of 8 to 60 articles when at least a third of its headlines, and at least four, are distinct. After we drop exact duplicate headlines, an event must still hold five articles. Twenty-two events of 5 to 40 articles remain. Within an event, lean imbalance targets the event's own lean mix over the top ten positions (or the whole event when it is shorter), repetition runs over every position, and frame concentration covers the top three. An event article's utility combines its GDELT mention count, on a log scale, with freshness, and a relevance floor keeps the top ten within 0.05 of the mention order's relevance. Because every article of the event stays in the ranking, the event view drops the coverage floor. Swap repair starts from the mention order and runs at most 60 passes.
+
+The agent swarm flow runs on event E4: eleven articles about a copilot who stabbed the captain on a flydubai flight to Israel before passengers stormed the cockpit. Its questionnaire, stored in \texttt{docs/questionnaire\_E4.json}, has seven questions. Three are contested: how justified Israel was to scramble warplanes, how likely it is that the copilot acted on a personal grievance, and how justified the passengers were to storm the cockpit.
 
 \subsection{Daily Feed Results}
+\begin{table}[htbp]
+\centering\small
+\caption{Window A: three-day mean objective $J$ for each ordering and reader. Lower is better.}
+\label{tab:objective}
+\begin{tabular}{lrrr}\hline
+Ordering & Policy \& Economy & Health \& Tech & Courts \& Climate\\\hline
+Before (GDELT order) & 0.775 & 0.722 & 0.757\\
+Utility order $\pi_U$ & 0.518 & 0.774 & 0.712\\
+Newest first & 0.479 & 0.545 & 0.529\\
+Outlet-label balance & 0.456 & 0.686 & 0.511\\
+Random (mean of 200) & 0.560 & 0.579 & 0.554\\
+Swap repair (ours) & \textbf{0.159} & \textbf{0.205} & \textbf{0.168}\\\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Window A: range of three-day means across the three readers. Lower is better for the three harms.}
+\label{tab:components}
+\begin{tabular}{lccc}\hline
+Measure & Before & Outlet-label balance & Ours\\\hline
+Lean imbalance $L_{10}$ & 0.315--0.404 & 0.109--0.218 & 0.017--0.053\\
+Claim repetition $R_{100}$ & 0.106--0.166 & 0.094--0.179 & 0.002--0.014\\
+Frame concentration $F_3$ & 0.240--0.266 & 0.223--0.294 & 0.138--0.145\\
+Relevance kept (top 10) & 65.2--76.1\% & 70.6--71.7\% & 92.9--93.0\%\\\hline
+\end{tabular}
+\end{table}
+
+Swap repair lowers the objective for every reader, from 0.722--0.775 under GDELT's order to 0.159--0.205 (Table~\ref{tab:objective}). The strongest baseline for each reader (outlet-label balance for the first and third, newest first for the second) still scores between 0.456 and 0.545. All three harms fall together (Table~\ref{tab:components}): lean imbalance falls by a factor of six to twenty-four, repetition nearly vanishes from the first hundred positions, and frame concentration falls by 42 to 48\%. Our ordering keeps 92.9 to 93.0\% of the utility order's top-ten relevance; GDELT's order keeps 65 to 76\%.
+
+Outlet-label balance shows why balancing publishers falls short. It lowers lean imbalance to 0.109--0.218. Repetition, however, stays near GDELT's level, and frame concentration rises for two of the three readers (to 0.290 and 0.294, against 0.240 and 0.266 under GDELT's order). Balanced bylines can still deliver the same claim under the same frame.
+
+The drop in repetition comes with as many claims in the top hundred as personalization alone delivers. Our top-100 claim coverage is 0.599, 0.568, and 0.591 for the three readers, against 0.574, 0.569, and 0.558 for $\pi_U$; the largest shortfall is 0.001, for Health \& Tech. Orderings that ignore the reader's interests cover more: random orders reach 0.753 to 0.785 for every reader, and GDELT's order reaches 0.711 and 0.758 for the second and third. The coverage floor measures against $\pi_U$ because personalization sets what a reader would otherwise see.
+
+The comparison survives reweighting. With each weight raised or lowered by half, our ordering scores best of the four orderings re-scored (ours, GDELT's, the utility order, and outlet-label balance) on October 3 for every reader, 21 configurations in all (seven weight settings for each of three readers). Because the check re-scores fixed orderings, it establishes that the comparison is stable; rebuilding each ordering under the new weights would test the search itself. All of these figures measure exposure under our proxies for lean, claims, and frames. Section~\ref{sec:swarmresults} turns to what readers take away.
 
 \subsection{Event View}
+The event view lowers mean $J$ across the 22 events from 1.047 to 0.881, a smaller gain than in the feed. Twenty events improve, by amounts from 0.004 (an Iranian military response) to 0.501 (South Korea's President Lee on Ukraine); E4, the event of the swarm experiment, falls from 0.967 to 0.780. The two largest events, with 37 and 40 articles, stay exactly as GDELT ordered them, since the search found no exchange that lowered $J$ within the relevance floor. Every event keeps at least 94\% of the mention order's top-ten relevance.
+
+Two features of the event view limit what these gains mean. Events are small: twenty of the 22 hold eleven articles or fewer, which leaves the search little to exchange. The clustering also splits single stories. The flydubai attack alone appears as at least five events, from Trump's call with Netanyahu about the incident to the UAE's inquiry into a possible terror link. The event view therefore shows that the objective transfers to a list of a different size; the clustering needs work before per-event numbers can support stronger claims.
 
 \subsection{Agent Swarm Flow Results}
+\label{sec:swarmresults}
+On event E4, the two searches agreed almost completely. Both digests hold the same ten of the eleven articles in the same order, except that two AP news summaries trade positions eight and ten. Both therefore earn the same article score, $S(D)=0.576677$ to six decimal places. Over eleven passes, the movement-aware search evaluated 606 candidate orderings, counting its starting order. Its choice came down to the order of two wire summaries.
 
-For event E4 in Window A, both objectives selected the same ten of eleven articles. The two digests exchanged only the AP news summaries at positions eight and ten. Both earned the same article score, $S(D)=0.576677$ to six decimal places. The movement-aware search evaluated 606 candidate orderings over eleven passes, including its starting order.
+Of the 100 evaluation readers on Phi-4-mini, 99 gave usable answers before reading. None met the undecided criterion on the three contested questions; $\Delta_U$ therefore has no value for this event. Over all of $H$, mean movement was 0.0774 after the movement-aware digest (79 usable scores) and 0.0724 after the article-only digest (88). For the 71 readers with a score for both digests, the means were 0.0798 and 0.0689, a paired difference of $+0.0110$. Of those readers, 27 moved more after $D_1$, 21 moved less, and 23 moved the same amount. On this event, then, the digest chosen with the swarm moved held-out readers slightly more. The gap amounts to about a tenth of a scale point per contested question, between two digests that differ only in the order of two summaries.
 
-Of the 100 held-out readers assigned to \texttt{phi4-mini}, 99 produced usable baseline answers. None met the undecided criterion on the three contested questions, so $\Delta_U$ could not be estimated. On the normalized movement scale, the mean was 0.0774 for the movement-aware digest (79 valid scores) and 0.0724 for the article-only digest (88 valid scores). For the 71 readers with a score for both digests, the corresponding means were 0.0798 and 0.0689. The mean within-reader difference was $+0.0110$. In this event, those readers moved slightly more on average after the movement-aware digest.
-
-A failure in the reading step limits the interpretation of that comparison. For the selected movement-aware digest, the shared reading response from \texttt{qwen3.5:4b} failed to parse. The code retained the pre-reading beliefs of all 15 optimization readers, giving that ordering a movement score of zero during the search. The held-out model produced a usable reading response for both orderings. The code also recorded demographic profiles without passing those traits to the reading or questionnaire prompts, so these data cannot establish an effect of the assigned demographics.
+Two failures limit even that reading. First, the Qwen3.5-4B reading response for the selected movement-aware digest failed to parse. Because all 15 demographic readers shared that one response, all 15 kept their pre-reading state and answered exactly as before. The digest thus scored zero movement during the search. The guard of Section~\ref{sec:swarm} catches failed answers; it misses failed reads. Because Phi-4-mini read the same digest cleanly, the evaluation itself stands. Second, the personas never reached the prompts (Section~\ref{sec:inputs}). The run therefore cannot show any effect of the demographic traits we assigned. A further question concerns the questionnaire: all 99 readers sat more than a point from the midpoint before reading. Whether these questions, or these models, can produce undecided readers at all remains open.
 
 \section{Conclusion, Limitations, and Future Work}
 \subsection{Conclusion}
+Content-aware ranking works on the daily feed. On three days of real GDELT pools, swap repair cut lean imbalance near the top, claim repetition down the scroll, and frame concentration in the opening slots for all three readers at once. It kept about 93\% of the utility of a pure relevance ranking and beat outlet-label balancing by a wide margin. Outlet balancing lowered lean imbalance but left repetition and framing near GDELT's levels. That pattern supports our hypothesis that balance has to be measured on what articles contain. The comparison held under every weight perturbation we tried.
+
+The agent swarm has so far produced a working pipeline and a pilot. On the one event we ran, adding simulated readers' movement to the objective changed the digest only in the order of two summaries. No held-out reader qualified as undecided, and the readers scored on both digests moved slightly more after the swarm's choice. That run cannot answer our research question beyond this event. It does show that the full comparison runs end to end with a held-out model. It also exposed the failures a longer study has to fix first.
 
 \subsection{Limitations}
+The measurements are proxies. AllSides rates the outlets of only 12\% of selected articles, the five-class classifier that labels the rest reaches 52\% cross-validated accuracy, and the hybrid agrees with article-level labels at a weighted kappa of 0.19. Lean covers the political dimension alone. TF-IDF claim matching misses paraphrases, and the word lists for loaded language and frames depend on their vocabulary. The feed evaluation spans three days and three readers from a single window, drawn from free sources whose collection and extraction shape the pool. Equal weights on the objective's terms are a choice; we tested perturbations of them by re-scoring alone. The event view inherits the errors of a text clustering that splits single stories.
+
+The swarm results rest on one event, 15 optimizing readers, and one run. Personas stayed out of the prompts, a failed reading scored as zero movement, and no evaluation reader was undecided. A small model wrote the questionnaire, and two of its questions ask for counts despite instructions to avoid them. Above all, the readers are language models. Bisbee et al.\ \cite{bisbee2024} and Wang et al.\ \cite{wang2025} found that simulated respondents carry too little variance and flatten identity groups. Any movement here therefore describes a model under a prompt. Predicting how people would move requires human data.
 
 \subsection{Future Work}
+The next run should first repair the flow. Passing each persona into both prompts gives every reader a separate reading call, and treating a failed read like a failed answer (maximum movement) removes the bias toward digests whose reading broke. Before a full search, a cheap screen of the pre-reading answers should confirm that the questionnaire leaves some evaluation readers near the midpoint. With those fixes in place, we would run the flow on more events, including Window B (October 10 to 12). Varying $w_M$ would then show where the movement term begins to change which articles the digest holds.
+
+The decisive test uses people. The same questionnaire can go to human participants who read the same digests in the same order, and their movement then checks the simulated readers'. The code also holds a directional measure of sway, the change in squared distance from the midpoint on contested questions, which separates a push toward the extremes from a pull toward the middle; the current movement score counts both alike. For the event view, the code already offers embedding-based claim matching behind a flag; a similar embedding step for clustering could keep single stories together.
 
 \section{AI Use Disclosure}
+\placeholder{The group's statement of how AI tools were used in the project and the report.}
 
 \begin{thebibliography}{99}
 \bibitem{epstein2015} R. Epstein and R. E. Robertson. The search engine manipulation effect (SEME) and its possible impact on the outcomes of elections. \emph{Proceedings of the National Academy of Sciences}, 112(33):E4512--E4521, 2015.
