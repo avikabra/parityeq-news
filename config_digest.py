@@ -104,6 +104,7 @@ NO_THINK_MODELS = {DEMOGRAPHIC_MODEL}  # thinking off: it multiplies every call'
 DEMOGRAPHIC_SIZE = 15   # 2 model calls per person per version tried, so keep it 10-20
 EVALUATION_SIZE = 100
 FLOW_WEIGHTS = {"article": 1.0, "movement": 1.0}
+FLOW_REFERENCE_ORDERS = 3  # shuffled full-coverage reads averaged into the excess-shift reference
 UNDECIDED_MAX_DISTANCE = 1.0  # mean contested distance from the middle before reading
 # Shares the made-up people are drawn from. Age and politics approximate US
 # adults (Census age bands, Gallup ideology); knowledge and openness are assumptions.

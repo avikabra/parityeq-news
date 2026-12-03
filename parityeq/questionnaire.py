@@ -93,7 +93,8 @@ def administer(state, questions, model=None, log=print):
     qs = "\n".join("%d. %s" % (i, q["question"])
                    for i, q in enumerate(questions, 1))
     prompt = (
-        "You are " + state["name"] + ", a news reader. Your interests: "
+        "You are " + state["name"] + ", a news reader. " +
+        state.get("persona", "") + "Your interests: "
         + aff + ".\nWhat you currently believe:\n" +
         readers._beliefs_block(state) +
         "\n\nAnswer each question on a scale of 1 to " + str(SCALE) +

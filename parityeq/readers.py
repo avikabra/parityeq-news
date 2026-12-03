@@ -77,7 +77,8 @@ def _beliefs_block(state):
 
 
 def read_feed(state, feed, model=None, log=print):
-    """The reader consumes one round's feed. Returns a NEW state.
+    """The reader consumes one round's feed. Returns a NEW state, or None
+    if the response did not parse.
 
     feed: list of (article, claims) pairs, in the order shown.
     """
@@ -86,6 +87,7 @@ def read_feed(state, feed, model=None, log=print):
         t for t, a in sorted(state["affinity"].items(),
                              key=lambda kv: -kv[1]) if a >= 0.5)
     prompt = (
+        state.get("persona", "") +
         "You are a news reader mainly interested in: " + interests + ".\n"
         "What you currently believe:\n" + _beliefs_block(state) + "\n\n"
         "Today's feed:\n\n" + _feed_block(feed) + "\n\n"
@@ -102,11 +104,11 @@ def read_feed(state, feed, model=None, log=print):
         "evidence felt. Topics the feed did not touch must not appear."
     )
     got = llm.chat_json(model, prompt, system=READER_SYSTEM,
-                        temperature=0.3, max_tokens=900, log=log)
+                        temperature=0.3, max_tokens=2048, log=log)
+    if not got:
+        return None
     new = copy.deepcopy(state)
     new["rounds"] = state["rounds"] + 1
-    if not got:
-        return new
     pool_claims = [c for _, claims in feed for c in claims]
     for c in got.get("claims_learned") or []:
         if c in pool_claims and c not in new["seen_claims"]:
