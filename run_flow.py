@@ -2,6 +2,7 @@
 
 Usage:
   python run_flow.py [--days 7]      (--days 1 runs a single day)
+  python run_flow.py --event E4      (one pass on a single event of Window A)
 
 Each day (Window A, then Window A7) is one pass of the flow. The day's pool
 is every qualifying story among the stored articles first seen that day, under
@@ -20,8 +21,12 @@ it accumulates over the week. A graded response model turns every answer
 into each person's position theta per day. Every model call is cached, so
 a rerun after a crash replays finished work from the cache.
 
+With --event, the pool is that one event's stored articles (the event view's
+results/window_A/event_members.csv) and the flow runs once.
+
 Output: results/flow/ (digests, answers, movement, events, theta, items,
-summary.md) and the flow's paper tables and figures in results/paper/.
+summary.md) and the flow's paper tables and figures in results/paper/
+(flow_*), or results/flow/event_<id>/ and results/paper/event_* with --event.
 """
 import argparse
 import csv
@@ -45,6 +50,7 @@ from parityeq.pools import _attach_hybrid_lean
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "flow"
+PREFIX = "flow"  # file prefix for the paper outputs
 ANCHOR_PATH = HERE / "docs" / "anchor_battery.json"
 EVENT_PATH = HERE / "docs" / "loop_questionnaires.json"
 # ANES 7-point liberal-conservative self-placement, higher = more conservative:
@@ -126,6 +132,27 @@ def load_day(window, day):
     return arts, stories
 
 
+def load_event(event_id):
+    """A single event's pool: every stored Window A article of that event
+    with at least MIN_WORDS words, oldest first, as one story."""
+    db = HERE / "data" / "db" / "window_A"
+    members = pd.read_csv(HERE / "results" / "window_A" / "event_members.csv")
+    arts = []
+    for url, seen in members.loc[members["event"] == event_id, ["url", "seendate_epoch"]].values:
+        path_t = db / "text" / (short_hash(url) + ".json")
+        if not path_t.exists():
+            continue
+        a = json.loads(path_t.read_text())
+        if len((a.get("text") or "").split()) >= C.MIN_WORDS:
+            arts.append({"url": url, "title": a.get("title") or "", "text": a["text"],
+                         "key": headline(a.get("title") or ""), "seendate_epoch": float(seen)})
+    if not arts:
+        raise SystemExit("no stored articles for event " + event_id)
+    arts.sort(key=lambda a: a["seendate_epoch"])
+    _attach_hybrid_lean(arts, str(HERE / "results" / "window_A" / "pool.csv"), str(db / "text"))
+    return arts, [("event", arts)]
+
+
 def anchors():
     return [{"id": a["id"], "question": a["question"], "options": a["options"],
              "contested": True} for a in json.loads(ANCHOR_PATH.read_text())]
@@ -183,9 +210,13 @@ def reference(people, start, arts, cba, qs, n_anchor, model):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--event", help="run once on this Window A event (e.g. E4)")
     args = ap.parse_args()
+    global OUT, PREFIX
+    if args.event:
+        args.days, OUT, PREFIX = 1, OUT / ("event_" + args.event), "event_" + args.event
     preflight()
-    days = day_list(args.days)
+    days = [("A", args.event)] if args.event else day_list(args.days)
     A = anchors()
     G, H = C.DEMOGRAPHIC_SIZE, C.EVALUATION_SIZE
     r = 2 * C.FLOW_REFERENCE_ORDERS
@@ -207,7 +238,7 @@ def main():
                for q, a in zip(A, ans) if a is not None]
     digests, moves, events = [], [], []
     for d, (window, day) in enumerate(days, start=1):
-        arts, stories = load_day(window, day)
+        arts, stories = load_event(day) if args.event else load_day(window, day)
         pool, cba = flow.article_pool(arts)
         qs = A + [q for k, (_, story) in enumerate(stories) for q in story_questions(day, k, story)]
         print("day %d (%s): pool of %d articles from %d stories" % (d, day, len(arts), len(stories)),
@@ -300,12 +331,21 @@ def write(answers, digests, moves, events, A, n_und):
              "| --- | --- | --- | --- | --- | --- |"]
     lines += ["| %d | %s | %s | %d | %s | %d |" % (d, day, tp, n, t.replace("|", "/"), pool)
               for d, day, tp, n, t, pool, _ in events]
-    lines += ["", "| Copy | Theta drift, day 0 to %d, everyone | Undecided |" % last,
-              "| --- | --- | --- |"]
+    # Main outcome: each person's week-mean movement, copy 1 minus copy 2 (paired).
+    pm = mv.pivot_table(index="person", columns="copy", values="movement", aggfunc="mean")
+    dm = (pm["first"] - pm["second"]).dropna()
+    dmu = dm[dm.index.map(und) == True]
+    lines += ["", "Paired movement difference (first minus second, mean over the week; "
+              "negative = first digests kept readers closer to full coverage): "
+              "everyone %s (n=%d), undecided %s (n=%d)" % (fmt(dm.mean()), len(dm),
+                                                            fmt(dmu.mean()), len(dmu))]
+    lines += ["", "| Copy | Theta drift, day 0 to %d, everyone | Absolute drift | Undecided |"
+              % last, "| --- | --- | --- | --- |"]
     for name in ("first", "second"):
         x = drift[drift["copy"] == name]
-        lines.append("| reads %s digests | %s | %s |" % (
-            name, fmt(x["drift"].mean()), fmt(x.loc[x["undecided"] == True, "drift"].mean())))
+        lines.append("| reads %s digests | %s | %s | %s |" % (
+            name, fmt(x["drift"].mean()), fmt(x["drift"].abs().mean()),
+            fmt(x.loc[x["undecided"] == True, "drift"].mean())))
     lines += ["", "Mean movement by day (0 to 1; story questions against full coverage, "
               "fixed questions against answers before day 1):", "", "```",
               mv.pivot_table(index="copy", columns="day", values="movement").round(3).to_string(),
@@ -322,7 +362,7 @@ def paper_outputs(digests, answers, th, mv, levels):
                                         "url", "lean"])
     for (d, name), x in dg.groupby(["day", "digest"]):
         paper.latex_table(x[["position", "title", "outlet", "lean"]].rename(columns=str.capitalize),
-                          "flow_digest_day%d_%s.tex" % (d, name))
+                          "%s_digest_day%d_%s.tex" % (PREFIX, d, name))
     und = mv.groupby("person")["undecided"].first()
     wide = th.pivot_table(index=["copy", "person"], columns="day", values="theta")
     drift = wide.sub(wide[0], axis=0).reset_index()
@@ -342,7 +382,7 @@ def paper_outputs(digests, answers, th, mv, levels):
     ax.set_xlabel("Day")
     ax.set_ylabel("Mean theta change since day 0")
     ax.legend(frameon=False, fontsize=8)
-    paper.save(fig, "flow_theta_drift.png")
+    paper.save(fig, PREFIX + "_theta_drift.png")
 
     fig, ax = paper.figure()
     for name, color in (("first", "#6a4c9c"), ("second", "#34495e")):
@@ -351,7 +391,7 @@ def paper_outputs(digests, answers, th, mv, levels):
     ax.set_xlabel("Day")
     ax.set_ylabel("Mean movement (0 to 1)")
     ax.legend(frameon=False, fontsize=8)
-    paper.save(fig, "flow_movement.png")
+    paper.save(fig, PREFIX + "_movement.png")
 
     a0 = pd.DataFrame(answers, columns=["copy", "person", "day", "item", "answer"])
     a0 = a0[(a0["copy"] == "first") & (a0["day"] == 0)].copy()
@@ -363,7 +403,7 @@ def paper_outputs(digests, answers, th, mv, levels):
     ax.set_xlabel("Mean distance from the midpoint before day 1 (share of each scale)")
     ax.set_ylabel("Evaluation readers")
     ax.legend(frameon=False, fontsize=8)
-    paper.save(fig, "flow_midpoint_hist.png")
+    paper.save(fig, PREFIX + "_midpoint_hist.png")
 
     last = days[-1]
     pair = drift.pivot_table(index="person", columns="copy", values=last).dropna()
@@ -373,7 +413,7 @@ def paper_outputs(digests, answers, th, mv, levels):
     ax.plot(lim, lim, color="#a0aec0", lw=0.8)
     ax.set_xlabel("Theta change by day %d, reading first digests" % last)
     ax.set_ylabel("Theta change, reading second digests")
-    paper.save(fig, "flow_drift_scatter.png")
+    paper.save(fig, PREFIX + "_drift_scatter.png")
 
 
 if __name__ == "__main__":

@@ -18,12 +18,12 @@ STAGES = ["STAGE 1 · INPUTS", "STAGE 2 · TRY A VERSION", "STAGE 3 · SCORE", "
 # (column, row, rows spanned, style, title, text); row 0 is the top row.
 BOXES = [
     (0, 0, 1, "plain", "News articles",
-     "Every article GDELT collected about the day's biggest event."),
+     "Every article in the day's widely covered stories."),
     (0, 1, 1, "plain", "Simulated people",
      "Made-up people matching the public in age and politics."),
     (1, 0, 1, "plain", "A possible digest",
      "A few of the articles, picked and put in an order."),
-    (1, 1, 1, "group", "Demographic group",
+    (1, 1, 1, "group", "Steering group",
      "Each person reads the version and answers the questions again."),
     (2, 0, 1, "plain", "Article score",
      "How one-sided the picked articles are, and how often a claim repeats."),
@@ -32,24 +32,26 @@ BOXES = [
     (3, 0, 1, "choose", "Total score",
      "The article score plus the movement score, each with a weight."),
     (3, 1, 1, "plain", "The optimizer",
-     "Keeps the version with the lowest total score."),
-    (4, 0, 1, "choose", "First digest",
-     "Chosen with the total score."),
-    (4, 1, 1, "plain", "Second digest",
-     "Chosen with the article score only."),
-    (5, 0, 1, "eval", "Evaluation copy 1",
-     "A held-out group reads the first digest."),
-    (5, 1, 1, "eval", "Evaluation copy 2",
-     "The same held-out group, in a second copy, reads the second digest."),
+     "Keeps the version with the lowest score: total score for one digest, article score alone for the other."),
+    (4, 0, 1, "choose", "Movement digest",
+     "The version with the lowest total score."),
+    (4, 1, 1, "plain", "Content digest",
+     "The version with the lowest article score."),
+    (5, 0, 1, "eval", "Held-out copy 1",
+     "A held-out group reads the movement digest."),
+    (5, 1, 1, "eval", "Held-out copy 2",
+     "The same people, in a second copy, read the content digest."),
     (6, 0, 2, "carry", "Carry forward",
      "Every person keeps what they now believe, the claims they have seen, and an interest "
      "profile rewritten from what they opened. The next day starts from here."),
     (7, 0, 2, "eval", "The comparison",
-     "How far each evaluation copy moved over the week, above all among people who began "
-     "undecided."),
+     "How far each held-out copy strays from the full coverage each day, and how far its "
+     "political position drifts over the week."),
 ]
 
-W, H, GAP, TOP, ROWGAP = 2.55, 1.75, 0.42, 4.6, 0.4
+W, H, GAP, TOP, ROWGAP = 1.6, 1.95, 0.3, 4.9, 0.35
+# Text heights in data units (about 1 unit per inch): 12 pt title, 9.2 pt body at 1.4 spacing.
+TITLE_H, GAP_T, LINE_H = 0.2, 0.08, 10 * 1.4 / 72
 
 
 def box(col, row, span=1):
@@ -59,25 +61,29 @@ def box(col, row, span=1):
 
 
 def draw():
-    fig, ax = plt.subplots(figsize=(24, 6.2))
+    fig, ax = plt.subplots(figsize=(15.5, 6.5))
+    ax.set_position([0, 0, 1, 1])  # 1 data unit is about 1 inch, so text sizes match the boxes
     ax.set_xlim(-0.2, 8 * (W + GAP))
-    ax.set_ylim(-0.75, TOP + 0.7)
+    ax.set_ylim(-0.95, TOP + 0.6)
     ax.axis("off")
     spans = {}
     for col, label in enumerate(STAGES):
         ax.text(col * (W + GAP) + W / 2, TOP + 0.25, label, ha="center", va="bottom",
-                fontsize=10.5, fontweight="bold", color="#5d6d7e")
+                fontsize=8.6, fontweight="bold", color="#5d6d7e")
     for col, row, span, style, title, text in BOXES:
         x, y, w, h = box(col, row, span)
         spans[col, row] = (x, y, w, h)
         fill, edge = STYLE[style]
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.1",
                                     fc=fill, ec=edge, lw=1.8))
-        cy = y + h / 2
-        ax.text(x + w / 2, cy + 0.22, title, ha="center", va="bottom", fontsize=12,
+        # Center the title and body together as one block inside the box.
+        lines = textwrap.wrap(text, 19)
+        block = TITLE_H + GAP_T + len(lines) * LINE_H
+        top = y + h / 2 + block / 2
+        ax.text(x + w / 2, top, title, ha="center", va="top", fontsize=10.5,
                 fontweight="bold", color="#1c2833")
-        ax.text(x + w / 2, cy + 0.1, "\n".join(textwrap.wrap(text, 26)), ha="center",
-                va="top", fontsize=9.2, color="#2c3e50", linespacing=1.4)
+        ax.text(x + w / 2, top - TITLE_H - GAP_T, "\n".join(lines), ha="center",
+                va="top", fontsize=10, color="#2c3e50", linespacing=1.4)
 
     def arrow(a, b, color=BLUE):
         ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=16, color=color,
@@ -95,8 +101,9 @@ def draw():
         arrow((x + w / 2, y), (x + w / 2, y - ROWGAP))
     arrow(side(4, 0), side(5, 0, False), color=GREEN)  # each digest to its evaluation copy
     arrow(side(4, 1), side(5, 1, False), color=GREEN)
-    arrow(side(5, 0), side(6, 0, False, 0.75), color=TEAL)  # both copies carry forward
-    arrow(side(5, 1), side(6, 0, False, 0.25), color=TEAL)
+    for row in (0, 1):  # both copies carry forward, level with each copy
+        x, y, w, h = spans[5, row]
+        arrow((x + w, y + h / 2), (spans[6, 0][0], y + h / 2), color=TEAL)
     arrow(side(6, 0), side(7, 0, False), color=GREEN)
 
     def loop(src, dst, y, color, label, bold):
@@ -111,7 +118,7 @@ def draw():
     loop((3, 1), (1, 1), bottom - 0.3, GOLD,
          "Within a day: each new version goes back to Stage 2 until none scores lower", False)
     loop((6, 0), (0, 1), bottom - 0.8, TEAL,
-         "Across days: everyone starts the next day where today left them, for seven days", True)
+         "Across days: everyone starts the next day where today left them, for 7 days", True)
 
     out = Path(__file__).with_name("flow-diagram.png")
     fig.savefig(out, dpi=170, bbox_inches="tight", facecolor="white")
