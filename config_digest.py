@@ -111,10 +111,11 @@ FLOW_WEIGHTS = {"article": 1.0, "movement": 1.0}
 FLOW_REFERENCE_ORDERS = 3  # shuffled full-coverage reads averaged into the excess-shift reference
 UNDECIDED_MAX_DISTANCE = 1.0  # mean contested distance from the middle before reading
 # Shares the made-up people are drawn from. Age and politics approximate US
-# adults (Census age bands, Gallup ideology); knowledge and openness are assumptions.
+# adults (2020 Census adult age bands; Gallup 2025 ideology rescaled over the three
+# groups); knowledge and openness are assumptions.
 POPULATION = {
-    "age": {"18 to 29": 0.20, "30 to 49": 0.34, "50 to 64": 0.24, "65 or older": 0.22},
-    "politics": {"liberal": 0.27, "moderate": 0.36, "conservative": 0.37},
+    "age": {"18 to 29": 0.207, "30 to 49": 0.328, "50 to 64": 0.248, "65 or older": 0.217},
+    "politics": {"liberal": 0.29, "moderate": 0.34, "conservative": 0.37},
     "knowledge": {"know a lot about": 0.2, "know a little about": 0.5,
                   "know almost nothing about": 0.3},
     "openness": {"change your mind easily": 0.3, "sometimes change your mind": 0.45,

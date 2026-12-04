@@ -35,26 +35,20 @@ GENERATOR_SYSTEM = (
 ANSWER_SYSTEM = readers.READER_SYSTEM
 
 
-def generate_questionnaire(articles, log=print, topic=None):
+def generate_questionnaire(articles, log=print):
     """articles: pool dicts with title/text. Returns a list of
-    {"question", "contested"} dicts, or None if generation fails. With a
-    topic, the questions cover that topic's ongoing issues, not one event."""
+    {"question", "contested"} dicts, or None if generation fails."""
     parts = []
     for a in articles[:12]:
         parts.append("Headline: " + (a.get("title") or "").strip() +
                      "\n" + (a.get("text") or "").strip()[:500])
     prompt = (
-        ("These articles all concern " + topic + ":\n\n" if topic else
-         "These articles all cover the same news event:\n\n") +
+        "These articles all cover the same news event:\n\n" +
         "\n\n".join(parts) +
         "\n\nWrite 6 to 8 questions a reader can answer on a scale of "
         "1 to " + str(SCALE) + " both before and after reading these "
-        "articles. " + ("Questions must be about the ongoing issues in "
-        + topic + ": the policies, institutions and choices people "
-        "disagree about, phrased so they stay answerable all week. "
-        if topic else "Questions must be about this event's specifics: "
-        "the people, organisations, decisions and outcomes involved. ") +
-        "Every "
+        "articles. Questions must be about this event's specifics: the "
+        "people, organisations, decisions and outcomes involved. Every "
         "question must be answerable with a single number on the "
         "scale: never ask for a count, a reason, or a yes-or-no fact "
         "about what happened. Phrase each question so its two ends "

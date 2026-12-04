@@ -388,7 +388,7 @@ def build_user_feed(day, user, day_end_epoch):
                 [int(i) for i in utility_full if int(i) not in band_set]
     info = {"n_claims_all": len(all_claims), "n_core_claims": len(core),
             "coverage_floor": cov_floor, "band_size": len(band),
-            "ours_J": evaluator.J(ours_band), "evaluator": evaluator}
+            "ours_J": evaluator.J(ours_band)}
     return band, pool, orders, scores, info, ours_full
 
 

@@ -168,10 +168,13 @@ def bound_search(order, k, score, total):
 
 
 def undecided(pre, questions):
-    """Stage 6: people whose contested answers sat near the middle before reading."""
+    """Stage 6: people whose contested answers sat near the middle before
+    reading: on average within UNDECIDED_MAX_DISTANCE points of the middle
+    of a ten-point scale, as the same share of each item's own range."""
     out = []
     for before in pre:
-        d = [abs(a - questionnaire.MIDDLE) for q, a in zip(questions, before)
-             if q["contested"] and a is not None]
-        out.append(bool(d) and sum(d) / len(d) <= C.UNDECIDED_MAX_DISTANCE)
+        d = [abs(a - (1 + questionnaire.levels(q)) / 2) / (questionnaire.levels(q) - 1)
+             for q, a in zip(questions, before) if q["contested"] and a is not None]
+        out.append(bool(d) and sum(d) / len(d)
+                   <= C.UNDECIDED_MAX_DISTANCE / (questionnaire.SCALE - 1))
     return out

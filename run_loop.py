@@ -1,28 +1,30 @@
-"""The seven-day loop: personalized feeds whose simulated readers carry what
-they read, believe and come to prefer into the next day's ranking.
+"""The flow in docs/flow-diagram.png, run once a day for seven days.
 
 Usage:
   python run_loop.py [--days 7]
 
-Each day (Window A then Window A7), every held-out reader in every arm is
-assigned to the nearest of the three interest segments (config USERS); one
-feed per segment is ranked from that day's 500-article pool and the reader
-reads its top DIGEST_SIZE articles. Arms:
-  engagement  utility order under the segment's learned interests
-  content     swap repair on the feed objective J with its floors
-  full        J plus lambda times the excess shift of a demographic panel
-  control     readers read nothing
-Every reader answers the fixed battery (docs/anchor_battery.json), the
-week's topic battery and the questions for the stories in their feed every
-day; a graded response model turns the answers into each reader's position
-theta per day. Every model call is cached, so a rerun after a crash replays
-finished work from the cache.
+Each day (Window A, then Window A7) is one pass of the flow. The day's
+event is its largest story among the stored articles first seen that day.
+The first digest minimizes the article score plus the demographic group's
+movement; the second minimizes the article score alone. People carry what
+they read into the next day: their beliefs, the claims they have seen,
+which articles they opened, and the interests they rewrite from those.
+The demographic group reads each day's first digest. The evaluation group
+runs as two copies: one reads every first digest, the other every second.
 
-Output: results/loop/ (per arm: answers, feeds, interests; theta.csv,
-items.csv, summary.md).
+Movement on the day's event questions is excess shift, the distance from
+where the event's full coverage leaves the person. Movement on the fixed
+ANES questions is distance from the person's own answers before day 1, so
+it accumulates over the week. A graded response model turns every answer
+into each person's position theta per day. Every model call is cached, so
+a rerun after a crash replays finished work from the cache.
+
+Output: results/loop/ (digests, answers, movement, events, theta, items,
+summary.md).
 """
 import argparse
 import csv
+import glob
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,264 +34,206 @@ import pandas as pd
 
 import config_digest as C
 from event_view import story_labels
-from parityeq import digest, flow, irt, questionnaire, readers
+from parityeq import flow, irt, questionnaire, readers
 from parityeq.collect import short_hash
+from parityeq.pools import _attach_hybrid_lean
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "loop"
 ANCHOR_PATH = HERE / "docs" / "anchor_battery.json"
-TOPIC_PATH = HERE / "docs" / "topic_batteries.json"
-EVENT_PATH = HERE / "docs" / "event_batteries.json"
-ARMS = ["engagement", "content", "full", "control"]
-TOPIC_ITEMS = 3   # contested questions kept per topic battery
-STORY_ITEMS = 3   # contested questions kept per story
-EVENT_ITEMS = 12  # story questions a reader answers per day, in feed order
-LAMBDA = C.FLOW_WEIGHTS["movement"]
+EVENT_PATH = HERE / "docs" / "loop_questionnaires.json"
 # ANES 7-point liberal-conservative self-placement, higher = more conservative:
 # the one item whose direction sets theta's sign. Every other direction is fitted.
 SIGN_ITEM = "V241177"
 
 
-def load_days(n):
-    # The prepared pools are this repo's own committed files (run_digest.py).
-    arts = pd.concat([pd.read_pickle(HERE / "data" / "db" / f"prepared_window_{w}.pkl")["articles"]
-                      for w in ("A", "A7")], ignore_index=True)
-    return [(d, arts[arts["pool_day"] == d].reset_index(drop=True))
-            for d in sorted(arts["pool_day"].unique())[:n]]
+def day_list(n):
+    out = []
+    for w in ("A", "A7"):
+        cfg = C.WINDOWS[w]
+        out += [(w, d.strftime("%Y-%m-%d"))
+                for d in pd.date_range(cfg["start"][:8], cfg["end"][:8])]
+    return out[:n]
 
 
-def describe(aff):
-    top = sorted(aff, key=aff.get, reverse=True)
-    return "You follow %s and %s most closely, and %s somewhat." % tuple(top[:3])
+def load_event(window, day):
+    """Stage 1: the day's largest story among every stored article first seen
+    that day (at least MIN_WORDS words, one copy per headline), oldest first,
+    each with its hybrid lean label."""
+    db = HERE / "data" / "db" / ("window_" + window)
+    cand = pd.concat([pd.read_csv(f) for f in
+                      sorted(glob.glob(str(db / ("bulk_candidates_%s_part*.csv" % day))))])
+    cand = cand.sort_values("mentions", ascending=False).drop_duplicates("url")
+    rows = []
+    for url, seen in zip(cand["url"], cand["first_seen"]):
+        path = db / "text" / (short_hash(url) + ".json")
+        if not path.exists():
+            continue
+        a = json.loads(path.read_text())
+        if a.get("status") != "ok" or not a.get("title") or \
+                len((a.get("text") or "").split()) < C.MIN_WORDS:
+            continue
+        rows.append({"url": url, "title": a["title"], "text": a["text"],
+                     "seendate_epoch": datetime.strptime(str(int(seen)), "%Y%m%d%H%M%S")
+                     .replace(tzinfo=timezone.utc).timestamp()})
+    df = pd.DataFrame(rows).drop_duplicates("title").reset_index(drop=True)
+    labels = story_labels(df)
+    biggest = pd.Series(labels).value_counts().sort_index().idxmax()  # ties: lowest label
+    arts = df[labels == biggest].sort_values("seendate_epoch").to_dict("records")
+    _attach_hybrid_lean(arts, str(HERE / "results" / ("window_" + window) / "pool.csv"),
+                        str(db / "text"))
+    return arts
 
 
-def make_readers(n, rng):
-    """Personas with one of the three USERS interest profiles each."""
+def anchors():
+    return [{"id": a["id"], "question": a["question"], "options": a["options"],
+             "contested": True} for a in json.loads(ANCHOR_PATH.read_text())]
+
+
+def event_questions(day, arts):
+    """The day's event questionnaire, written once and kept in docs/."""
+    store = json.loads(EVENT_PATH.read_text()) if EVENT_PATH.exists() else {}
+    if day not in store:
+        qs = questionnaire.generate_questionnaire(arts)
+        if not qs:
+            raise SystemExit("questionnaire generation failed for " + day)
+        store[day] = {"event": arts[0]["title"], "questions": qs}
+        EVENT_PATH.write_text(json.dumps(store, indent=1))
+    return [dict(q, id="event|%s|%d" % (day, i))
+            for i, q in enumerate(store[day]["questions"])]
+
+
+def make_people(n, rng):
+    """Stage 1's simulated people, each starting from one of the three USERS
+    interest profiles, which they rewrite as they read."""
     people = flow.make_people(n, rng, subject="the news")
     for i, p in enumerate(people):
         p["affinity"] = dict(C.USERS[i % len(C.USERS)]["affinity"])
-        p["interests_start"] = p["interests"] = describe(p["affinity"])
+        top = sorted(p["affinity"], key=p["affinity"].get, reverse=True)
+        p["interests_start"] = p["interests"] = (
+            "You follow %s and %s most closely, and %s somewhat." % tuple(top[:3]))
     return people
 
 
-def make_panels(rng):
-    """The optimization panel G that the full arm's search consults, one
-    list of personas per interest segment. The only place G is built."""
-    panels = [make_readers(C.DEMOGRAPHIC_SIZE, rng) for _ in C.USERS]
-    for s, panel in enumerate(panels):
-        for p in panel:
-            p["affinity"] = dict(C.USERS[s]["affinity"])
-            p["interests_start"] = p["interests"] = describe(p["affinity"])
-    return panels
-
-
-def segment(aff):
-    vec = np.array([aff[t] for t in C.TOPICS])
-    return int(np.argmin([np.linalg.norm(vec - [u["affinity"][t] for t in C.TOPICS])
-                          for u in C.USERS]))
-
-
-def cached(path, key, make, n):
-    """One generated battery per key (its first n contested questions), kept
-    in a JSON file for the week."""
-    store = json.loads(path.read_text()) if path.exists() else {}
-    if key not in store:
-        store[key] = [q for q in make() or [] if q["contested"]][:n]
-        path.write_text(json.dumps(store, indent=1))
-    return store[key]
-
-
-def base_questions(first_day):
-    qs = [{"id": a["id"], "question": a["question"], "options": a["options"], "contested": True}
-          for a in json.loads(ANCHOR_PATH.read_text())]
-    for t in C.TOPICS:
-        arts = first_day[first_day["main_topic"] == t].sort_values("importance", ascending=False)
-        battery = cached(TOPIC_PATH, t, lambda: questionnaire.generate_questionnaire(
-            arts.to_dict("records"), topic=t), TOPIC_ITEMS)
-        qs += [dict(q, id="topic|%s|%d" % (t, i)) for i, q in enumerate(battery)]
-    return qs
-
-
-class Day:
-    """One day's pool, its stories and their questions."""
-
-    def __init__(self, label, df):
-        self.label, self.df = label, df
-        self.end = datetime.strptime(label, "%Y-%m-%d").replace(
-            hour=23, minute=59, second=59, tzinfo=timezone.utc).timestamp()
-        self.story = story_labels(df)
-        self.members = pd.Series(range(len(df))).groupby(self.story).apply(list).to_dict()
-        self.row_of = {u: i for i, u in enumerate(df["url"])}
-
-    def items(self, idx):
-        arts = self.df.iloc[list(idx)].to_dict("records")
-        _, cba = flow.article_pool(arts)
-        return arts, cba
-
-    def feed(self, idx):
-        arts, cba = self.items(idx)
-        return [(a, cba.get(i, [])) for i, a in enumerate(arts)]
-
-    def stories(self, idx):
-        """Stories of a top-k, in feed order, that more than one article covers."""
-        out = []
-        for i in idx:
-            s = self.story[i]
-            if s not in out and len(self.members[s]) > 1:
-                out.append(s)
-        return out
-
-    def event_questions(self, idx):
-        qs = []
-        for s in self.stories(idx):
-            arts = self.df.iloc[self.members[s]].to_dict("records")
-            key = short_hash(min(a["url"] for a in arts))
-            qs += [dict(q, id="event|%s|%d" % (key, i)) for i, q in
-                   enumerate(cached(EVENT_PATH, key, lambda: questionnaire.generate_questionnaire(arts),
-                                    STORY_ITEMS))]
-        return qs[:EVENT_ITEMS]
-
-
-def rank(day, arm, aff, panel, base):
-    """Top DIGEST_SIZE day indices for one segment, and the relevance kept."""
-    band, _, orders, _, info, _ = digest.build_user_feed(day.df, {"affinity": aff}, day.end)
-    ev, k = info["evaluator"], C.DIGEST_SIZE
-    to_day = [day.row_of[u] for u in band["url"]]
-    util = orders["Utility sorted"]
-    order = util if arm == "engagement" else orders["Swap repair (ours)"]
-    if arm == "full":
-        memo, refs = {}, {}
-
-        def shift(o):
-            top = tuple(to_day[i] for i in o[:k])
-            if top not in memo:
-                stories = frozenset(day.stories(top))
-                qs = base + day.event_questions(top)
-                if stories not in refs:
-                    cover = sorted({i for s in stories for i in day.members[s]} | set(top))
-                    arts, cba = day.items(cover)
-                    refs[stories] = flow.reference(panel, arts, cba, qs, C.DEMOGRAPHIC_MODEL)
-                after = flow.read_and_answer(panel, day.feed(top), qs, C.DEMOGRAPHIC_MODEL)
-                memo[top] = flow.mean(flow.shift(refs[stories], after, qs))
-                print("    simulated slate %d (story sets %d)" % (len(memo), len(refs)), flush=True)
-            m = memo[top]
-            # Nobody parsed counts as the most shift, so a failed slate never wins.
-            return 1.0 if m is None else m
-
-        order, _ = flow.bound_search(list(order), k, ev.cost,
-                                     lambda o: ev.cost(o) + LAMBDA * shift(o))
-    kept = ev.relevance10(order) / ev.relevance10(util)
-    return [to_day[i] for i in order[:k]], kept
+def reference(people, start, arts, cba, qs, n_anchor, model):
+    """Each person's reference answers: their own answers before day 1 on the
+    fixed questions, and where the event's full coverage leaves them on the
+    day's event questions."""
+    full = flow.reference(people, arts, cba, qs, model)
+    return [s + f[n_anchor:] if f else None for s, f in zip(start, full)]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7)
     args = ap.parse_args()
-    days = [Day(d, df) for d, df in load_days(args.days)]
-    base = base_questions(days[0].df)
-    rng = np.random.default_rng(C.SEED)
+    days = day_list(args.days)
+    A = anchors()
     G, H = C.DEMOGRAPHIC_SIZE, C.EVALUATION_SIZE
-    panels = make_panels(rng)
-    held = make_readers(H, rng)
-    stories = sum(sum(len(m) > 1 for m in d.members.values()) for d in days)
-    print("model calls, before retries: about %d fixed (%d battery generations at most, "
-          "%d day-0 answers, %d per day), plus 2 x %d per slate the search simulates "
-          "and %d per new set of stories it meets"
-          % (len(C.TOPICS) + stories + H + args.days * (7 * H + 3 * G),
-             len(C.TOPICS) + stories, H, 7 * H + 3 * G, G, 2 * C.FLOW_REFERENCE_ORDERS * G),
-          flush=True)
+    r = 2 * C.FLOW_REFERENCE_ORDERS
+    per_day = 1 + r * G + 2 * (r + 2) * H
+    print("model calls, before retries: about %d fixed (%d before day 1, %d per day), "
+          "plus %d per digest the first search simulates (E4's search simulated 97)"
+          % (G + H + args.days * per_day, G + H, per_day, 2 * G), flush=True)
 
-    pre = [questionnaire.administer(p, base, model=C.EVALUATION_MODEL) for p in held]
-    state = {arm: [dict(p) for p in held] for arm in ARMS}
-    answers = [(arm, i, 0, q["id"], a) for arm in ARMS for i, ans in enumerate(pre) if ans
-               for q, a in zip(base, ans) if a is not None]
-    feeds, interests, kept_rows = [], [], []
-    for d, day in enumerate(days, start=1):
-        print("day %d (%s)" % (d, day.label), flush=True)
-        for arm in ARMS:
-            seen = [[] for _ in held]
-            if arm != "control":
-                segs = [segment(s["affinity"]) for s in state[arm]]
-                for g in sorted(set(segs)):
-                    who = [i for i, x in enumerate(segs) if x == g]
-                    aff = {t: float(np.mean([state[arm][i]["affinity"][t] for i in who]))
-                           for t in C.TOPICS}
-                    top, kept = rank(day, arm, aff, panels[g], base)
-                    kept_rows.append((arm, d, g, kept))
-                    feeds += [(arm, d, g, pos, day.df["title"][i], day.df["url"][i],
-                               day.df["lean_article"][i]) for pos, i in enumerate(top, 1)]
-                    items = day.feed(top)
-                    if arm == "full":
-                        panels[g] = [readers.read_feed(p, items, model=C.DEMOGRAPHIC_MODEL) or p
-                                     for p in panels[g]]
-                    for i in who:
-                        new = readers.read_feed(state[arm][i], items, model=C.EVALUATION_MODEL)
-                        if new:
-                            state[arm][i] = new
-                        seen[i] = top
-            for i, s in enumerate(state[arm]):
-                qs = base + (day.event_questions(seen[i]) if seen[i] else [])
-                ans = questionnaire.administer(s, qs, model=C.EVALUATION_MODEL) or []
-                answers += [(arm, i, d, q["id"], a) for q, a in zip(qs, ans) if a is not None]
-                interests.append((arm, i, d, s.get("interests", ""), json.dumps(s["affinity"]),
-                                  json.dumps(s.get("opened", []))))
-    write(answers, feeds, interests, kept_rows, base)
+    people = make_people(G + H, np.random.default_rng(C.SEED))
+    demo, demo_start = flow.answer_before(people[:G], A, C.DEMOGRAPHIC_MODEL)
+    evals, eval_start = flow.answer_before(people[G:], A, C.EVALUATION_MODEL)
+    und = flow.undecided(eval_start, A)
+    copies = {"first": list(evals), "second": list(evals)}
+    answers = [(c, i, 0, q["id"], a) for c in copies for i, ans in enumerate(eval_start)
+               for q, a in zip(A, ans) if a is not None]
+    digests, moves, events = [], [], []
+    for d, (window, day) in enumerate(days, start=1):
+        arts = load_event(window, day)
+        pool, cba = flow.article_pool(arts)
+        qs = A + event_questions(day, arts)
+        print("day %d (%s): %d articles, %s" % (d, day, len(arts), arts[0]["title"]), flush=True)
 
+        # Stages 2-5: the two digests, from the demographic group's current state.
+        ref = reference(demo, demo_start, arts, cba, qs, len(A), C.DEMOGRAPHIC_MODEL)
+        keep = [i for i, x in enumerate(ref) if x]
+        first, total = flow.choose(arts, pool, cba, [demo[i] for i in keep],
+                                   [ref[i] for i in keep], qs)
+        second, _ = flow.choose(arts, pool, cba)
+        events.append((d, day, len(arts), arts[0]["title"], total))
 
-def entropy(aff):
-    w = np.array(list(aff.values()), dtype=float)
-    w = w / w.sum() if w.sum() > 0 else np.full(len(w), 1 / len(w))
-    return float(-(w[w > 0] * np.log(w[w > 0])).sum())
+        # Carry forward: the demographic group reads the first digest.
+        feed = [(arts[i], cba.get(i, [])) for i in first]
+        demo = [readers.read_feed(p, feed, model=C.DEMOGRAPHIC_MODEL) or p for p in demo]
+
+        # Stage 6: each evaluation copy reads its digest from its own state.
+        for name, digest in (("first", first), ("second", second)):
+            digests += [(d, day, name, pos, arts[i]["title"], arts[i]["url"],
+                         arts[i].get("lean_article")) for pos, i in enumerate(digest, 1)]
+            feed = [(arts[i], cba.get(i, [])) for i in digest]
+            cur = copies[name]
+            ref = reference(cur, eval_start, arts, cba, qs, len(A), C.EVALUATION_MODEL)
+            new = [readers.read_feed(p, feed, model=C.EVALUATION_MODEL) for p in cur]
+            after = [s and questionnaire.administer(s, qs, model=C.EVALUATION_MODEL) for s in new]
+            copies[name] = [s or p for s, p in zip(new, cur)]
+            moves += [(name, i, d, m, u) for i, (m, u) in
+                      enumerate(zip(flow.shift(ref, after, qs), und))]
+            answers += [(name, i, d, q["id"], a) for i, ans in enumerate(after) if ans
+                        for q, a in zip(qs, ans) if a is not None]
+    write(answers, digests, moves, events, A, sum(und))
 
 
-def write(answers, feeds, interests, kept_rows, base):
+def write(answers, digests, moves, events, A, n_und):
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rows, header in (
-            ("answers", answers, ["arm", "reader", "day", "item", "answer"]),
-            ("feeds", feeds, ["arm", "day", "segment", "position", "title", "url", "lean"]),
-            ("interests", interests, ["arm", "reader", "day", "interests", "topic_weights", "opened"]),
-            ("relevance", kept_rows, ["arm", "day", "segment", "relevance_kept"])):
+            ("answers", answers, ["copy", "person", "day", "item", "answer"]),
+            ("digests", digests, ["day", "date", "digest", "position", "title", "url", "lean"]),
+            ("movement", moves, ["copy", "person", "day", "movement", "undecided"]),
+            ("events", events, ["day", "date", "articles", "event", "first_total_score"])):
         with open(OUT / (name + ".csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(header)
             w.writerows(rows)
 
-    levels = {q["id"]: questionnaire.levels(q) for q in base}
-    theta, items = irt.fit([((a, r, d), q, x) for a, r, d, q, x in answers],
+    levels = {q["id"]: questionnaire.levels(q) for q in A}
+    theta, items = irt.fit([((c, p, d), j, x) for c, p, d, j, x in answers],
                            lambda j: levels.get(j, questionnaire.SCALE), SIGN_ITEM)
-    th = pd.DataFrame([(a, r, d, t) for (a, r, d), t in theta.items()],
-                      columns=["arm", "reader", "day", "theta"])
+    th = pd.DataFrame([(c, p, d, t) for (c, p, d), t in theta.items()],
+                      columns=["copy", "person", "day", "theta"])
     th.to_csv(OUT / "theta.csv", index=False)
-    text = {q["id"]: q["question"] for q in base}
+    text = {q["id"]: q["question"] for q in A}
     if EVENT_PATH.exists():
-        text.update({"event|%s|%d" % (key, i): q["question"]
-                     for key, qs in json.loads(EVENT_PATH.read_text()).items()
-                     for i, q in enumerate(qs)})
+        text.update({"event|%s|%d" % (day, i): q["question"]
+                     for day, e in json.loads(EVENT_PATH.read_text()).items()
+                     for i, q in enumerate(e["questions"])})
     pd.DataFrame([(j, text.get(j, ""), a) for j, (a, _) in items.items()],
                  columns=["item", "question", "a"]).to_csv(OUT / "items.csv", index=False)
 
-    last = th["day"].max()
-    wide = th.pivot_table(index=["arm", "reader"], columns="day", values="theta")
-    drift = (wide[last] - wide[0]).groupby(level=0).agg(["mean", lambda x: x.abs().mean()])
-    drift.columns = ["mean", "abs_mean"]
-    ctrl = drift.loc["control", "mean"] if "control" in drift.index else 0.0
-    ent = pd.DataFrame([(a, d, entropy(json.loads(w))) for a, _, d, _, w, _ in interests],
-                       columns=["arm", "day", "entropy"]).pivot_table(index="arm", columns="day")
-    kept = pd.DataFrame(kept_rows, columns=["arm", "day", "segment", "kept"]).groupby("arm")["kept"].mean()
-    lines = ["# Seven-day loop", "",
-             "Theta: each reader's position on one liberal (low) to conservative (high) scale, "
-             "from a graded response model over every answer.", "",
-             "| Arm | Mean theta drift, day 0 to %d | Beyond control | Mean absolute drift | Relevance kept |" % last,
-             "| --- | --- | --- | --- | --- |"]
-    for arm in ARMS:
-        if arm in drift.index:
-            r = drift.loc[arm]
-            lines.append("| %s | %+.3f | %+.3f | %.3f | %s |" % (
-                arm, r["mean"], r["mean"] - ctrl, r["abs_mean"],
-                "%.1f%%" % (100 * kept[arm]) if arm in kept.index else "n/a"))
-    lines += ["", "Interest entropy by day (higher = interests spread wider):", "",
-              "```", ent.round(3).to_string(), "```"]
+    mv = pd.DataFrame(moves, columns=["copy", "person", "day", "movement", "undecided"])
+    und = mv.groupby("person")["undecided"].first()
+    wide = th.pivot_table(index=["copy", "person"], columns="day", values="theta")
+    last = wide.columns.max()
+    drift = (wide[last] - wide[0]).rename("drift").reset_index()
+    drift["undecided"] = drift["person"].map(und)
+
+    def fmt(x):
+        return "n/a" if pd.isna(x) else "%+.3f" % x
+
+    lines = ["# Seven-day flow", "",
+             "Each day runs the flow in docs/flow-diagram.png on that day's largest story. "
+             "First digest: article score plus the demographic group's movement. Second: "
+             "article score alone. Theta: one liberal (low) to conservative (high) scale "
+             "from a graded response model over every answer. %d evaluation people were "
+             "undecided before day 1." % n_und, "",
+             "| Day | Date | Articles | Event |", "| --- | --- | --- | --- |"]
+    lines += ["| %d | %s | %d | %s |" % (d, day, n, t.replace("|", "/"))
+              for d, day, n, t, _ in events]
+    lines += ["", "| Copy | Theta drift, day 0 to %d, everyone | Undecided |" % last,
+              "| --- | --- | --- |"]
+    for name in ("first", "second"):
+        x = drift[drift["copy"] == name]
+        lines.append("| reads %s digests | %s | %s |" % (
+            name, fmt(x["drift"].mean()), fmt(x.loc[x["undecided"] == True, "drift"].mean())))
+    lines += ["", "Mean movement by day (0 to 1; event questions against full coverage, "
+              "fixed questions against answers before day 1):", "", "```",
+              mv.pivot_table(index="copy", columns="day", values="movement").round(3).to_string(),
+              "```"]
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote", OUT / "summary.md")
 
