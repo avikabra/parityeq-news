@@ -111,6 +111,27 @@ small files (each well under GitHub's 100 MB file limit), but the whole
 folder can reach several hundred MB; if a push is rejected for size, zip
 `data/cache_llm/` and share it outside git.
 
+**5. Fill in the paper yourself.** Once both runs finish, replace the 4
+results placeholders in `report/final.tex` with prose written from the run's
+own files. The figures and digest tables fill in on their own once the files exist.
+
+| Where in `final.tex` | What to write | Source |
+|---|---|---|
+| 4.1 Event ranking | Whether the flydubai movement and content digests hold different articles or only a different order; their article scores; $\Delta m_p$ for all held-out readers and for the undecided, with the number of readers in each | `results/flow/event_E4/summary.md` |
+| 4.2 Daily digest ranking | Each day's stories and pool size; whether the 2 digests differ in articles or only order, with article scores; $\Delta m_p$ for all held-out readers and the undecided, with counts; signed and absolute $\theta$ drift of each copy | `results/flow/summary.md` |
+| 5 Conclusion, end of paragraph 2 | 2 or 3 sentences on what the swarm changed at the event level and over the 7 days, for all held-out readers and for the undecided | the 2 results above |
+| Abstract, last sentence | 1 sentence with the same finding | the 2 results above |
+
+Write to the paper's rules: numerals for every number (never at the start of
+a sentence), no em dashes, plain paragraphs under the existing headings, and
+the same terms the paper already uses (steering group, held-out copies,
+movement digest, content digest). Report a negative $\Delta m_p$ as the movement
+digests keeping readers closer to full coverage, and say plainly if the result
+is null or goes the other way. Compile from `report/` with `tectonic final.tex`
+and check that no placeholder you filled still shows in red. Then commit
+`report/final.tex` and `results/` on a new branch and open a pull request
+into `main` (never push to `main` directly).
+
 ## Data
 
 Everything the pipeline pulls lives under `data/db/`, so anyone can audit a
