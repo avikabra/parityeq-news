@@ -1,6 +1,6 @@
 """Weight sensitivity by RE-SCORING (no rebuilds).
 
-Reconstructs each user's last-day (Oct 3) feed band and pool exactly as
+Reconstructs each user's last-day feed band and pool (the window's last day) exactly as
 build_user_feed does, takes the six finished orderings (Ours from the saved
 positions file, baselines constructed directly), and re-scores all of them
 under perturbed J weights (each term x1.5 and x0.5 in turn). Answers the
@@ -19,11 +19,9 @@ from parityeq import claims as claims_mod
 from parityeq.metrics import objective_feed
 import run_digest
 
-DAY = "2026-10-03"
-RESULTS = run_digest.HERE / "results" / "window_A"
 
 
-def band_pool(day, user, day_end_epoch):
+def band_pool(day, user, day_end_epoch, results):
     """Mirror of the construction half of digest.build_user_feed."""
     day = day.reset_index(drop=True).copy()
     aff = user["affinity"]
@@ -73,15 +71,21 @@ def band_pool(day, user, day_end_epoch):
               "Newest first": restrict(newest_full),
               "Utility sorted": restrict(utility_full),
               "Label balance": restrict(label_full)}
-    saved = pd.read_csv(RESULTS / f"{user['id']}_orders.csv")
+    saved = pd.read_csv(results / f"{user['id']}_orders.csv")
     ours_pos = saved["Swap repair (ours)"].values
     orders["Swap repair (ours)"] = list(np.argsort(ours_pos))
     return pool, orders
 
 
 def main():
-    articles, _ = run_digest.load_live_bulk("A", offline=True)
-    w = C.WINDOWS["A"]
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--window", default="A", choices=list(C.WINDOWS))
+    window = ap.parse_args().window
+    results = run_digest.HERE / "results" / f"window_{window}"
+    DAY = run_digest.window_days(C.WINDOWS[window])[-1][2]  # the saved feed is the last day's
+    articles, _ = run_digest.load_live_bulk(window, offline=True)
+    w = C.WINDOWS[window]
     pool_all = digest_mod.prepare_pool(articles, run_digest.epoch(w["digest_time_utc"]))
     labels, _ = leanscore.estimate_article_lean(pool_all)
     pool_all["lean_article"] = labels
@@ -96,13 +100,13 @@ def main():
             ww[k] = ww[k] * f
             configs.append((f"{k} x{f}", ww))
 
-    lines = [f"# Sensitivity (re-scored, no rebuilds) — Window A, {DAY}", "",
+    lines = [f"# Sensitivity (re-scored, no rebuilds) — Window {window}, {DAY}", "",
              "Each finished ordering re-scored under perturbed J weights. "
              "A flip means a different ordering would have won under those weights.", "",
              "| Weights | User | Winner | Ours J | Before J | Utility J | Label balance J |",
              "| --- | --- | --- | --- | --- | --- | --- |"]
     for user in C.USERS:
-        pool, orders = band_pool(day, user, day_end)
+        pool, orders = band_pool(day, user, day_end, results)
         for name, weights in configs:
             js = {n: objective_feed(pool, np.array(o), weights, C.L_DEPTH, C.R_DEPTH, C.TOP_M)
                   for n, o in orders.items()}
@@ -112,7 +116,7 @@ def main():
                          f"{js['Swap repair (ours)']:.3f} | {js['Before (ingested order)']:.3f} | "
                          f"{js['Utility sorted']:.3f} | {js['Label balance']:.3f} |")
         print(f"done {user['id']}", flush=True)
-    out = RESULTS / "sensitivity.md"
+    out = results / "sensitivity.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote", out)
 

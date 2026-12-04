@@ -1,6 +1,6 @@
-"""Load one event's articles from the dataset store, each with its hybrid
-lean label: the outlet's AllSides rating where the article is in the day
-pool, a text-based estimate otherwise."""
+"""Hybrid lean labels for articles from the dataset store: the outlet's
+AllSides rating where the article is in the day pool, a text-based estimate
+otherwise."""
 import csv
 import json
 import os
@@ -51,31 +51,3 @@ def _attach_hybrid_lean(arts, pool_path, text_dir):
     for a, lab in zip(missing, labels[-len(missing):]):
         a["lean_article"] = lab
 
-
-def load_event(window, root, event_id):
-    """Every stored article of one event (event_members.csv) with at least
-    150 words, oldest first. Most member articles never entered the day
-    pools, so pool.csv cannot supply them."""
-    pool_path = os.path.join(root, "results", "window_" + window, "pool.csv")
-    text_dir = os.path.join(root, "data", "db", "window_" + window, "text")
-    members_path = os.path.join(root, "results", "window_" + window,
-                                "event_members.csv")
-    arts = []
-    with open(members_path, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["event"] != event_id:
-                continue
-            tp = os.path.join(text_dir, short_hash(r["url"]) + ".json")
-            if not os.path.exists(tp):
-                continue
-            with open(tp, encoding="utf-8") as tf:
-                art = json.load(tf)
-            if len((art.get("text") or "").split()) < 150:
-                continue
-            arts.append({"title": art.get("title") or "",
-                         "text": art["text"], "url": r["url"],
-                         "seendate_epoch": float(r["seendate_epoch"]),
-                         "ingest_rank": len(arts)})
-    arts.sort(key=lambda a: a["seendate_epoch"])
-    _attach_hybrid_lean(arts, pool_path, text_dir)
-    return arts

@@ -67,22 +67,26 @@ def load_fetched():
     return pd.DataFrame(rows)
 
 
-def story_labels(df, thr=0.5):
+def story_labels(df, thr=0.5, embed=False):
     """Connected components of articles whose headline + first 60 words reach
-    TF-IDF cosine thr: one label per story."""
+    cosine thr (TF-IDF, or Ollama embeddings when embed): one label per story."""
     docs = [f"{t} {' '.join(x.split()[:60])}" for t, x in zip(df["title"], df["text"])]
-    X = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=20000).fit_transform(docs)
+    if embed:
+        from parityeq import llm
+        X = llm.embed(docs)
+    else:
+        X = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=20000).fit_transform(docs)
     M = sp.csr_matrix(((X @ X.T) >= thr).astype(np.int8))
     return sp.csgraph.connected_components(M, directed=False)[1]
 
 
-def cluster_events(df, thr=0.5):
+def cluster_events(df, thr=0.5, min_size=8, embed=False):
     df = df.copy()
-    df["event"] = story_labels(df, thr)
+    df["event"] = story_labels(df, thr, embed)
     keep = []
     for lab, grp in df.groupby("event"):
         distinct = grp["title"].nunique()
-        if 8 <= len(grp) <= 60 and distinct >= max(4, len(grp) // 3):
+        if min_size <= len(grp) <= 60 and distinct >= max(4, len(grp) // 3):
             keep.append(lab)
     return df[df["event"].isin(keep)]
 

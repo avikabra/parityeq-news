@@ -21,8 +21,15 @@ SET_UTILITY_TOLERANCE = 0.05  # chosen set keeps >= 95% of the greedy set's tota
 EPS_VALUES = [0.0, 0.05, 0.10, 0.20, 0.40]
 
 CLAIM_THRESHOLD = 0.45    # TF-IDF cosine for "same claim" (as in the Oct 13 prototype)
-USE_EMBEDDINGS = False
+USE_EMBEDDINGS = False    # the daily feed keeps TF-IDF claim matching
 EMBEDDING_THRESHOLD = 0.75
+# The seven-day flow matches claims and clusters stories on Ollama embeddings,
+# each article embedded once and cached. The thresholds are not yet calibrated
+# on nomic-embed-text: check the per-day story counts run_flow prints.
+EMBED_MODEL = "nomic-embed-text"
+FLOW_EMBEDDINGS = True
+FLOW_CLAIM_THRESHOLD = 0.85
+FLOW_STORY_THRESHOLD = 0.80
 
 FRESH_HALF_LIFE_HOURS = 24.0   # fresh(a) = 2^(-age_hours / 24)
 

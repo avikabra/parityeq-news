@@ -140,6 +140,33 @@ def chat(model, prompt, system=None, temperature=0.0, max_tokens=512,
     return text
 
 
+def embed(texts, model=None):
+    """Embedding vectors (unit length, float32 rows) for texts, one Ollama
+    call per batch of uncached texts. Each vector is cached on disk by the
+    hash of (model, text), so an article is embedded once across every run."""
+    import numpy as np
+    model = model or C.EMBED_MODEL
+    paths = []
+    for t in texts:
+        k = hashlib.sha256((model + "\x00" + t).encode("utf-8")).hexdigest()
+        paths.append(os.path.join(CACHE_DIR, "emb", k[:2], k + ".npy"))
+    todo = [i for i, p in enumerate(paths) if not os.path.exists(p)]
+    if todo:
+        ensure_server()
+    for start in range(0, len(todo), 64):
+        batch = todo[start:start + 64]
+        body = json.dumps({"model": model, "input": [texts[i] for i in batch]}).encode("utf-8")
+        req = urllib.request.Request(OLLAMA_HOST + "/api/embed", data=body,
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            vecs = json.loads(r.read().decode("utf-8"))["embeddings"]
+        for i, v in zip(batch, vecs):
+            os.makedirs(os.path.dirname(paths[i]), exist_ok=True)
+            np.save(paths[i], np.asarray(v, dtype=np.float16))
+    X = np.array([np.load(p).astype(np.float32) for p in paths]).reshape(len(texts), -1)
+    return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
+
+
 def chat_json(model, prompt, system=None, temperature=0.0, max_tokens=512,
               seed=SEED, log=print):
     """Chat completion parsed as JSON. Returns None if no attempt parses.

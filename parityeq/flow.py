@@ -40,10 +40,10 @@ def answer_before(people, questions, model):
 
 def article_pool(articles):
     """The metrics pool: lean, loaded language, claims and the pool's lean shares."""
-    thr = C.EMBEDDING_THRESHOLD if C.USE_EMBEDDINGS else C.CLAIM_THRESHOLD
+    thr = C.FLOW_CLAIM_THRESHOLD if C.FLOW_EMBEDDINGS else C.CLAIM_THRESHOLD
     by_art, all_claims = claims.group_claims(
         list(range(len(articles))), [a.get("text", "") for a in articles],
-        thr, C.USE_EMBEDDINGS)
+        thr, C.FLOW_EMBEDDINGS)
     core = [c for c in all_claims if c["num_articles"] >= 2]
     col = {c["claim_id"]: j for j, c in enumerate(core)}
     has = np.zeros((len(articles), len(core)), dtype=bool)
