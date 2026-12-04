@@ -17,14 +17,14 @@ from . import claims, questionnaire, readers, scoring
 from .metrics import lean_imbalance, repetition
 
 
-def make_people(n, rng):
+def make_people(n, rng, subject="this news event"):
     """Stage 1: n made-up people drawn from the population shares."""
     people = []
     for i in range(n):
         age, politics, knowledge, openness = (
             rng.choice(list(d), p=list(d.values())) for d in C.POPULATION.values())
-        persona = ("You are %s years old and politically %s. You %s this news "
-                   "event, and you %s. " % (age, politics, knowledge, openness))
+        persona = ("You are %s years old and politically %s. You %s %s, "
+                   "and you %s. " % (age, politics, knowledge, subject, openness))
         p = readers.initial_state({"name": "Person %d" % (i + 1),
                                    "affinity": {"this news event": 1.0}})
         p["persona"] = persona
@@ -83,12 +83,14 @@ def read_and_answer(people, feed, questions, model):
 
 def shift(base, after, questions):
     """Each person's mean distance between two answer sets on the contested
-    questions, 0..1, or None where either set is missing."""
+    questions, each scaled by its own range, 0..1, or None where either set
+    is missing."""
     out = []
     for b, a in zip(base, after):
-        d = [abs(y - x) for q, x, y in zip(questions, b or [], a or [])
+        d = [abs(y - x) / (questionnaire.levels(q) - 1)
+             for q, x, y in zip(questions, b or [], a or [])
              if q["contested"] and x is not None and y is not None]
-        out.append(sum(d) / len(d) / (questionnaire.SCALE - 1) if d else None)
+        out.append(sum(d) / len(d) if d else None)
     return out
 
 
@@ -135,7 +137,14 @@ def choose(articles, pool, claims_by_art, people=None, ref=None, questions=None)
         # Nobody parsed counts as the most shift, so a failed digest never wins.
         return score(order) + C.FLOW_WEIGHTS["movement"] * (1.0 if m is None else m)
 
-    order = list(range(len(articles)))
+    order, current = bound_search(list(range(len(articles))), k, score, total)
+    return order[:k], current
+
+
+def bound_search(order, k, score, total):
+    """Steepest-descent swap search over swaps touching the top k, where
+    total = score + a nonnegative term that is costly to evaluate (readers).
+    Returns the final order and its total."""
     current = total(order)
     while True:
         swaps = []
@@ -145,8 +154,8 @@ def choose(articles, pool, claims_by_art, people=None, ref=None, questions=None)
                 new[i], new[j] = new[j], new[i]
                 swaps.append(new)
         best_cost, best = current, None
-        # Shift is never negative, so once a swap's article score alone reaches
-        # the best total so far, no later swap can win: the readers skip them.
+        # The costly term is never negative, so once a swap's score alone
+        # reaches the best total so far, no later swap can win: skip them.
         for s in sorted(swaps, key=score):
             if score(s) >= best_cost - 1e-12:
                 break
@@ -154,7 +163,7 @@ def choose(articles, pool, claims_by_art, people=None, ref=None, questions=None)
             if c < best_cost - 1e-12:
                 best_cost, best = c, s
         if best is None:
-            return order[:k], current
+            return order, current
         order, current = best, best_cost
 
 

@@ -67,13 +67,18 @@ def load_fetched():
     return pd.DataFrame(rows)
 
 
-def cluster_events(df, thr=0.5):
+def story_labels(df, thr=0.5):
+    """Connected components of articles whose headline + first 60 words reach
+    TF-IDF cosine thr: one label per story."""
     docs = [f"{t} {' '.join(x.split()[:60])}" for t, x in zip(df["title"], df["text"])]
     X = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=20000).fit_transform(docs)
     M = sp.csr_matrix(((X @ X.T) >= thr).astype(np.int8))
-    _, labels = sp.csgraph.connected_components(M, directed=False)
+    return sp.csgraph.connected_components(M, directed=False)[1]
+
+
+def cluster_events(df, thr=0.5):
     df = df.copy()
-    df["event"] = labels
+    df["event"] = story_labels(df, thr)
     keep = []
     for lab, grp in df.groupby("event"):
         distinct = grp["title"].nunique()

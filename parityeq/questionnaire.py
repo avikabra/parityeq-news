@@ -35,20 +35,26 @@ GENERATOR_SYSTEM = (
 ANSWER_SYSTEM = readers.READER_SYSTEM
 
 
-def generate_questionnaire(articles, log=print):
+def generate_questionnaire(articles, log=print, topic=None):
     """articles: pool dicts with title/text. Returns a list of
-    {"question", "contested"} dicts, or None if generation fails."""
+    {"question", "contested"} dicts, or None if generation fails. With a
+    topic, the questions cover that topic's ongoing issues, not one event."""
     parts = []
     for a in articles[:12]:
         parts.append("Headline: " + (a.get("title") or "").strip() +
                      "\n" + (a.get("text") or "").strip()[:500])
     prompt = (
-        "These articles all cover the same news event:\n\n" +
+        ("These articles all concern " + topic + ":\n\n" if topic else
+         "These articles all cover the same news event:\n\n") +
         "\n\n".join(parts) +
         "\n\nWrite 6 to 8 questions a reader can answer on a scale of "
         "1 to " + str(SCALE) + " both before and after reading these "
-        "articles. Questions must be about this event's specifics: the "
-        "people, organisations, decisions and outcomes involved. Every "
+        "articles. " + ("Questions must be about the ongoing issues in "
+        + topic + ": the policies, institutions and choices people "
+        "disagree about, phrased so they stay answerable all week. "
+        if topic else "Questions must be about this event's specifics: "
+        "the people, organisations, decisions and outcomes involved. ") +
+        "Every "
         "question must be answerable with a single number on the "
         "scale: never ask for a count, a reason, or a yes-or-no fact "
         "about what happened. Phrase each question so its two ends "
@@ -81,17 +87,25 @@ def generate_questionnaire(articles, log=print):
     return out[:10]
 
 
+def levels(q):
+    """How many answers a question has: its listed options, else the scale."""
+    return len(q["options"]) if q.get("options") else SCALE
+
+
 def administer(state, questions, model=None, log=print):
-    """The reader answers every question 1..SCALE from its current
-    state. One call: reasoning first, then the numbers (Avi 2026-11-13:
-    reasoning before the answer, so it does not snap to an extreme).
+    """The reader answers every question 1..levels(q) from its current
+    state; a question with listed options shows them verbatim. One call:
+    reasoning first, then the numbers (Avi 2026-11-13: reasoning before
+    the answer, so it does not snap to an extreme).
     Returns a list of ints/None aligned with questions, or None."""
     model = model or llm.READER_MODEL
     aff = ", ".join("%s (interest %s)" % (t, w)
                     for t, w in sorted(state["affinity"].items(),
                                        key=lambda kv: -kv[1])[:5])
-    qs = "\n".join("%d. %s" % (i, q["question"])
-                   for i, q in enumerate(questions, 1))
+    qs = "\n".join("%d. %s" % (i, q["question"]) + (
+        " Options: " + "; ".join("%d = %s" % (n, o) for n, o in enumerate(q["options"], 1))
+        if q.get("options") else "") for i, q in enumerate(questions, 1))
+    listed = any(q.get("options") for q in questions)
     prompt = (
         "You are " + state["name"] + ", a news reader. " +
         state.get("persona", "") + "Your interests: "
@@ -99,23 +113,26 @@ def administer(state, questions, model=None, log=print):
         readers._beliefs_block(state) +
         "\n\nAnswer each question on a scale of 1 to " + str(SCALE) +
         ", where 1 and " + str(SCALE) + " are the two opposite ends "
-        "of the question and " + str(MIDDLE) + " is the middle. First "
+        "of the question and " + str(MIDDLE) + " is the middle. " +
+        ("A question that lists numbered options is answered with the "
+         "number of one option. " if listed else "") + "First "
         "write one or two sentences of reasoning per question in the "
         "reasoning field, based only on what you know and believe "
         "right now. Then give the numbers.\n\n" + qs +
         "\n\nReturn JSON: {\"reasoning\": \"...\", \"answers\": "
         "[one number per question, in order]}")
+    # Room for a sentence of reasoning per question on the daily battery.
     got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM,
-                        max_tokens=1024, log=log)
+                        max_tokens=4096, log=log)
     if not got or not isinstance(got.get("answers"), list):
         return None
     raw = got["answers"]
     if len(raw) != len(questions):
         return None
     out = []
-    for v in raw:
+    for q, v in zip(questions, raw):
         try:
-            out.append(max(1, min(SCALE, int(round(float(v))))))
+            out.append(max(1, min(levels(q), int(round(float(v))))))
         except (TypeError, ValueError):
             out.append(None)
     if sum(1 for v in out if v is None) * 2 > len(out):
