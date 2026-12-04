@@ -39,6 +39,10 @@ IMPORTANCE_PICKUP_SHARE = 0.5   # within importance: cluster pickup vs GDELT ran
 WINDOWS = {
     "A": {"label": "Oct 1-3, 2026", "start": "20261001000000", "end": "20261003235959",
           "digest_time_utc": "2026-10-04T03:59:59Z", "display_date": "October 3, 2026"},
+    # The 7-day loop reads Window A then A7: A7 holds only Oct 4-7, so Oct 1-3
+    # stay exactly the stored Window A data.
+    "A7": {"label": "Oct 4-7, 2026", "start": "20261004000000", "end": "20261007235959",
+           "digest_time_utc": "2026-10-08T03:59:59Z", "display_date": "October 7, 2026"},
     "B": {"label": "Oct 10-12, 2026", "start": "20261010000000", "end": "20261012235959",
           "digest_time_utc": "2026-10-13T03:59:59Z", "display_date": "October 12, 2026"},
 }

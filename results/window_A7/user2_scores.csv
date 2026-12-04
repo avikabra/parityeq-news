@@ -1,0 +1,7 @@
+ordering,lean_imbalance,repetition_top100,frame_concentration,objective_J,freshness,relevance_kept,relevance_kept_100,top100_claim_coverage
+Before (ingested order),0.2973,0.1141,0.2184,0.6298,0.7661,0.6466,0.7952,0.7172
+Label balance,0.1954,0.1096,0.26,0.565,0.7547,0.6657,0.7926,0.6911
+Newest first,0.3098,0.0884,0.2363,0.6345,0.9894,0.7597,0.8209,0.5953
+Random (average of 200),0.1992,0.0669,0.2327,0.4988,0.7866,0.7078,0.8201,0.7627
+Swap repair (ours),0.0357,0.0046,0.1341,0.1744,0.8623,0.9325,0.9609,0.6466
+Utility sorted,0.2994,0.124,0.3075,0.7309,0.9178,1.0,1.0,0.6048
