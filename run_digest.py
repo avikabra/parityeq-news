@@ -384,22 +384,34 @@ def paper_outputs():
     paper.latex_table(table.rename(columns={"reader": "Reader", "ordering": "Ordering"}),
                       "feed_table.tex")
     pools = pd.concat([pd.read_csv(HERE / "results" / f"window_{wk}" / "pool.csv",
-                                   usecols=["pool_day", "lean_article"])
+                                   usecols=["pool_day", "lean_article", "main_topic"])
                        for wk in ("A", "A7")
                        if (HERE / "results" / f"window_{wk}" / "pool.csv").exists()])
-    order = ["Left", "Lean Left", "Center", "Lean Right", "Right"]
-    mix = pd.crosstab(pools["pool_day"], pools["lean_article"], normalize="index")
-    mix = mix[[c for c in order if c in mix.columns]]
-    fig, ax = paper.figure()
-    colors = dict(zip(order, ["#2b6cb0", "#90cdf4", "#a0aec0", "#feb2b2", "#c53030"]))
-    bottom = np.zeros(len(mix))
-    for c in mix.columns:
-        ax.bar(range(len(mix)), mix[c], bottom=bottom, color=colors[c], label=c)
-        bottom += mix[c].values
-    ax.set_xticks(range(len(mix)), [d[5:] for d in mix.index])
-    ax.set_ylabel("Share of the day's pool")
-    ax.legend(frameon=False, fontsize=8, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.12))
-    paper.save(fig, "pool_lean_mix.png")
+    # Each day's pool by main topic (a) and by lean label (b).
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+    days = sorted(pools["pool_day"].unique())
+    panels = [("main_topic", False, "(a) Main topic", "Articles in the pool",
+               dict(zip(["Government & Politics", "Immigration & Courts", "Technology",
+                         "Climate & Energy", "Health", "Economy & Jobs"],
+                        ["#34495e", "#6a4c9c", "#00838f", "#2e7d32", "#b8860b", "#c0392b"]))),
+              ("lean_article", True, "(b) Lean label", "Share of the pool",
+               dict(zip(["Left", "Lean Left", "Center", "Lean Right", "Right"],
+                        ["#2b6cb0", "#90cdf4", "#a0aec0", "#feb2b2", "#c53030"])))]
+    for ax, (col, share, title, ylabel, colors) in zip(axs, panels):
+        tab = pd.crosstab(pools["pool_day"], pools[col], normalize="index" if share else False)
+        bottom = np.zeros(len(days))
+        for c in [c for c in colors if c in tab.columns]:
+            ax.bar([d[5:].replace("-", "/") for d in days], tab[c], bottom=bottom,
+                   color=colors[c], label=c, width=0.7)
+            bottom += tab[c].values
+        ax.set_title(title, loc="left", fontsize=10)
+        ax.set_ylabel(ylabel)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(labelsize=8)
+        ax.legend(fontsize=7, frameon=False, ncol=2 if not share else 4, loc="upper center",
+                  bbox_to_anchor=(0.5, -0.12))
+    paper.save(fig, "pool_composition.png")
     print("paper tables and figures in", paper.OUT)
 
 

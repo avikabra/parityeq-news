@@ -28,7 +28,7 @@ nothing beyond it.
 | `event_view.py` | Story clustering (used by the flow) and the single-story view of the feed objective |
 | `rescore_sensitivity.py` | Re-scores a window's last-day feeds under perturbed objective weights |
 | `make_questionnaire.py` | Optional: writes every story questionnaire the flow will use, for review |
-| `run_flow.py` | The agent swarm flow, once a day for seven days |
+| `run_flow.py` | The agent swarm flow: once on one event (`--event E4`), or once a day for seven days |
 | `validate_panel.py`, `calibrate_panel.py` | Grade the lean sources (outlet labels, text classifier, language-model panel) |
 | `build_db.py` | Syncs the working cache into `data/db/` and rebuilds the SQLite index |
 | `build_site.py` | Rebuilds the dashboard at `site/index.html` |
@@ -82,12 +82,16 @@ python rescore_sensitivity.py --window A7
 # 2. optional: write and review every story questionnaire first
 python make_questionnaire.py --days 7
 
-# 3. the flow, seven days
+# 3. the flow on the single flydubai event (event level)
+python run_flow.py --event E4
+
+# 4. the flow, seven days (digest level)
 python run_flow.py --days 7
 ```
 
 `run_digest.py` writes the feed table (`feed_table.csv`, `feed_table.tex`) and
-each day's pool lean mix (`pool_lean_mix.png`) to `results/paper/`.
+each day's pool by topic and lean label (`pool_composition.png`) to `results/paper/`.
+`run_flow.py --event E4` writes `results/flow/event_E4/` and `results/paper/event_E4_*`.
 `run_flow.py` checks Ollama and the four models first, prints its call
 estimate, and writes `results/flow/` (digests, answers, movement, theta,
 summary.md) plus each day's two digests as LaTeX tables and four figures
