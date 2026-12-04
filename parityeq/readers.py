@@ -77,16 +77,22 @@ def _beliefs_block(state):
 
 
 def read_feed(state, feed, model=None, log=print):
-    """The reader consumes one round's feed. Returns a NEW state.
+    """The reader consumes one round's feed. Returns a NEW state, or None
+    if the response did not parse.
 
     feed: list of (article, claims) pairs, in the order shown.
     """
     model = model or llm.READER_MODEL
-    interests = ", ".join(
-        t for t, a in sorted(state["affinity"].items(),
-                             key=lambda kv: -kv[1]) if a >= 0.5)
+    learning = "interests" in state  # the daily loop's readers learn interests
+    if learning:
+        who = ("Your long-standing interests: " + state["interests_start"] +
+               "\nYour recent interests: " + state["interests"] + "\n")
+    else:
+        who = ("You are a news reader mainly interested in: " + ", ".join(
+            t for t, a in sorted(state["affinity"].items(),
+                                 key=lambda kv: -kv[1]) if a >= 0.5) + ".\n")
     prompt = (
-        "You are a news reader mainly interested in: " + interests + ".\n"
+        state.get("persona", "") + who +
         "What you currently believe:\n" + _beliefs_block(state) + "\n\n"
         "Today's feed:\n\n" + _feed_block(feed) + "\n\n"
         "After reading, return JSON with exactly these keys:\n"
@@ -101,12 +107,21 @@ def read_feed(state, feed, model=None, log=print):
         "say what changed and set confidence to match how strong the "
         "evidence felt. Topics the feed did not touch must not appear."
     )
+    if learning:
+        prompt += (
+            "\n- \"opened\": the numbers of the articles above you would "
+            "open and read in full.\n"
+            '- "interests": one or two sentences describing your recent '
+            "interests after today's reading.\n"
+            '- "topic_weights": an object giving each of these topics a '
+            "number 0 to 1 for how much you want to read about it now: " +
+            ", ".join(state["affinity"]) + ".")
     got = llm.chat_json(model, prompt, system=READER_SYSTEM,
-                        temperature=0.3, max_tokens=900, log=log)
+                        temperature=0.3, max_tokens=2048, log=log)
+    if not got:
+        return None
     new = copy.deepcopy(state)
     new["rounds"] = state["rounds"] + 1
-    if not got:
-        return new
     pool_claims = [c for _, claims in feed for c in claims]
     for c in got.get("claims_learned") or []:
         if c in pool_claims and c not in new["seen_claims"]:
@@ -117,4 +132,12 @@ def read_feed(state, feed, model=None, log=print):
             conf = float(conf) if isinstance(conf, (int, float)) else 0.5
             new["beliefs"][topic] = {"text": str(b["text"]),
                                      "confidence": max(0.0, min(1.0, conf))}
+    if learning:
+        new["opened"] = [i for i in got.get("opened") or []
+                         if isinstance(i, int) and 1 <= i <= len(feed)]
+        if isinstance(got.get("interests"), str) and got["interests"].strip():
+            new["interests"] = got["interests"].strip()
+        for t, w in (got.get("topic_weights") or {}).items():
+            if t in new["affinity"] and isinstance(w, (int, float)):
+                new["affinity"][t] = max(0.0, min(1.0, float(w)))
     return new

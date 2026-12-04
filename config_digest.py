@@ -21,8 +21,15 @@ SET_UTILITY_TOLERANCE = 0.05  # chosen set keeps >= 95% of the greedy set's tota
 EPS_VALUES = [0.0, 0.05, 0.10, 0.20, 0.40]
 
 CLAIM_THRESHOLD = 0.45    # TF-IDF cosine for "same claim" (as in the Oct 13 prototype)
-USE_EMBEDDINGS = False
+USE_EMBEDDINGS = False    # the daily feed keeps TF-IDF claim matching
 EMBEDDING_THRESHOLD = 0.75
+# The seven-day flow matches claims and clusters stories on Ollama embeddings,
+# each article embedded once and cached. The thresholds are not yet calibrated
+# on nomic-embed-text: check the per-day story counts run_flow prints.
+EMBED_MODEL = "nomic-embed-text"
+FLOW_EMBEDDINGS = True
+FLOW_CLAIM_THRESHOLD = 0.85
+FLOW_STORY_THRESHOLD = 0.80
 
 FRESH_HALF_LIFE_HOURS = 24.0   # fresh(a) = 2^(-age_hours / 24)
 
@@ -39,6 +46,10 @@ IMPORTANCE_PICKUP_SHARE = 0.5   # within importance: cluster pickup vs GDELT ran
 WINDOWS = {
     "A": {"label": "Oct 1-3, 2026", "start": "20261001000000", "end": "20261003235959",
           "digest_time_utc": "2026-10-04T03:59:59Z", "display_date": "October 3, 2026"},
+    # The 7-day loop reads Window A then A7: A7 holds only Oct 4-7, so Oct 1-3
+    # stay exactly the stored Window A data.
+    "A7": {"label": "Oct 4-7, 2026", "start": "20261004000000", "end": "20261007235959",
+           "digest_time_utc": "2026-10-08T03:59:59Z", "display_date": "October 7, 2026"},
     "B": {"label": "Oct 10-12, 2026", "start": "20261010000000", "end": "20261012235959",
           "digest_time_utc": "2026-10-13T03:59:59Z", "display_date": "October 12, 2026"},
 }
@@ -104,12 +115,14 @@ NO_THINK_MODELS = {DEMOGRAPHIC_MODEL}  # thinking off: it multiplies every call'
 DEMOGRAPHIC_SIZE = 15   # 2 model calls per person per version tried, so keep it 10-20
 EVALUATION_SIZE = 100
 FLOW_WEIGHTS = {"article": 1.0, "movement": 1.0}
+FLOW_REFERENCE_ORDERS = 3  # shuffled full-coverage reads averaged into the excess-shift reference
 UNDECIDED_MAX_DISTANCE = 1.0  # mean contested distance from the middle before reading
 # Shares the made-up people are drawn from. Age and politics approximate US
-# adults (Census age bands, Gallup ideology); knowledge and openness are assumptions.
+# adults (2020 Census adult age bands; Gallup 2025 ideology rescaled over the three
+# groups); knowledge and openness are assumptions.
 POPULATION = {
-    "age": {"18 to 29": 0.20, "30 to 49": 0.34, "50 to 64": 0.24, "65 or older": 0.22},
-    "politics": {"liberal": 0.27, "moderate": 0.36, "conservative": 0.37},
+    "age": {"18 to 29": 0.207, "30 to 49": 0.328, "50 to 64": 0.248, "65 or older": 0.217},
+    "politics": {"liberal": 0.29, "moderate": 0.34, "conservative": 0.37},
     "knowledge": {"know a lot about": 0.2, "know a little about": 0.5,
                   "know almost nothing about": 0.3},
     "openness": {"change your mind easily": 0.3, "sometimes change your mind": 0.45,

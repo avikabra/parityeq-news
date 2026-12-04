@@ -161,15 +161,23 @@ def load_live_bulk(window_key, offline):
     from parityeq import bulk
     w = C.WINDOWS[window_key]
     cache = HERE / "data" / "cache" / f"window_{window_key}"
+    db = HERE / "data" / "db" / f"window_{window_key}"
+    # A fresh clone has no working cache: offline runs read the committed store.
+    text_dir = db / "text" if offline and not (cache / "text").exists() else cache / "text"
     found, log_all = [], []
     for _, _, dlabel in window_days(w):
+        parts = sorted(db.glob(f"bulk_candidates_{dlabel}_part*.csv"))
+        if offline and parts and not (cache / f"bulk_candidates_{dlabel}.csv").exists():
+            cache.mkdir(parents=True, exist_ok=True)
+            pd.concat([pd.read_csv(p, dtype=str) for p in parts]).to_csv(
+                cache / f"bulk_candidates_{dlabel}.csv", index=False)
         if offline and not (cache / f"bulk_candidates_{dlabel}.csv").exists():
             print(f"  no bulk cache for {dlabel}, skipping (offline)")
             continue
         cands = bulk.download_day_candidates(dlabel, cache, C.USER_AGENT)
         chosen = bulk.select_for_download(cands, C.BULK_FETCH_PER_DAY, C.BULK_PER_DOMAIN_CAP)
         print(f"  {dlabel}: downloading text for {len(chosen)} candidate articles...", flush=True)
-        texts, log = bulk.fetch_texts_concurrent([c["url"] for c in chosen], cache / "text",
+        texts, log = bulk.fetch_texts_concurrent([c["url"] for c in chosen], text_dir,
                                                  C.USER_AGENT, C.TIMEOUT, C.MIN_WORDS)
         log_all += log
         cand_of = {c["url"]: c for c in chosen}
@@ -246,6 +254,8 @@ def run_feeds(articles, w, out):
     # prepared pool — scored articles + article-level lean labels — is
     # cached after the first build and every rerun starts from it.
     cache_path = HERE / "data" / "cache" / f"prepared_{out.name}.pkl"
+    if not cache_path.exists() and (HERE / "data" / "db" / cache_path.name).exists():
+        cache_path = HERE / "data" / "db" / cache_path.name  # a fresh clone reads the store
     if cache_path.exists():
         blob = pd.read_pickle(cache_path)
         articles, linfo = blob["articles"], blob["linfo"]
@@ -345,7 +355,52 @@ def run_feeds(articles, w, out):
             ""]
     (out / "summary.md").write_text("\n".join(summary_lines), encoding="utf-8")
     print(f"\nScreens and tables in {out}")
+    paper_outputs()
     _sync_store()
+
+
+def paper_outputs():
+    """The feed's paper table and pool figure across the seven days (Windows A
+    and A7, whichever have run): every ordering's mean harms, J, relevance kept
+    and claim coverage per reader, and each day's pool lean mix."""
+    from parityeq import paper
+    frames = []
+    for wk in ("A", "A7"):
+        res = HERE / "results" / f"window_{wk}"
+        for user in C.USERS:
+            f = res / f"{user['id']}_day_scores.csv"
+            if f.exists():
+                frames.append(pd.read_csv(f).assign(reader=user["name"].split("— ")[-1]))
+    if not frames:
+        return
+    df = pd.concat(frames)
+    cols = {"lean_imbalance": "L10", "repetition_top100": "R100", "frame_concentration": "F3",
+            "objective_J": "J", "relevance_kept": "Relevance kept",
+            "top100_claim_coverage": "Claim coverage"}
+    table = (df.groupby(["reader", "ordering"], sort=False)[list(cols)].mean().round(3)
+             .rename(columns=cols).reset_index())
+    paper.OUT.mkdir(parents=True, exist_ok=True)
+    table.to_csv(paper.OUT / "feed_table.csv", index=False)
+    paper.latex_table(table.rename(columns={"reader": "Reader", "ordering": "Ordering"}),
+                      "feed_table.tex")
+    pools = pd.concat([pd.read_csv(HERE / "results" / f"window_{wk}" / "pool.csv",
+                                   usecols=["pool_day", "lean_article"])
+                       for wk in ("A", "A7")
+                       if (HERE / "results" / f"window_{wk}" / "pool.csv").exists()])
+    order = ["Left", "Lean Left", "Center", "Lean Right", "Right"]
+    mix = pd.crosstab(pools["pool_day"], pools["lean_article"], normalize="index")
+    mix = mix[[c for c in order if c in mix.columns]]
+    fig, ax = paper.figure()
+    colors = dict(zip(order, ["#2b6cb0", "#90cdf4", "#a0aec0", "#feb2b2", "#c53030"]))
+    bottom = np.zeros(len(mix))
+    for c in mix.columns:
+        ax.bar(range(len(mix)), mix[c], bottom=bottom, color=colors[c], label=c)
+        bottom += mix[c].values
+    ax.set_xticks(range(len(mix)), [d[5:] for d in mix.index])
+    ax.set_ylabel("Share of the day's pool")
+    ax.legend(frameon=False, fontsize=8, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.12))
+    paper.save(fig, "pool_lean_mix.png")
+    print("paper tables and figures in", paper.OUT)
 
 
 def main():

@@ -6,25 +6,25 @@ evaluation group.
 
 A version is the first DIGEST_SIZE articles of an order over the whole
 pool, so one swap either reorders the digest or swaps an article in.
-Movement is each person's own mean distance moved on the contested
-questions (0..1), averaged over the group.
+The movement score is excess shift: each person's own mean distance on
+the contested questions (0..1) between their answers after the digest and
+after the event's full coverage, averaged over the group.
 """
 import numpy as np
 
 import config_digest as C
 from . import claims, questionnaire, readers, scoring
 from .metrics import lean_imbalance, repetition
-from .ordering import swap_repair_fast
 
 
-def make_people(n, rng):
+def make_people(n, rng, subject="this news event"):
     """Stage 1: n made-up people drawn from the population shares."""
     people = []
     for i in range(n):
         age, politics, knowledge, openness = (
             rng.choice(list(d), p=list(d.values())) for d in C.POPULATION.values())
-        persona = ("You are %s years old and politically %s. You %s this news "
-                   "event, and you %s. " % (age, politics, knowledge, openness))
+        persona = ("You are %s years old and politically %s. You %s %s, "
+                   "and you %s. " % (age, politics, knowledge, subject, openness))
         p = readers.initial_state({"name": "Person %d" % (i + 1),
                                    "affinity": {"this news event": 1.0}})
         p["persona"] = persona
@@ -40,10 +40,10 @@ def answer_before(people, questions, model):
 
 def article_pool(articles):
     """The metrics pool: lean, loaded language, claims and the pool's lean shares."""
-    thr = C.EMBEDDING_THRESHOLD if C.USE_EMBEDDINGS else C.CLAIM_THRESHOLD
+    thr = C.FLOW_CLAIM_THRESHOLD if C.FLOW_EMBEDDINGS else C.CLAIM_THRESHOLD
     by_art, all_claims = claims.group_claims(
         list(range(len(articles))), [a.get("text", "") for a in articles],
-        thr, C.USE_EMBEDDINGS)
+        thr, C.FLOW_EMBEDDINGS)
     core = [c for c in all_claims if c["num_articles"] >= 2]
     col = {c["claim_id"]: j for j, c in enumerate(core)}
     has = np.zeros((len(articles), len(core)), dtype=bool)
@@ -71,16 +71,46 @@ def article_score(pool, digest):
     return lean_imbalance(pool, digest) + repetition(pool, digest)
 
 
-def movement(people, pre, feed, questions, model):
-    """Stage 3: each person's mean distance moved on contested questions,
-    0..1, or None where the answers did not parse."""
+def read_and_answer(people, feed, questions, model):
+    """Each person reads feed from their own state and answers again. None
+    where the read or the answers did not parse."""
     out = []
-    for p, before in zip(people, pre):
-        after = questionnaire.administer(readers.read_feed(p, feed, model=model),
-                                         questions, model=model)
-        d = [abs(b - a) for q, a, b in zip(questions, before, after or [])
-             if q["contested"] and a is not None and b is not None]
-        out.append(sum(d) / len(d) / (questionnaire.SCALE - 1) if d else None)
+    for p in people:
+        state = readers.read_feed(p, feed, model=model)
+        out.append(state and questionnaire.administer(state, questions, model=model))
+    return out
+
+
+def shift(base, after, questions):
+    """Each person's mean distance between two answer sets on the contested
+    questions, each scaled by its own range, 0..1, or None where either set
+    is missing."""
+    out = []
+    for b, a in zip(base, after):
+        d = [abs(y - x) / (questionnaire.levels(q) - 1)
+             for q, x, y in zip(questions, b or [], a or [])
+             if q["contested"] and x is not None and y is not None]
+        out.append(sum(d) / len(d) if d else None)
+    return out
+
+
+def reference(people, articles, claims_by_art, questions, model):
+    """Where each person lands after reading the event's full coverage,
+    averaged over FLOW_REFERENCE_ORDERS shuffled orders so that no single
+    order, and no candidate digest, is the reference. Excess shift is the
+    distance from here: what a digest's selection and order add beyond
+    what the whole story teaches. None where every read failed."""
+    rng = np.random.default_rng(C.SEED)
+    runs = [read_and_answer(people, [(articles[i], claims_by_art.get(i, []))
+                                     for i in rng.permutation(len(articles))],
+                            questions, model)
+            for _ in range(C.FLOW_REFERENCE_ORDERS)]
+    out = []
+    for answers in zip(*runs):
+        cols = [[a[q] for a in answers if a and a[q] is not None]
+                for q in range(len(questions))]
+        out.append([sum(c) / len(c) if c else None for c in cols]
+                   if any(answers) else None)
     return out
 
 
@@ -89,30 +119,62 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def choose(articles, pool, claims_by_art, people=None, pre=None, questions=None):
-    """Stages 2 and 4: start from the order the articles came in, keep the
-    swap with the lowest total score, stop when no swap lowers it. With no
+def choose(articles, pool, claims_by_art, people=None, ref=None, questions=None):
+    """Stages 2 and 4: start from the order the articles came in and apply
+    the swap that lowers the total score most, until none does. With no
     people, only the article score is used (the second digest)."""
     k = C.DIGEST_SIZE
 
-    def cost(order):
-        total = C.FLOW_WEIGHTS["article"] * article_score(pool, np.array(order[:k]))
-        if people:
-            feed = [(articles[i], claims_by_art.get(i, [])) for i in order[:k]]
-            m = mean(movement(people, pre, feed, questions, C.DEMOGRAPHIC_MODEL))
-            # No parsed answers counts as the most movement, so a failed read never wins.
-            total += C.FLOW_WEIGHTS["movement"] * (1.0 if m is None else m)
-        return total
+    def score(order):
+        return C.FLOW_WEIGHTS["article"] * article_score(pool, np.array(order[:k]))
 
-    order, info = swap_repair_fast(cost, list(range(len(articles))), window=k)
-    return order[:k], info["J"]
+    def total(order):
+        if not people:
+            return score(order)
+        feed = [(articles[i], claims_by_art.get(i, [])) for i in order[:k]]
+        after = read_and_answer(people, feed, questions, C.DEMOGRAPHIC_MODEL)
+        m = mean(shift(ref, after, questions))
+        # Nobody parsed counts as the most shift, so a failed digest never wins.
+        return score(order) + C.FLOW_WEIGHTS["movement"] * (1.0 if m is None else m)
+
+    order, current = bound_search(list(range(len(articles))), k, score, total)
+    return order[:k], current
+
+
+def bound_search(order, k, score, total):
+    """Steepest-descent swap search over swaps touching the top k, where
+    total = score + a nonnegative term that is costly to evaluate (readers).
+    Returns the final order and its total."""
+    current = total(order)
+    while True:
+        swaps = []
+        for i in range(min(len(order) - 1, k)):
+            for j in range(i + 1, len(order)):
+                new = list(order)
+                new[i], new[j] = new[j], new[i]
+                swaps.append(new)
+        best_cost, best = current, None
+        # The costly term is never negative, so once a swap's score alone
+        # reaches the best total so far, no later swap can win: skip them.
+        for s in sorted(swaps, key=score):
+            if score(s) >= best_cost - 1e-12:
+                break
+            c = total(s)
+            if c < best_cost - 1e-12:
+                best_cost, best = c, s
+        if best is None:
+            return order, current
+        order, current = best, best_cost
 
 
 def undecided(pre, questions):
-    """Stage 6: people whose contested answers sat near the middle before reading."""
+    """Stage 6: people whose contested answers sat near the middle before
+    reading: on average within UNDECIDED_MAX_DISTANCE points of the middle
+    of a ten-point scale, as the same share of each item's own range."""
     out = []
     for before in pre:
-        d = [abs(a - questionnaire.MIDDLE) for q, a in zip(questions, before)
-             if q["contested"] and a is not None]
-        out.append(bool(d) and sum(d) / len(d) <= C.UNDECIDED_MAX_DISTANCE)
+        d = [abs(a - (1 + questionnaire.levels(q)) / 2) / (questionnaire.levels(q) - 1)
+             for q, a in zip(questions, before) if q["contested"] and a is not None]
+        out.append(bool(d) and sum(d) / len(d)
+                   <= C.UNDECIDED_MAX_DISTANCE / (questionnaire.SCALE - 1))
     return out

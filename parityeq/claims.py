@@ -24,9 +24,8 @@ def find_claim_sentences(text, max_sentences=60):
 
 def similarity_matrix(sentences, use_embeddings):
     if use_embeddings:
-        from sentence_transformers import SentenceTransformer
-        model = SentenceTransformer("all-MiniLM-L6-v2")
-        vecs = model.encode(sentences, normalize_embeddings=True, show_progress_bar=False)
+        from . import llm
+        vecs = llm.embed(sentences)
         return vecs @ vecs.T
     from sklearn.feature_extraction.text import TfidfVectorizer
     X = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True).fit_transform(sentences)

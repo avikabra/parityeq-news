@@ -4,14 +4,16 @@ A minimum-bias news ranker with simulated readers in its objective.
 CPSC 4640 (Algorithms and their Societal Implications), Group 2: Avi Kabra,
 Snikitha Banda, Thomas Papavramidis.
 
-The project has two parts. The **daily feed** ranks each day's pool of 500
-GDELT articles for each reader to minimize lean imbalance, claim repetition,
-and frame concentration while protecting relevance. The **agent swarm flow**
-(`docs/flow-diagram.png`) picks a digest for one news event and adds a
-movement score: how far a demographic group of simulated readers moves on
-contested questions after reading. A held-out evaluation group, running on a
-different model, then compares the digest chosen with the movement score
-against the digest chosen on article content alone.
+The project has two parts, both over seven days of news (October 1 to 7,
+2026: Window A, then Window A7). The **daily feed** ranks each day's pool of
+500 GDELT articles for each reader to minimize lean imbalance, claim
+repetition, and frame concentration while protecting relevance. The **agent
+swarm flow** (`docs/flow-diagram.png`) runs once a day: it picks a digest from
+the day's stories and adds a movement score, how far a demographic group of
+simulated readers moves after reading. A held-out evaluation group, on a
+different model, reads the digest chosen with the movement score and the
+digest chosen on article content alone, in two copies, and everyone carries
+what they read into the next day.
 
 Tilt is measured on the political dimension only; the lean labels describe
 nothing beyond it.
@@ -23,17 +25,17 @@ nothing beyond it.
 | `config_digest.py` | All settings: windows, topics, readers, weights, floors, depths, swarm models and population shares |
 | `parityeq/` | The library (table below) |
 | `run_digest.py` | Daily feed: ingest, score, rank, and write results |
-| `event_view.py` | The feed objective applied within single-story clusters |
-| `rescore_sensitivity.py` | Re-scores the finished feeds under perturbed objective weights |
-| `make_questionnaire.py` | Writes the questionnaire for one event |
-| `run_flow.py` | Agent swarm flow for one event |
+| `event_view.py` | Story clustering (used by the flow) and the single-story view of the feed objective |
+| `rescore_sensitivity.py` | Re-scores a window's last-day feeds under perturbed objective weights |
+| `make_questionnaire.py` | Optional: writes every story questionnaire the flow will use, for review |
+| `run_flow.py` | The agent swarm flow, once a day for seven days |
 | `validate_panel.py`, `calibrate_panel.py` | Grade the lean sources (outlet labels, text classifier, language-model panel) |
 | `build_db.py` | Syncs the working cache into `data/db/` and rebuilds the SQLite index |
 | `build_site.py` | Rebuilds the dashboard at `site/index.html` |
 | `data/db/` | The dataset store: every GDELT candidate and every fetched article, per window |
 | `data/cache_llm/` | Cached language-model responses, keyed by prompt |
-| `results/` | Feed, event-view, and validation outputs per window |
-| `docs/` | Design spec, flow diagram, literature review, questionnaire |
+| `results/` | Feed outputs per window, flow outputs (`results/flow/`), and every paper table and figure (`results/paper/`) |
+| `docs/` | Design spec, flow diagram and its script, literature review, ANES anchor questions, questionnaires |
 | `report/` | The final report (LaTeX) and the midterm it builds on |
 
 | Module | Role |
@@ -47,34 +49,63 @@ nothing beyond it.
 | `ordering.py` | Baseline orderings and swap repair |
 | `digest.py` | Utility, pool preparation, and per-reader feeds |
 | `screen.py` | The before/after screen for the synthetic smoke test |
-| `pools.py` | Loads one event's articles with hybrid lean labels |
+| `pools.py` | Hybrid lean labels for flow articles |
 | `llm.py` | Local model calls through Ollama, cached on disk |
 | `evaluators.py` | The language-model panel that `calibrate_panel.py` grades |
 | `readers.py` | Simulated reader state and the reading step |
 | `questionnaire.py` | Questionnaire generation and answering |
 | `flow.py` | Simulated people, article and movement scores, digest search |
+| `irt.py` | The graded response model that places every reader on one scale (theta) |
+| `paper.py` | Writes LaTeX tables and figures to `results/paper/` |
 
-## Run it
+## Run everything
+
+Thomas's sequence, from a fresh clone:
 
 ```
+git fetch && git checkout thesis-restructure && git pull
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# daily feed
-python run_digest.py --synthetic                 # fake pool, smoke test
-python run_digest.py --window A --offline        # Window A from the stored data
-python event_view.py                             # single-story view
-python rescore_sensitivity.py                    # weight sensitivity
-python build_site.py                             # dashboard
+# models for the flow (Ollama must be running: ollama serve)
+ollama pull qwen3.5:4b          # demographic group
+ollama pull phi4-mini           # evaluation group
+ollama pull llama3.2:3b         # writes the story questionnaires
+ollama pull nomic-embed-text    # article and claim embeddings
 
-# agent swarm flow (needs Ollama with the models named in config_digest.py)
-python make_questionnaire.py --event-id E4 --window A --out docs/questionnaire_E4.json
-python run_flow.py --window A --event-id E4 --questionnaire docs/questionnaire_E4.json
+# 1. daily feed, seven days (no model calls; finished days are skipped)
+python run_digest.py --window A --offline
+python run_digest.py --window A7 --offline
+python rescore_sensitivity.py --window A
+python rescore_sensitivity.py --window A7
+
+# 2. optional: write and review every story questionnaire first
+python make_questionnaire.py --days 7
+
+# 3. the flow, seven days
+python run_flow.py --days 7
 ```
 
-`run_flow.py` writes `results/flow/<window>_<event>.md` and a per-person CSV.
-Every model call is cached in `data/cache_llm/`, so a rerun with the same
-inputs makes no new calls.
+`run_digest.py` writes the feed table (`feed_table.csv`, `feed_table.tex`) and
+each day's pool lean mix (`pool_lean_mix.png`) to `results/paper/`.
+`run_flow.py` checks Ollama and the four models first, prints its call
+estimate, and writes `results/flow/` (digests, answers, movement, theta,
+summary.md) plus each day's two digests as LaTeX tables and four figures
+(theta drift by day, movement by day, distance from the midpoint before day 1,
+and each reader's drift under one digest against the other) to
+`results/paper/`.
+
+**Cost.** The flow makes about 12,000 fixed calls plus the digest searches.
+On the stored pools the stub's searches simulated about 770 digests a day
+at 30 calls each, so expect roughly 170,000 calls in all; at about 2 seconds a
+call on a laptop that is about four days. Every call is cached in
+`data/cache_llm/` (embeddings in `data/cache_llm/emb/`), so a stopped run
+resumes where it left off and a rerun with the same inputs makes no new calls.
+
+**Afterwards**, commit `results/` and `data/cache_llm/`. The cache is many
+small files (each well under GitHub's 100 MB file limit), but the whole
+folder can reach several hundred MB; if a push is rejected for size, zip
+`data/cache_llm/` and share it outside git.
 
 ## Data
 
@@ -90,9 +121,11 @@ GDELT, AllSides ratings, and open models run locally.
   classifier that labels the rest reaches 52% five-class accuracy, and the
   hybrid of the two reaches a weighted kappa of 0.19 on a 40-article
   reference set.
-- Claim matching uses TF-IDF and misses paraphrases. Loaded language and
-  frames come from word lists.
+- The daily feed matches claims with TF-IDF, which misses paraphrases; the
+  flow uses embeddings, whose thresholds are not yet calibrated. Loaded
+  language and frames come from word lists.
 - Simulated readers stand in for people only approximately. Their movement
   describes the model under a persona; a forecast of human response requires
   human data.
-- The swarm's population shares in `config_digest.py` are placeholders.
+- Age and politics shares follow the 2020 Census and Gallup 2025 (rescaled);
+  the knowledge and openness shares are assumptions.

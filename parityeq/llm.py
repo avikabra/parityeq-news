@@ -46,6 +46,8 @@ PANEL_MODELS = ["llama3.2:3b", "phi3:mini", "gemma2:2b"]
 READER_MODEL = "qwen2.5:3b"
 
 SEED = 4640
+NUM_CTX = 16384    # room for a full event feed plus the answer
+JSON_ATTEMPTS = 3  # tries, on successive seeds, before a response counts as failed
 
 
 def _cache_path(key):
@@ -106,8 +108,10 @@ def chat(model, prompt, system=None, temperature=0.0, max_tokens=512,
         "model": model,
         "messages": messages,
         "stream": False,
+        # Ollama silently drops the start of a prompt longer than its default
+        # context; a full event feed runs past it.
         "options": {"temperature": temperature, "seed": seed,
-                    "num_predict": max_tokens},
+                    "num_predict": max_tokens, "num_ctx": NUM_CTX},
     }
     if model in C.NO_THINK_MODELS:
         payload["think"] = False
@@ -136,16 +140,52 @@ def chat(model, prompt, system=None, temperature=0.0, max_tokens=512,
     return text
 
 
+def embed(texts, model=None):
+    """Embedding vectors (unit length, float32 rows) for texts, one Ollama
+    call per batch of uncached texts. Each vector is cached on disk by the
+    hash of (model, text), so an article is embedded once across every run."""
+    import numpy as np
+    model = model or C.EMBED_MODEL
+    paths = []
+    for t in texts:
+        k = hashlib.sha256((model + "\x00" + t).encode("utf-8")).hexdigest()
+        paths.append(os.path.join(CACHE_DIR, "emb", k[:2], k + ".npy"))
+    todo = [i for i, p in enumerate(paths) if not os.path.exists(p)]
+    if todo:
+        ensure_server()
+    for start in range(0, len(todo), 64):
+        batch = todo[start:start + 64]
+        body = json.dumps({"model": model, "input": [texts[i] for i in batch]}).encode("utf-8")
+        req = urllib.request.Request(OLLAMA_HOST + "/api/embed", data=body,
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            vecs = json.loads(r.read().decode("utf-8"))["embeddings"]
+        for i, v in zip(batch, vecs):
+            os.makedirs(os.path.dirname(paths[i]), exist_ok=True)
+            np.save(paths[i], np.asarray(v, dtype=np.float16))
+    X = np.array([np.load(p).astype(np.float32) for p in paths]).reshape(len(texts), -1)
+    return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
+
+
 def chat_json(model, prompt, system=None, temperature=0.0, max_tokens=512,
               seed=SEED, log=print):
-    """Chat completion parsed as JSON. Returns None if parsing fails.
+    """Chat completion parsed as JSON. Returns None if no attempt parses.
 
     Small models wrap JSON in prose or code fences often enough that the
     parser has to be forgiving: strip fences, then take the outermost
-    {...} span.
+    {...} span. A response that still fails is retried with the next
+    seeds, so one bad sample does not count as a failed answer.
     """
-    text = chat(model, prompt, system=system, temperature=temperature,
-                max_tokens=max_tokens, seed=seed, log=log)
+    for attempt in range(JSON_ATTEMPTS):
+        got = _parse_json(chat(model, prompt, system=system,
+                               temperature=temperature, max_tokens=max_tokens,
+                               seed=seed + attempt, log=log))
+        if got is not None:
+            return got
+    return None
+
+
+def _parse_json(text):
     t = text.strip()
     if t.startswith("```"):
         t = t.strip("`")

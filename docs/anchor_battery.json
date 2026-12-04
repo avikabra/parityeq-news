@@ -1,0 +1,114 @@
+[
+  {
+    "id": "V241177",
+    "question": "We hear a lot of talk these days about liberals and conservatives. Here is a seven-point scale on which the political views that people might hold are arranged from extremely liberal to extremely conservative. Where would you place yourself on this scale, or haven’t you thought much about this?",
+    "options": [
+      "Extremely liberal",
+      "Liberal",
+      "Slightly liberal",
+      "Moderate; middle of the road",
+      "Slightly conservative",
+      "Conservative",
+      "Extremely conservative"
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 83; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), pp. 70-71 (LIBCPRE_LCINT, LIBCPRE_LCSELF)"
+  },
+  {
+    "id": "V241239",
+    "question": "Some people think the government should provide fewer services even in areas such as health and education in order to reduce spending. Suppose these people are at one end of a scale, at point 1. Other people feel it is important for the government to provide many more services even if it means an increase in spending. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5 or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",
+    "options": [
+      "Government should provide many fewer services",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "Government should provide many more services"
+    ],
+    "conservative_high": false,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 108; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), pp. 98-99 (SPSRVPR_SSINTRO, SPSRVPR_SSSELF)"
+  },
+  {
+    "id": "V241252",
+    "question": "Some people feel the government in Washington should see to it that every person has a job and a good standard of living. Suppose these people are at one end of a scale, at point 1. Others think the government should just let each person get ahead on their own. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5, or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",
+    "options": [
+      "Government should see to jobs and standard of living",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "Government should let each person get ahead on own"
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 113; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), pp. 107-108 (GUARPR_GUARINT, GUARPR_GUARSELF)"
+  },
+  {
+    "id": "V241242",
+    "question": "Some people believe that we should spend much less money for defense. Suppose these people are at one end of a scale, at point 1. Others feel that defense spending should be greatly increased. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5 or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",
+    "options": [
+      "Greatly decrease defense spending",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "Greatly increase defense spending"
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 110; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), p. 101 (DEFSPPR_DEFSPINT, DEFSPPR_DEFSPSELF)"
+  },
+  {
+    "id": "V242227",
+    "question": "Do you think the number of immigrants from foreign countries who are permitted to come to the United States to live should be increased a lot, increased a little, left the same as it is now, decreased a little, or decreased a lot?",
+    "options": [
+      "Increased a lot",
+      "Increased a little",
+      "Left the same as it is now",
+      "Decreased a little",
+      "Decreased a lot"
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 436; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), p. 336 (IMMIGPO_IMMLEVEL, post-election wave)"
+  },
+  {
+    "id": "V241335",
+    "question": "In general, how much trust and confidence do you have in the news media when it comes to reporting the news fully, accurately, and fairly?",
+    "options": [
+      "None",
+      "A little",
+      "A moderate amount",
+      "A lot",
+      "A great deal"
+    ],
+    "conservative_high": false,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 144; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), p. 138 (DEMNORMS_MEDIATRUST)"
+  },
+  {
+    "id": "V241248",
+    "question": "Some people feel abortion should always be permitted without restrictions. Suppose these people are at one end of a scale, at point 1. Others feel that abortion should never be permitted. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5, or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",
+    "options": [
+      "Abortion should always be permitted without restrictions",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "Abortion should never be permitted"
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 112; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), pp. 105-106 (ABRTPRE_ABRTINTRO, ABRTPRE_ABRTSELF)"
+  },
+  {
+    "id": "V241382",
+    "question": "Which comes closest to your view?",
+    "options": [
+      "Gay and lesbian couples should be allowed to legally marry.",
+      "Gay and lesbian couples should be allowed to form civil unions but not legally marry.",
+      "There should be no legal recognition of gay or lesbian couples’ relationship."
+    ],
+    "conservative_high": true,
+    "source": "ANES 2024 Time Series Study Full Release, User Guide and Codebook (August 8, 2025 version), https://electionstudies.org/wp-content/uploads/2025/08/anes_timeseries_2024_userguidecodebook_20250808.pdf, codebook p. 160; ANES 2024 Time Series Study Pre-Election and Post-Election Survey Questionnaires (August 8, 2025), pp. 149-150 (GAYRT_GAYMARR)"
+  }
+]
