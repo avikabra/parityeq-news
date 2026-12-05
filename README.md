@@ -111,7 +111,7 @@ small files (each well under GitHub's 100 MB file limit), but the whole
 folder can reach several hundred MB; if a push is rejected for size, zip
 `data/cache_llm/` and share it outside git.
 
-**5. Fill in the paper yourself.** Once both runs finish, replace the 4
+**5. Fill in the paper yourself.** Once both runs finish, replace the 6
 results placeholders in `report/final.tex` with prose written from the run's
 own files. The figures and digest tables fill in on their own once the files exist.
 
@@ -119,7 +119,9 @@ own files. The figures and digest tables fill in on their own once the files exi
 |---|---|---|
 | 4.1 Event ranking | Whether the flydubai movement and content digests hold different articles or only a different order; their article scores; $\Delta m_p$ for all held-out readers and for the undecided, with the number of readers in each | `results/flow/event_E4/summary.md` |
 | 4.2 Daily digest ranking | Each day's stories and pool size; whether the 2 digests differ in articles or only order, with article scores; $\Delta m_p$ for all held-out readers and the undecided, with counts; signed and absolute $\theta$ drift of each copy | `results/flow/summary.md` |
-| 5 Conclusion, end of paragraph 2 | 2 or 3 sentences on what the swarm changed at the event level and over the 7 days, for all held-out readers and for the undecided | the 2 results above |
+| 5 Conclusion, Slot A (paragraph 1) | Whether the approach is effective, as a takeaway, not a restatement of numbers | the 2 results above |
+| 5 Conclusion, Slot B (paragraph 2) | The phenomenon on the readers' side: whether selection and order move readers past the full coverage, whether that builds over the 7 days, and whether it concentrates among the undecided | the 2 results above |
+| 5 Conclusion, Slot C (paragraph 3) | What Slots A and B imply for using a simulated population as a screen before deployment | the 2 results above |
 | Abstract, last sentence | 1 sentence with the same finding | the 2 results above |
 
 Write to the paper's rules: numerals for every number (never at the start of
