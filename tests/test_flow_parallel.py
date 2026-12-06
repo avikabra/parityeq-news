@@ -2,6 +2,7 @@
 import itertools
 import random
 import tempfile
+import threading
 import unittest
 from concurrent.futures import Future
 from pathlib import Path
@@ -13,6 +14,19 @@ from parityeq import flow, parallel, questionnaire
 
 
 class ParallelFlowTests(unittest.TestCase):
+    def test_an_available_swap_worker_can_start_the_next_pair(self):
+        later_started = threading.Event()
+
+        def score(candidate):
+            if candidate == 0:
+                self.assertTrue(later_started.wait(timeout=3))
+            if candidate == 2:
+                later_started.set()
+            return candidate
+
+        with parallel.workers(1, 2):
+            self.assertEqual(list(parallel.map_swaps(score, range(5))), list(range(5)))
+
     def test_format_audit_records_missing_and_different_answers(self):
         def ready(value):
             future = Future()

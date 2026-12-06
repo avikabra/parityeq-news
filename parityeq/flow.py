@@ -214,19 +214,18 @@ def bound_search(order, k, score, total, bounded=None, swaps_per_pass=0, max_pas
             ranked = ranked[:swaps_per_pass]
         if bounded:
             print(f"Search pass {passes}: up to {len(ranked)} swaps.", flush=True)
-        for start in range(0, len(ranked), parallel.swap_batch):
-            batch = [s for lower, s in ranked[start:start + parallel.swap_batch]
-                     if lower < best_cost - 1e-12]
-            if not batch:
-                break
-            # Only earlier swaps committed in stable order can tighten this
-            # bound. Later scorers may then stop between reader batches.
-            evaluate = (lambda s: bounded(s, lambda: best_cost)) if bounded else total
-            costs = parallel.swap_pool.map(evaluate, batch) if parallel.swap_pool else map(evaluate, batch)
-            # Commit in the original stable order even if workers finish out of order.
-            for s, c in zip(batch, costs):
-                if c < best_cost - 1e-12:
-                    best_cost, best = c, s
+        candidates = [pair for pair in ranked if pair[0] < current - 1e-12]
+
+        def evaluate(candidate):
+            lower, swap = candidate
+            if lower >= best_cost - 1e-12:
+                return float("inf")
+            return bounded(swap, lambda: best_cost) if bounded else total(swap)
+
+        # Only earlier swaps committed in stable order can tighten this bound.
+        for (_, swap), cost in zip(candidates, parallel.map_swaps(evaluate, candidates)):
+            if cost < best_cost - 1e-12:
+                best_cost, best = cost, swap
         if best is None:
             return order, current
         order, current = best, best_cost
