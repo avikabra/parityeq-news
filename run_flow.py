@@ -33,10 +33,12 @@ import csv
 import glob
 import json
 import re
+import threading
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -214,11 +216,15 @@ def make_people(n, rng):
     return people
 
 
-def reference(people, start, arts, cba, qs, n_anchor, model, workers=0, valid_orders=None):
+def reference(people, start, arts, cba, qs, n_anchor, model, workers=0, valid_orders=None,
+              label=None, answer=None):
     """Each person's reference answers: their own answers before day 1 on the
     fixed questions, and where the full coverage (the day's whole pool) leaves
     them on the day's story questions."""
-    full = flow.reference(people, arts, cba, qs, model, workers, valid_orders)
+    full = flow.reference(people, arts, cba, qs, model, workers, valid_orders, answer)
+    if label and valid_orders is not None:
+        print(f"{label}: {sum(n > 0 for n in valid_orders)}/{len(people)} usable references "
+              f"from {sum(valid_orders)} valid shuffled questionnaires.", flush=True)
     return [s + f[n_anchor:] if f else None for s, f in zip(start, full)]
 
 
@@ -232,9 +238,13 @@ def main():
     ap.add_argument("--swaps-per-pass", type=int, default=0, help="movement search: shortlist by article score (0 = all)")
     ap.add_argument("--search-passes", type=int, default=0, help="movement search: maximum passes (0 = convergence)")
     ap.add_argument("--pipeline-days", action="store_true",
-                    help="select later digests while held-out readers are scored in date order")
+                    help="start later readings while earlier held-out measurements are scored")
     ap.add_argument("--reference-workers", type=int, default=0,
                     help="overlap held-out full-coverage readings and their questionnaires")
+    ap.add_argument("--structured-held-out", action="store_true",
+                    help="require the existing answer-list schema on every post-reading held-out questionnaire")
+    ap.add_argument("--format-audit-readers", type=int, default=0,
+                    help="also run the original questionnaire policy for a fixed validation subset")
     ap.add_argument("--steering-readers", type=int, default=C.DEMOGRAPHIC_SIZE)
     ap.add_argument("--held-out-readers", type=int, default=C.EVALUATION_SIZE)
     args = ap.parse_args()
@@ -244,12 +254,18 @@ def main():
         ap.error("requested sample exceeds the configured cohort")
     if min(args.reader_batch, args.swaps_per_pass, args.search_passes, args.reference_workers) < 0:
         ap.error("reader batch and search caps must be nonnegative")
+    if not 0 <= args.format_audit_readers <= args.held_out_readers:
+        ap.error("format audit size must fit in the held-out cohort")
+    if args.format_audit_readers and not args.structured_held_out:
+        ap.error("format validation requires --structured-held-out")
     with parallel.workers(args.workers, args.swap_batch, args.reader_batch):
-        with ThreadPoolExecutor(max_workers=1) as reference_pool:
-            run(args, reference_pool)
+        with ThreadPoolExecutor(max_workers=1) as reference_pool, \
+                ThreadPoolExecutor(max_workers=1) as digest_questionnaires, \
+                ThreadPoolExecutor(max_workers=max(1, 3*args.format_audit_readers)) as audit_pool:
+            run(args, reference_pool, digest_questionnaires, audit_pool)
 
 
-def run(args, reference_pool):
+def run(args, reference_pool, digest_questionnaires, audit_pool):
     global OUT, PREFIX
     if args.event:
         args.days, OUT, PREFIX = 1, OUT / ("event_" + args.event), "event_" + args.event
@@ -284,11 +300,35 @@ def run(args, reference_pool):
     answers = [(c, i, 0, q["id"], a) for c in copies for i, ans in enumerate(eval_start)
                for q, a in zip(A, ans) if a is not None]
     digests, moves, events, comparisons, ref_counts = [], [], [], [], []
+    names = [p["name"] for p in evals]
+    audit_names = set(np.random.default_rng(C.SEED + 2).permutation(names)[:args.format_audit_readers])
+    audits = []
+    audit_lock = threading.Lock()
+
+    def held_out_answer(state, questions, model, source, day):
+        if not args.structured_held_out:
+            return questionnaire.administer(state, questions, model=model)
+        fixed = questionnaire.administer(state, questions, model=model, structured_only=True)
+        if state["name"] in audit_names:
+            original = audit_pool.submit(questionnaire.administer, state, questions, model)
+            with audit_lock:
+                audits.append((day, source, state["name"], fixed, original))
+        return fixed
+
     pending = []
 
+    def measure_digest(states, questions, answer, day_number, copy):
+        rows = parallel.map_readers(lambda s: s and answer(s, questions, model=C.EVALUATION_MODEL), states)
+        print(f"Day {day_number} {copy} digest: {sum(a is not None for a in rows)}/{len(states)} "
+              "held-out questionnaires usable.", flush=True)
+        return rows
+
     def collect(job):
-        d, day, name, qs, after, result, counts = job
+        d, day, name, qs, measurements, result, counts = job
+        after = measurements.result()
         ref = result.result()
+        answers.extend((name, i, d, q["id"], a) for i, ans in enumerate(after) if ans
+                       for q, a in zip(qs, ans) if a is not None)
         ref_counts.append((day, name, counts))
         moves.extend((name, i, d, m, u) for i, (m, u) in
                      enumerate(zip(flow.shift(ref, after, qs), und)))
@@ -309,6 +349,8 @@ def run(args, reference_pool):
         done = {}  # both copies reading the same digest from the same states: one set of calls
         full_by_state = {}
         counts_by_state = {}
+        reference_answer = partial(held_out_answer, source="full coverage", day=day)
+        digest_answer = partial(held_out_answer, source="digest", day=day)
         for name, digest in (("first", first), ("second", second)):
             digests += [(d, day, name, pos, arts[i]["title"], urlparse(arts[i]["url"]).netloc,
                          arts[i]["url"], arts[i].get("lean_article"))
@@ -322,28 +364,55 @@ def run(args, reference_pool):
                     counts_by_state[start_key] = []
                     full_by_state[start_key] = reference_pool.submit(
                         reference, cur, eval_start, arts, cba, qs, len(A), C.EVALUATION_MODEL,
-                        args.reference_workers, counts_by_state[start_key])
+                        args.reference_workers, counts_by_state[start_key], f"Day {d} {name} copy",
+                        reference_answer)
                     if not args.reference_workers:
                         full_by_state[start_key].result()
                 new = parallel.map_readers(lambda p: readers.read_feed(p, feed, model=C.EVALUATION_MODEL), cur)
-                after = parallel.map_readers(lambda s: s and questionnaire.administer(
-                    s, qs, model=C.EVALUATION_MODEL), new)
-                done[sig] = (new, after)
-            new, after = done[sig]
+                print(f"Day {d} {name} digest: {sum(s is not None for s in new)}/{len(cur)} "
+                      "held-out reading states ready.", flush=True)
+                measurements = digest_questionnaires.submit(measure_digest, new, qs, digest_answer, d, name)
+                if not args.pipeline_days:
+                    measurements.result()
+                done[sig] = (new, measurements)
+            new, measurements = done[sig]
             copies[name] = [s or p for s, p in zip(new, cur)]
             # Only the selected digest changes tomorrow's state. Its independent
             # full-coverage reference is needed when measuring movement.
-            pending.append((d, day, name, qs, after, full_by_state[start_key],
+            pending.append((d, day, name, qs, measurements, full_by_state[start_key],
                             counts_by_state[start_key]))
-            answers += [(name, i, d, q["id"], a) for i, ans in enumerate(after) if ans
-                        for q, a in zip(qs, ans) if a is not None]
         print(f"Day {d}: both held-out copies read their digests.", flush=True)
-        while pending and pending[0][5].done():
+        while pending and pending[0][4].done() and pending[0][5].done():
             collect(pending.pop(0))
     for job in pending:
         collect(job)
     write(answers, digests, moves, events, A, sum(und), comparisons, (G, H, len(demo), len(evals)),
-          (args.swaps_per_pass, args.search_passes), ref_counts)
+          (args.swaps_per_pass, args.search_passes), ref_counts, args.structured_held_out)
+    if args.format_audit_readers:
+        write_format_audit(audits, audit_names)
+
+
+def write_format_audit(audits, names):
+    """Compare same-state measurements; the validation answers never steer or replace results."""
+    rows = []
+    for date, source, person, fixed, future in audits:
+        original = future.result()
+        both = fixed is not None and original is not None
+        paired = [(a, b) for a, b in zip(fixed or [], original or []) if a is not None and b is not None]
+        rows.append((date, source, person, 1, fixed is not None, original is not None, both,
+                     bool(both and fixed == original), len(paired), sum(a != b for a, b in paired)))
+    columns = ["date", "source", "person", "administrations", "fixed_valid", "original_valid", "both_valid",
+               "identical_vectors", "paired_items", "different_items"]
+    data = pd.DataFrame(rows, columns=columns)
+    counts = data.groupby(["date", "source", "person"], as_index=False).sum()
+    counts.to_csv(OUT / "format_validation.csv", index=False)
+    with (OUT / "summary.md").open("a", encoding="utf-8") as f:
+        f.write("\nOriginal-format measurement check for fixed simulated readers " +
+                ", ".join(sorted(names)) + ". Of %d questionnaire administrations, %d yielded "
+                "usable vectors under both policies, and %d of those vectors were identical. "
+                "%d of %d paired numeric item answers differed.\n" %
+                (len(data), data.both_valid.sum(), data.identical_vectors.sum(),
+                 data.different_items.sum(), data.paired_items.sum()))
 
 
 def ranked_days(days, demo, demo_start, anchors, args):
@@ -387,7 +456,7 @@ def prefetch_rankings(ranked, n_days, enabled):
 
 
 def write(answers, digests, moves, events, A, n_und, comparisons, sample, search_limits=(0, 0),
-          ref_counts=()):
+          ref_counts=(), structured_held_out=False):
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rows, header in (
             ("answers", answers, ["copy", "person", "day", "item", "answer"]),
@@ -438,6 +507,10 @@ def write(answers, digests, moves, events, A, n_und, comparisons, sample, search
              "| --- | --- | --- | --- | --- | --- |"]
     lines += ["| %d | %s | %s | %d | %s | %d |" % (d, day, tp, n, t.replace("|", "/"), pool)
               for d, day, tp, n, t, pool, _ in events]
+    if structured_held_out:
+        lines += ["", "Post-reading held-out questionnaires required a reasoning string and exactly "
+                  "one numeric answer per item from the first call, for both digests and full coverage. "
+                  "Baseline and steering questionnaires used the original plain-then-structured policy."]
     if any(search_limits):
         swaps, passes = search_limits
         lines += ["", f"The movement search considered up to {swaps or 'all'} swaps per pass "

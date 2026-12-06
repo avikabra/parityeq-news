@@ -94,13 +94,15 @@ def shift(base, after, questions):
     return out
 
 
-def reference(people, articles, claims_by_art, questions, model, workers=0, valid_orders=None):
+def reference(people, articles, claims_by_art, questions, model, workers=0, valid_orders=None,
+              answer=None):
     """Where each person lands after reading the event's full coverage,
     averaged over FLOW_REFERENCE_ORDERS shuffled orders so that no single
     order, and no candidate digest, is the reference. Excess shift is the
     distance from here: what a digest's selection and order add beyond
     what the whole story teaches. None where every read failed."""
     rng = np.random.default_rng(C.SEED)
+    answer = answer or questionnaire.administer
     feeds = [[(articles[i], claims_by_art.get(i, [])) for i in rng.permutation(len(articles))]
              for _ in range(C.FLOW_REFERENCE_ORDERS)]
     if workers:
@@ -109,7 +111,7 @@ def reference(people, articles, claims_by_art, questions, model, workers=0, vali
         def read_then_answer(job):
             feed, p = job
             state = readers.read_feed(p, feed, model=model)
-            return state and questionnaire.administer(state, questions, model=model)
+            return state and answer(state, questions, model=model)
         with ThreadPoolExecutor(max_workers=workers) as readers_pool:
             ordered = list(readers_pool.map(read_then_answer, ((f, p) for f in feeds for p in people)))
         runs = [ordered[i*len(people):(i+1)*len(people)] for i in range(len(feeds))]
@@ -118,7 +120,7 @@ def reference(people, articles, claims_by_art, questions, model, workers=0, vali
         for feed in feeds:
             states = parallel.map_readers(lambda p: readers.read_feed(p, feed, model=model), people)
             runs.append(parallel.map_readers(
-                lambda s: s and questionnaire.administer(s, questions, model=model), states))
+                lambda s: s and answer(s, questions, model=model), states))
     out = []
     for answers in zip(*runs):
         if valid_orders is not None:

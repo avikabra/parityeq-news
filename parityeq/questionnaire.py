@@ -105,7 +105,7 @@ def levels(q):
     return len(q["options"]) if q.get("options") else SCALE
 
 
-def administer(state, questions, model=None, log=print):
+def administer(state, questions, model=None, log=print, structured_only=False):
     """The reader answers every question 1..levels(q) from its current
     state; a question with listed options shows them verbatim. One call:
     reasoning first, then the numbers (Avi 2026-11-13: reasoning before
@@ -135,11 +135,12 @@ def administer(state, questions, model=None, log=print):
         "\n\nReturn JSON: {\"reasoning\": \"...\", \"answers\": "
         "[one number per question, in order]}")
     # Room for a sentence of reasoning per question on the daily battery.
-    got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM,
-                        max_tokens=4096, log=log)
-    answers = _aligned_answers(got, questions)
-    if answers is not None:
-        return answers
+    if not structured_only:
+        got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM,
+                            max_tokens=4096, log=log)
+        answers = _aligned_answers(got, questions)
+        if answers is not None:
+            return answers
     # Retry the same questionnaire with its response shape enforced. Extra or
     # missing entries cannot be aligned safely and must never be guessed.
     n = len(questions)

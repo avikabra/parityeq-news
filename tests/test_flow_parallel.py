@@ -1,13 +1,51 @@
 """Regression checks for deterministic ranking and reader/reference pairing."""
 import itertools
 import random
+import tempfile
 import unittest
+from concurrent.futures import Future
+from pathlib import Path
 from unittest.mock import patch
 
-from parityeq import flow, parallel
+import pandas as pd
+import run_flow
+from parityeq import flow, parallel, questionnaire
 
 
 class ParallelFlowTests(unittest.TestCase):
+    def test_format_audit_records_missing_and_different_answers(self):
+        def ready(value):
+            future = Future()
+            future.set_result(value)
+            return future
+
+        observations = [("date1", "digest", "reader", [2, 3], ready([2, 3])),
+                        ("date1", "digest", "reader", [1, 2], ready([3, 2])),
+                        ("date1", "full coverage", "reader", [2, 1], ready(None))]
+        with tempfile.TemporaryDirectory() as temp, patch.object(run_flow, "OUT", Path(temp)):
+            run_flow.write_format_audit(observations, ["reader"])
+            table = pd.read_csv(Path(temp) / "format_validation.csv").set_index("source")
+        self.assertEqual(table.loc["digest", "identical_vectors"], 1)
+        self.assertEqual(table.loc["digest", "different_items"], 1)
+        self.assertEqual(table.loc["digest", "paired_items"], 4)
+        self.assertEqual(table.loc["full coverage", "administrations"], 1)
+        self.assertEqual(table.loc["full coverage", "both_valid"], 0)
+
+    def test_direct_schema_uses_the_exact_existing_fallback_request(self):
+        state = {"name": "Reader", "affinity": {}, "beliefs": {}}
+        questions = [{"question": "Scale item?", "contested": True}]
+        calls = []
+        def response(model, prompt, **kwargs):
+            calls.append((model, prompt, kwargs))
+            return {"answers": [4], "reasoning": "Some evidence."} if kwargs.get("response_schema") else {"answers": []}
+        with patch.object(questionnaire.llm, "chat_json", response):
+            ordinary = questionnaire.administer(state, questions, model="test")
+            direct = questionnaire.administer(state, questions, model="test", structured_only=True)
+        self.assertEqual(ordinary, direct)
+        self.assertEqual(ordinary, [4])
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[1], calls[2])
+
     def test_exact_pruning_preserves_steepest_swap_with_ties_and_missing_readers(self):
         orders = list(itertools.permutations(range(5), 3))
         people = list(range(6))

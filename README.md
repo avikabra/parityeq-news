@@ -126,6 +126,11 @@ their questionnaires. The digest read alone updates each reader's state for
 the following day. References are computed from the saved state before that
 digest and joined back to the same reader, copy and date. The summary includes
 the number of usable shuffled readings and a check limited to paired dates.
+`--structured-held-out` uses the existing fixed-length answer format on the
+first attempt for post-reading held-out questionnaires. The baseline and
+steering questionnaires use the original retry sequence. Add
+`--format-audit-readers N` to compare both formats on the same states from a
+fixed, seeded subset. The summary and `format_validation.csv` report agreement.
 `PARITYEQ_SHORT_HOSTS` can restrict short calls to a comma-separated worker
 list. Optional JSON objects `PARITYEQ_MODEL_HOSTS` (model name to worker URLs)
 and `PARITYEQ_HOST_SLOTS` (worker URL to relative capacity) control routing.
