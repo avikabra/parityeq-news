@@ -473,7 +473,7 @@ Beyond these stand-ins, the method encodes choices that theory does not settle. 
 Because human participants can answer the same questionnaires after reading the same digests in the same order, the decisive next step uses people; their movement would show how well the simulated readers predict a person's. Because at our weight the movement digests gave up article score on every date they differed from the content digests (Table~\ref{tab:dailycomparison}), varying that weight would then trace how much article quality each change in held-out movement costs.
 
 \section{AI use disclosure}
-\placeholder{The group's statement of how AI tools were used in the project and the report.}
+We wrote the scaffolding for all of the project's code ourselves, including the module structure, the data pipeline, the objectives, and the experiment flow; AI coding assistants then filled in the implementation within that scaffolding. They also summarized documentation on running language models locally. Language models are part of the method itself: the simulated readers, the story questions, and the article embeddings all come from the models our method describes. Finally, we used AI tools to check the grammar and formatting of our deliverables and to refine the LaTeX layout of this report.
 
 \begin{thebibliography}{99}
 \bibitem{ani2026iaf} ANI. ``Exceptionally brave, showed great physical and mental resolve'': IAF chief on Capt Smit Machchhar. ANI News, October 3, 2026. \url{https://aninews.in/news/national/general-news/8220exceptionally-brave-showed-great-physical-and-mental-resolve8221-iaf-chief-on-capt-smit-machchhar20261003134935/}
@@ -559,6 +559,10 @@ Because human participants can answer the same questionnaires after reading the 
 \section*{Individual Reflections}
 \addcontentsline{toc}{section}{Individual Reflections}
 \subsection*{Avi Kabra}
+
+Before this course, I thought of algorithmic fairness as something to add after the objective was set: build the system, then audit its outputs for bias. The course turned that around. Because every objective function encodes choices about whose outcomes count and which harms register at all, it carries the biases of the people who wrote it. Our project made that point concrete when we built the content objective: outlet-label balance, the standard fix, left repeated claims and framing almost where the original order had them. Whatever their bylines said, the articles themselves carried the harm we cared about. The simulated readers then taught a harder lesson: although adding their responses to the objective changed which articles the digests held, the held-out readers ended no closer to the full coverage than readers of the content-only digests. Because an objective can look fair to the very readers it was tuned on, a separate group has to judge whatever the optimizer selects; that result taught me more than a clean win would have.
+
+Within the project, I was responsible for the news ingestion pipeline, the content objective and its search, and the first version of the daily flow in which the steering and held-out groups read each digest. I was also largely responsible for organizing and structuring the paper; that work meant deciding how a week of simulated reading should be measured and reported. What I take away from the course and the project is a habit: before trusting any objective, I now ask what it rewards that its designers never intended and who outside the optimization can check it.
 
 \subsection*{Snikitha Banda}
 
