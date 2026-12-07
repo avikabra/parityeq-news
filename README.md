@@ -147,6 +147,16 @@ The distributed event run also used `--workers 50 --swap-batch 12 --reader-batch
 The weekly run used `--workers 144 --swap-batch 16 --reader-batch 3` with
 `--pipeline-days --reference-workers 60`.
 
+The published weekly results are in [the weekly summary](results/flow/summary.md)
+and the single-event results are in [the E4 summary](results/flow/event_E4/summary.md).
+To replay the scored runs, extract [the response and embedding cache](results/flow/replay-cache.tar.gz)
+from the root of a fresh checkout with `tar -xzf results/flow/replay-cache.tar.gz`.
+Set up the models and tokenizers as above. Use `--swap-batch 1 --reader-batch 4`
+for E4 and `--swap-batch 1 --reader-batch 3` with the weekly study settings
+above. These settings score candidate swaps in order. A replay using only the
+saved responses reproduced every row of the answers, digests, events, and
+movement tables for both runs.
+
 **Cost.** The flow makes about 12,000 fixed calls plus the digest searches.
 On the stored pools the stub's searches simulated about 770 digests a day
 at 30 calls each, so expect roughly 170,000 calls in all; at about 2 seconds a
