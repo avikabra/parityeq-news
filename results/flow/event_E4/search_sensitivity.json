@@ -1,0 +1,36 @@
+{
+  "event": "E4",
+  "steering_readers": 15,
+  "swaps_per_pass": 16,
+  "search_passes": 3,
+  "full_objective": 0.7390725313086092,
+  "shortlisted_objective": 0.7390725313086092,
+  "content_candidate_objective": 0.7857799523588962,
+  "restricted_winner_objective": 0.7390725313086092,
+  "identical_order": true,
+  "overlap": 10,
+  "full_order": [
+    "https://www.ironmountaindailynews.com/news/2026/09/pilot-stabs-fellow-pilot-on-flight-to-israel-before-passengers-intervene/",
+    "https://www.winknews.com/news/international/ap-news-in-brief-at-12-04-a-m-edt/article_e905771c-c5c5-53f3-9590-9523dcc8ce6d.html",
+    "https://littleapplepost.com/posts/3afaa4fe-82b0-4673-8f9b-3717ad18fddc",
+    "http://www.rockymounttelegram.com/news/world/pilot-stabs-fellow-pilot-on-flight-to-israel-before-passengers-intervene-to-stop-attack/article_636da8eb-0600-5256-9f86-378271ca779a.html",
+    "https://www.arkansasonline.com/news/2026/oct/01/co-pilot-stabs-captain-in-flight-to-israel/",
+    "http://www.wdtimes.com/news/national/ap-news-summary-at-12-06-a-m-edt/article_c4a1dda8-1f63-517d-91dd-e24e1404c966.html",
+    "http://www.hngnews.com/nation_world/ap-news-summary-at-8-31-p-m-edt/article_3a9ca407-e086-5ab6-9bb4-4943fe847ca8.html",
+    "https://www.texarkanagazette.com/news/2026/sep/30/copilot-stabs-captain-on-flight-to-israel-before/",
+    "https://www.newindianexpress.com/world/2026/Oct/01/flydubai-mid-air-crisis-how-passengers-stormed-the-cockpit-and-helped-save-174-lives",
+    "https://www.nwaonline.com/news/2026/oct/01/co-pilot-stabs-captain-in-flight-to-israel/"
+  ],
+  "restricted_order": [
+    "https://www.ironmountaindailynews.com/news/2026/09/pilot-stabs-fellow-pilot-on-flight-to-israel-before-passengers-intervene/",
+    "https://www.winknews.com/news/international/ap-news-in-brief-at-12-04-a-m-edt/article_e905771c-c5c5-53f3-9590-9523dcc8ce6d.html",
+    "https://littleapplepost.com/posts/3afaa4fe-82b0-4673-8f9b-3717ad18fddc",
+    "http://www.rockymounttelegram.com/news/world/pilot-stabs-fellow-pilot-on-flight-to-israel-before-passengers-intervene-to-stop-attack/article_636da8eb-0600-5256-9f86-378271ca779a.html",
+    "https://www.arkansasonline.com/news/2026/oct/01/co-pilot-stabs-captain-in-flight-to-israel/",
+    "http://www.wdtimes.com/news/national/ap-news-summary-at-12-06-a-m-edt/article_c4a1dda8-1f63-517d-91dd-e24e1404c966.html",
+    "http://www.hngnews.com/nation_world/ap-news-summary-at-8-31-p-m-edt/article_3a9ca407-e086-5ab6-9bb4-4943fe847ca8.html",
+    "https://www.texarkanagazette.com/news/2026/sep/30/copilot-stabs-captain-on-flight-to-israel-before/",
+    "https://www.newindianexpress.com/world/2026/Oct/01/flydubai-mid-air-crisis-how-passengers-stormed-the-cockpit-and-helped-save-174-lives",
+    "https://www.nwaonline.com/news/2026/oct/01/co-pilot-stabs-captain-in-flight-to-israel/"
+  ]
+}
