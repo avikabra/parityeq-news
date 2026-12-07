@@ -568,6 +568,8 @@ def paper_outputs(digests, answers, th, mv, levels):
     for (d, name), x in dg.groupby(["day", "digest"]):
         paper.latex_table(x[["position", "title", "outlet", "lean"]].rename(columns=str.capitalize),
                           "%s_digest_day%d_%s.tex" % (PREFIX, d, name))
+    if PREFIX.startswith("event_"):
+        paper.event_ranking_table(dg, PREFIX + "_rank_comparison.tex")
     und = mv.groupby("person")["undecided"].first()
     wide = th.pivot_table(index=["copy", "person"], columns="day", values="theta")
     drift = wide.sub(wide[0], axis=0).reset_index()

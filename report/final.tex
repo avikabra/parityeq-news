@@ -389,17 +389,24 @@ Relevance kept (top 10) & 64.9--78.9\% & 68.5--75.9\% & 93.0--93.1\%\\\hline
 
 \subsection{Event ranking}
 
-\placeholder{Filled from results/flow/event\_E4/summary.md after the event run: whether the movement digest and the content digest of the flydubai event hold different articles or only a different order, their article scores, and the paired movement difference $\Delta m_p$ for all held-out readers and for the undecided, with the number of readers in each.}
+Each digest selected 10 of the 11 articles about the flydubai event. They shared 9 articles, and only 2 occupied the same position in both digests (Table~\ref{tab:eventdigests}). The movement digest had an article score of 0.585, compared with 0.565 for the content digest.
+
+All 100 held-out readers produced usable answers for both digests and all 3 full-coverage orders. Mean movement was 0.127 for the movement digest and 0.113 for the content digest. The paired difference was therefore $+0.014$ across all 100 readers and $+0.010$ among the 37 who began undecided. For this event, adding the steering group's movement to the objective left both groups of held-out readers slightly farther from full coverage.
 
 \begin{table}[htbp]
 \centering\scriptsize
-\caption{The 2 digests of the flydubai event: chosen with the steering group's movement (left) and on the article score alone (right).}
+\caption{Article positions in the movement and content digests of the flydubai event. A dash marks an article omitted from that digest.}
 \label{tab:eventdigests}
-\flowtab{../results/paper/event_E4_digest_day1_first.tex}{Movement digest (results/paper/event\_E4\_digest\_day1\_first.tex).}\hfill
-\flowtab{../results/paper/event_E4_digest_day1_second.tex}{Content digest (results/paper/event\_E4\_digest\_day1\_second.tex).}
+\flowtab{../results/paper/event_E4_rank_comparison.tex}{Article positions in the 2 event digests.}
 \end{table}
 
 \subsection{Daily digest ranking}
+
+The 7 daily pools contained 1,242 articles in 115 qualifying stories. From October 1 through 7, the article counts were 91, 132, 177, 240, 237, 261 and 104. The corresponding story counts were 10, 13, 17, 25, 16, 22 and 12. The largest clusters covered a syndicated news roundup on October 1, Eritrea's break with Ethiopia on October 2, the Cornell investigation on October 3 and 4, the Swiss president's visit to India on October 5, fighting in Yemen on October 6 and a suspected plague death in Russia on October 7.
+
+For the 7-day run, a fixed random draw selected 5 of the 15 steering readers and 50 of the 100 held-out readers. The same readers continued across all 7 dates. On each date the movement search tested up to 16 exchanges per pass, ordered by article score, for up to 3 passes. It also scored the content digest, whose own search ran to convergence. Full coverage used the headline, excerpt and stored claims from every article in the day's pool.
+
+For post-reading questionnaires, we asked the held-out model to return 1 integer per item in a fixed-length list. Replaying day 1 this way reproduced all 187 usable questionnaires from the original retry procedure. For a check on the later dates, a fixed seed selected 5 held-out readers whose answers we scored under both procedures from the same reading states. The original scorer clips scores outside an item's response range to the nearest allowed choice. On day 1 it clipped 166 of 6,919 ratings (2.4\%). The median explanation contained 29 words for 37 items, which limits what those explanations tell us about individual answers.
 
 \placeholder{Filled from results/flow/summary.md after the 7-day run: the stories and size of each day's story pool; whether the 2 digests of each day differ in their articles or only in their order, with their article scores; the paired movement difference $\Delta m_p$ over all held-out readers and over the undecided, with the number of readers in each; and the signed and absolute drift in $\theta$ of each copy.}
 

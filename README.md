@@ -135,6 +135,18 @@ fixed, seeded subset. The summary and `format_validation.csv` report agreement.
 list. Optional JSON objects `PARITYEQ_MODEL_HOSTS` (model name to worker URLs)
 and `PARITYEQ_HOST_SLOTS` (worker URL to relative capacity) control routing.
 
+The December 6 event run used all 15 steering and 100 held-out readers and
+searched to convergence. The seven-day run used the following study settings
+with the same models and the committed story questionnaires.
+
+```sh
+python run_flow.py --days 7 --steering-readers 5 --held-out-readers 50 --swaps-per-pass 16 --search-passes 3 --structured-held-out --format-audit-readers 5
+```
+
+The distributed event run also used `--workers 50 --swap-batch 12 --reader-batch 4`.
+The weekly run used `--workers 144 --swap-batch 16 --reader-batch 3` with
+`--pipeline-days --reference-workers 60`.
+
 **Cost.** The flow makes about 12,000 fixed calls plus the digest searches.
 On the stored pools the stub's searches simulated about 770 digests a day
 at 30 calls each, so expect roughly 170,000 calls in all; at about 2 seconds a
