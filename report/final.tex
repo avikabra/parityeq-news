@@ -152,7 +152,7 @@ Proof Sketch:~~}}
 \title{\bf Ranking News with Simulated Readers in the Objective}
 \author{Avi Kabra, Snikitha Banda, Thomas Papavramidis\\[5pt]
 Group 2\\ CPSC 4640/5640\\Professor: Nisheeth K. Vishnoi\\ TA: Sudatta Hor}
-\date{\placeholder{submission date}}
+\date{{12/07/2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -180,11 +180,11 @@ Following Celis et al., who present their framework through personalized news fe
 
 This paper makes 3 contributions. The first is general: we formulate ranking under a simulated-population shift penalty for any system that ranks for the same people repeatedly. A news feed is one instance; search results, sequences of lessons, and an assistant's choice among possible answers are others. For news, we build a content objective measured on the articles themselves and a measurement of each reader's political position that links each day's story questions to a fixed battery of survey items. Within the search, a bound on the article score cuts the model calls each day without changing the digest, and the same bound shows when the movement term can change a digest at all. Because the group steering the search underestimates the movement of the digest it selects, a separate group judges that digest. In what follows, we define the model, describe the data and experiments, and report what a week of GDELT news shows at both levels.
 
-A held-out reader is a simulated reader kept outside the search; much as a test set judges a model trained on other data, it reads only the digest the search chose and answers the questionnaires. Movement is how far a digest pushes a reader's answers past where reading all of the day's coverage would leave them; a reader who learns exactly what the whole story supports scores close to 0. Our central question is then:
+A held-out reader is a simulated reader kept outside the search; much as a test set judges a model trained on other data, it reads only the digest the search chose and answers the questionnaires. Movement is how far a digest pushes a reader's answers past where reading all of the day's coverage would leave them; a reader who learns exactly what the whole story supports scores close to 0. Our (simplified) central question is then:
 \begin{quote}
-\emph{Does a news ranking that consults simulated readers every day leave held-out readers closer to what the full coverage of the news would teach them than a ranking built on article content alone?}
+\emph{Can simulated readers help news ranking algorithms reduce undue shifts in readers’ beliefs?} 
 \end{quote}
-We answer it at 2 levels: the event level (the flydubai coverage) and the digest level (the 7 days).
+More specifically, we investigate whether incorporating simulated reader responses into the ranking objective leaves independently evaluated, or held-out, readers closer to the full-coverage reference than optimizing article content alone. We answer it at 2 levels: the event level (the flydubai coverage) and the digest level (the 7 days).
 
 
 \section{Related work}\label{sec:related}
@@ -462,6 +462,8 @@ Balance by outlet asks whether left, center, and right publishers all appear; ba
 
 Any system that chooses what the same people see again and again (search results, a sequence of lessons, an assistant's answers) can place a simulated population inside its objective and let a held-out population, kept outside the search, judge the result before any person reads it. Because the swarm's readers are models, its estimate screens rankings before people check them; the human study proposed below remains the test of whether that screen tracks real readers. \placeholder{Slot C, what the verdicts in Slots A and B imply for using a simulated population as a screen before deployment.}
 
+All these findings demonstrate the feasibility of incorporating simulated reader behavior directly into a ranking objective, offering a promising extension to conventional content-based approaches. The reduction particularly in movement among initially undecided readers over the seven-day experiment suggests that accounting for reader responses may offer benefits that content-based measures alone cannot capture. While these improvements were modest and varied across experiments, this variation provides valuable insight into the conditions under which simulated populations can meaningfully inform ranking decisions. More broadly, our framework establishes a foundation for evaluating the downstream societal effects of recommendation systems pre-deployment. By integrating behavioral considerations into algorithmic design and independently evaluating their outcomes, this approach opens new avenues for developing more socially responsible ranking systems with human-centered validation as a natural next step.
+
 \subsection{Limitations and future work}
 
 As designed, the study rests on stand-ins at every step. Its readers are language models; because simulated respondents carry too little variance and flatten the groups they portray \cite{bisbee2024,wang2025}, the movement we report describes models under prompts. The measures of lean, claims, and frames are proxies built from outlet ratings, a text classifier, and word lists; the evidence comes from single runs of small models on 1 week of news, scored against the questions of 1 American survey.
@@ -560,8 +562,12 @@ Because human participants can answer the same questionnaires after reading the 
 
 \subsection*{Snikitha Banda}
 
-\subsection*{Thomas Papavramidis}
+As a CS and Econ major, I have long been fascinated by the relationship between algorithms and human behavior. What I found particularly rewarding about this course was that it challenged a tendency in my own thinking to focus on how effectively we solve an optimization problem without giving equal consideration to whether the problem itself has been appropriately formulated.
 
-I think the main question we were trying to tackle with this project is what we actually wanted a “fair” news feed to do. If I learn something new from a story, I’d hope it changes my mind a little. What I’d worry about is something like seeing five outlets repeat the same claim and walking away thinking five people had independently confirmed it. Comparing the digest with the full coverage gave us a way to get at that, though we were still assuming the full coverage was a reasonable baseline. An interesting detail was that on the last day, both methods picked the exact same ten articles in the same order. By then, each copy of a simulated reader had spent six days with a different feed. If we ran this with real people, that’s the part I’d want to test. I think it’s an interesting extension of the problem if we had time to ask things like “how much of what you take away from a headline today depends on what we showed you yesterday?”
+Through our project, I became increasingly interested in the reciprocal relationship between recommendation systems and the preferences they are designed to serve. Much of my contribution centered on conceptualizing how reader beliefs evolve over time and how we might distinguish genuine learning from changes induced by the selection and presentation of information. I was particularly drawn to the experience of undecided readers, whose beliefs may be more susceptible to the influence of ranking decisions. While I initially believed that incorporating reader movement into our objective would yield consistently better outcomes, our findings encouraged me to think more critically about the assumptions underlying simulated human behavior and the limitations of the metrics we construct.
+
+I think my most meaningful takeaway from this course is that the act of translating a societal concern into a mathematical objective is itself an exercise in judgment. I found the intellectual tension between mathematical precision and the inherent ambiguity of human behavior especially compelling. This course has broadened my understanding of what it means to design a good algorithm, and I hope to carry this greater sense of curiosity and responsibility into my future work at the intersection of tech and finance.
+
+\subsection*{Thomas Papavramidis}
 
 \end{document}
