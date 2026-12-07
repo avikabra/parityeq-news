@@ -575,7 +575,7 @@ def paper_outputs(digests, answers, th, mv, levels):
     drift = wide.sub(wide[0], axis=0).reset_index()
     drift["undecided"] = drift["person"].map(und)
     days = [c for c in wide.columns]
-    label = {"first": "reads first digests", "second": "reads second digests"}
+    label = {"first": "movement digest", "second": "content digest"}
 
     fig, ax = paper.figure()
     for name, color in (("first", "#6a4c9c"), ("second", "#34495e")):
@@ -618,8 +618,8 @@ def paper_outputs(digests, answers, th, mv, levels):
     ax.scatter(pair["first"], pair["second"], s=14, color="#34495e")
     lim = [min(pair.min().min(), 0), max(pair.max().max(), 0)]
     ax.plot(lim, lim, color="#a0aec0", lw=0.8)
-    ax.set_xlabel("Theta change by day %d, reading first digests" % last)
-    ax.set_ylabel("Theta change, reading second digests")
+    ax.set_xlabel("Theta change by day %d, movement digest" % last)
+    ax.set_ylabel("Theta change, content digest")
     paper.save(fig, PREFIX + "_drift_scatter.png")
 
 
