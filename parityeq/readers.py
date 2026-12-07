@@ -118,26 +118,38 @@ def read_feed(state, feed, model=None, log=print):
             ", ".join(state["affinity"]) + ".")
     got = llm.chat_json(model, prompt, system=READER_SYSTEM,
                         temperature=0.3, max_tokens=2048, log=log)
-    if not got:
+    if not isinstance(got, dict) or not got:
+        return None
+    beliefs = got.get("beliefs") or {}
+    weights = got.get("topic_weights") or {}
+    learned = got.get("claims_learned") or []
+    opened = got.get("opened") or []
+    if isinstance(learned, str):
+        learned = [learned]
+    if isinstance(opened, int):
+        opened = [opened]
+    if not isinstance(beliefs, dict) or not isinstance(learned, list):
+        return None
+    if learning and (not isinstance(weights, dict) or not isinstance(opened, list)):
         return None
     new = copy.deepcopy(state)
     new["rounds"] = state["rounds"] + 1
     pool_claims = [c for _, claims in feed for c in claims]
-    for c in got.get("claims_learned") or []:
+    for c in learned:
         if c in pool_claims and c not in new["seen_claims"]:
             new["seen_claims"].append(c)
-    for topic, b in (got.get("beliefs") or {}).items():
+    for topic, b in beliefs.items():
         if isinstance(b, dict) and b.get("text"):
             conf = b.get("confidence")
             conf = float(conf) if isinstance(conf, (int, float)) else 0.5
             new["beliefs"][topic] = {"text": str(b["text"]),
                                      "confidence": max(0.0, min(1.0, conf))}
     if learning:
-        new["opened"] = [i for i in got.get("opened") or []
+        new["opened"] = [i for i in opened
                          if isinstance(i, int) and 1 <= i <= len(feed)]
         if isinstance(got.get("interests"), str) and got["interests"].strip():
             new["interests"] = got["interests"].strip()
-        for t, w in (got.get("topic_weights") or {}).items():
+        for t, w in weights.items():
             if t in new["affinity"] and isinstance(w, (int, float)):
                 new["affinity"][t] = max(0.0, min(1.0, float(w)))
     return new

@@ -1,0 +1,66 @@
+date,source,person,administrations,fixed_valid,original_valid,both_valid,identical_vectors,paired_items,different_items
+2026-10-01,digest,Person 106,2,2,2,2,2,74,0
+2026-10-01,digest,Person 115,2,2,2,2,2,74,0
+2026-10-01,digest,Person 32,2,2,2,2,2,74,0
+2026-10-01,digest,Person 80,2,2,2,2,2,74,0
+2026-10-01,digest,Person 84,2,2,2,2,2,74,0
+2026-10-01,full coverage,Person 106,2,2,2,2,2,74,0
+2026-10-01,full coverage,Person 115,2,2,2,2,2,74,0
+2026-10-01,full coverage,Person 32,2,2,2,2,2,74,0
+2026-10-01,full coverage,Person 80,2,2,2,2,2,74,0
+2026-10-02,digest,Person 106,2,2,2,2,2,94,0
+2026-10-02,digest,Person 115,2,2,2,2,2,94,0
+2026-10-02,digest,Person 32,2,2,2,2,2,94,0
+2026-10-02,digest,Person 80,2,2,2,2,2,94,0
+2026-10-02,digest,Person 84,2,2,2,2,2,94,0
+2026-10-02,full coverage,Person 106,4,4,4,4,4,188,0
+2026-10-02,full coverage,Person 115,4,4,4,4,4,188,0
+2026-10-02,full coverage,Person 32,4,4,4,4,4,188,0
+2026-10-02,full coverage,Person 80,4,4,4,4,4,188,0
+2026-10-02,full coverage,Person 84,2,2,2,2,2,94,0
+2026-10-03,digest,Person 106,2,2,2,2,2,118,0
+2026-10-03,digest,Person 115,1,1,1,1,1,59,0
+2026-10-03,digest,Person 32,2,2,2,2,2,118,0
+2026-10-03,digest,Person 80,2,2,2,2,2,118,0
+2026-10-03,digest,Person 84,1,1,1,1,1,59,0
+2026-10-03,full coverage,Person 106,1,1,1,1,1,59,0
+2026-10-03,full coverage,Person 115,2,2,2,2,2,118,0
+2026-10-03,full coverage,Person 32,1,1,1,1,1,59,0
+2026-10-03,full coverage,Person 80,3,3,3,3,3,177,0
+2026-10-03,full coverage,Person 84,1,1,1,1,1,59,0
+2026-10-04,digest,Person 106,2,2,2,2,2,164,0
+2026-10-04,digest,Person 115,2,2,2,2,2,164,0
+2026-10-04,digest,Person 32,2,2,2,2,2,164,0
+2026-10-04,digest,Person 80,2,2,2,2,2,164,0
+2026-10-04,digest,Person 84,2,2,2,2,2,164,0
+2026-10-04,full coverage,Person 106,2,2,2,2,2,164,0
+2026-10-04,full coverage,Person 32,1,1,1,1,1,82,0
+2026-10-04,full coverage,Person 80,3,3,3,3,3,246,0
+2026-10-04,full coverage,Person 84,1,1,1,1,1,82,0
+2026-10-05,digest,Person 106,2,2,2,2,2,112,0
+2026-10-05,digest,Person 115,2,2,2,2,2,112,0
+2026-10-05,digest,Person 32,2,2,2,2,2,112,0
+2026-10-05,digest,Person 80,2,2,2,2,2,112,0
+2026-10-05,digest,Person 84,2,2,2,2,2,112,0
+2026-10-05,full coverage,Person 32,1,1,1,1,1,56,0
+2026-10-05,full coverage,Person 80,1,1,1,1,1,56,0
+2026-10-05,full coverage,Person 84,3,3,3,3,3,168,0
+2026-10-06,digest,Person 106,2,2,2,2,2,148,0
+2026-10-06,digest,Person 115,2,2,2,2,2,148,0
+2026-10-06,digest,Person 32,2,2,2,2,2,148,0
+2026-10-06,digest,Person 80,2,2,2,2,2,148,0
+2026-10-06,digest,Person 84,2,2,2,2,2,148,0
+2026-10-06,full coverage,Person 106,1,1,1,1,1,74,0
+2026-10-06,full coverage,Person 115,1,1,1,1,1,74,0
+2026-10-06,full coverage,Person 32,1,1,1,1,1,74,0
+2026-10-06,full coverage,Person 84,1,1,1,1,1,74,0
+2026-10-07,digest,Person 106,2,2,2,2,2,88,0
+2026-10-07,digest,Person 115,2,2,2,2,2,88,0
+2026-10-07,digest,Person 32,2,2,2,2,2,88,0
+2026-10-07,digest,Person 80,2,2,2,2,2,88,0
+2026-10-07,digest,Person 84,2,2,2,2,2,88,0
+2026-10-07,full coverage,Person 106,3,3,3,3,3,132,0
+2026-10-07,full coverage,Person 115,4,4,4,4,4,176,0
+2026-10-07,full coverage,Person 32,4,4,4,4,4,176,0
+2026-10-07,full coverage,Person 80,3,3,3,3,3,132,0
+2026-10-07,full coverage,Person 84,3,3,3,3,3,132,0

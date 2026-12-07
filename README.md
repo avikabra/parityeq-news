@@ -99,6 +99,64 @@ summary.md) plus each day's two digests as LaTeX tables and four figures
 and each reader's drift under one digest against the other) to
 `results/paper/`.
 
+For long full-coverage reads, set `PARITYEQ_TOKENIZER_DIR` to a directory
+containing the official Qwen3.5-4B and Phi-4-mini-instruct tokenizer JSONs,
+named `qwen-tokenizer.json` and `phi-tokenizer.json`, respectively. The driver
+reserves space for the response and chooses a context that fits the input.
+With no tokenizers configured, it uses a conservative byte count and stops
+if that cannot guarantee the full feed fits.
+[Qwen tokenizer](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/tokenizer.json) ·
+[Phi tokenizer](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/tokenizer.json)
+
+To distribute calls, set `PARITYEQ_OLLAMA_HOSTS` to comma-separated Ollama
+URLs serving identical model digests. Optionally set `PARITYEQ_LONG_HOSTS` to
+the workers that can serve contexts above 16,384 tokens. The study can use
+`--workers` for simultaneous readers and `--swap-batch` for simultaneous
+candidate orders. A positive `--reader-batch` checks an exact lower bound
+between reader batches. The optional `--steering-readers` and
+`--held-out-readers` select fixed subsets of the original cohorts. The two
+weekly search limits, `--swaps-per-pass` and `--search-passes`, restrict
+the movement search and also submit the content-only winner for comparison.
+The run summary records the sample and any search limits used.
+
+The seven-day run can overlap tomorrow's steering search with today's held-out
+evaluation using `--pipeline-days`. With separate workers for long reads and
+short questions, `--reference-workers N` overlaps the shuffled readings and
+their questionnaires. The digest read alone updates each reader's state for
+the following day. References are computed from the saved state before that
+digest and joined back to the same reader, copy and date. The summary includes
+the number of usable shuffled readings and a check limited to paired dates.
+`--structured-held-out` uses the existing fixed-length answer format on the
+first attempt for post-reading held-out questionnaires. The baseline and
+steering questionnaires use the original retry sequence. Add
+`--format-audit-readers N` to compare both formats on the same states from a
+fixed, seeded subset. The summary and `format_validation.csv` report agreement.
+`PARITYEQ_SHORT_HOSTS` can restrict short calls to a comma-separated worker
+list. Optional JSON objects `PARITYEQ_MODEL_HOSTS` (model name to worker URLs)
+and `PARITYEQ_HOST_SLOTS` (worker URL to relative capacity) control routing.
+
+The December 6 event run used all 15 steering and 100 held-out readers and
+searched to convergence. The seven-day run used the following study settings
+with the same models and the committed story questionnaires.
+
+```sh
+python run_flow.py --days 7 --steering-readers 5 --held-out-readers 50 --swaps-per-pass 16 --search-passes 3 --structured-held-out --format-audit-readers 5
+```
+
+The distributed event run also used `--workers 50 --swap-batch 12 --reader-batch 4`.
+The weekly run used `--workers 144 --swap-batch 16 --reader-batch 3` with
+`--pipeline-days --reference-workers 60`.
+
+The published weekly results are in [the weekly summary](results/flow/summary.md)
+and the single-event results are in [the E4 summary](results/flow/event_E4/summary.md).
+To replay the scored runs, extract [the response and embedding cache](results/flow/replay-cache.tar.gz)
+from the root of a fresh checkout with `tar -xzf results/flow/replay-cache.tar.gz`.
+Set up the models and tokenizers as above. Use `--swap-batch 1 --reader-batch 4`
+for E4 and `--swap-batch 1 --reader-batch 3` with the weekly study settings
+above. These settings score candidate swaps in order. A replay using only the
+saved responses reproduced every row of the answers, digests, events, and
+movement tables for both runs.
+
 **Cost.** The flow makes about 12,000 fixed calls plus the digest searches.
 On the stored pools the stub's searches simulated about 770 digests a day
 at 30 calls each, so expect roughly 170,000 calls in all; at about 2 seconds a

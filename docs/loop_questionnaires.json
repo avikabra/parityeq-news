@@ -1,0 +1,3946 @@
+{
+ "E4|0": {
+  "event": "Pilot stabs fellow pilot on flight to Israel before passengers intervene",
+  "questions": [
+   {
+    "question": "How justified is the Israeli government's decision to scramble warplanes in response to the attack?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the copilot's actions were motivated by a personal grievance?",
+    "contested": true
+   },
+   {
+    "question": "How many people were on board the plane when the attack occurred?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Israeli Prime Minister to handle a crisis like this?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the action of passengers storming the cockpit to stop the attack?",
+    "contested": true
+   },
+   {
+    "question": "How many people were arrested in connection with the attack?",
+    "contested": false
+   },
+   {
+    "question": "How quickly did the plane make an emergency landing after the attack?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|0": {
+  "event": "AP News in Brief at 11:04 p.m. EDT",
+  "questions": [
+   {
+    "question": "How justified is the decision of Tennessee Governor Bill Lee to halt further executions this year?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will survive another lethal injection attempt?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Christa Pike of defending herself in court?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the use of pentobarbital as a lethal injection drug?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will be the first woman to be executed in Tennessee in over 200 years?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the execution of Christa Pike for her 1995 murder of Colleen Slemmer?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will receive adequate medical care in prison?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|1": {
+  "event": "\u2018I was brutalized\u2019: Cornell rape allegations, investigation, lawsuit - AOL",
+  "questions": [
+   {
+    "question": "How justified is the decision of the district attorney to not prosecute the Cornell University fraternity members accused of rape?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University student who alleges she was gang-raped will receive justice?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the New York Governor to address the issue of campus rape on college campuses?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of Cornell University to bring in an outside counsel to conduct an independent probe into the handling of the alleged gang rape?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University student who alleges she was gang-raped will be able to continue her education without further harassment?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of the New York State Attorney General to take over the investigation of the Cornell University gang rape allegations?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Tompkins County District Attorney to oversee the investigation of the Cornell University gang rape allegations?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|2": {
+  "event": "Piyush Goyal holds bilateral talks with Polands Domaski, Brazils Mauro Vieira on sidelines of G20 Trade Ministers meet",
+  "questions": [
+   {
+    "question": "How justified is the claim that Piyush Goyal is the \"trade minister for life\"?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US and India will reach an interim trade agreement before the G20 meeting ends?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Piyush Goyal of navigating complex trade negotiations?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the statement that the sticking points between the US and Canada are \"quite difficult to resolve\"?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the G20 meeting will result in coordinated action against global steel overcapacity?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the US Trade Representative Greer underestimated the challenges of negotiating with Canada?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the G20 meeting will lead to significant changes in international trade rules?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|3": {
+  "event": "US pressures France, Germany to release diesel stocks",
+  "questions": [
+   {
+    "question": "How justified is the Trump administration's decision to threaten a diesel export ban to bring down US fuel prices?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will impose a diesel export ban on Germany and France?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Trump administration of making informed decisions about the global fuel market?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of the European Commission to discuss releasing emergency diesel stockpiles?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the EU will release 120 million barrels of diesel to ease global fuel prices?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the US to pressure Germany and France to release diesel stocks?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the diesel export ban will be implemented before the November midterm elections?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|4": {
+  "event": "Hegseth Calls Up Draft-Dodger, 83, to Chart Military\u00e2s Future",
+  "questions": [
+   {
+    "question": "How justified is the decision to cut 20% of the nation's generals and admirals?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the new autonomous warfare command will be led by a four-star general?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism that Defense Secretary Pete Hegseth's speech was divisive and targeted certain groups?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Elon Musk of leading a Pentagon study on the future of warfare?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to establish a new drone command?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the new Office of Religion will be effective in promoting a more inclusive military culture?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that Defense Secretary Pete Hegseth's speech was a call to action for a more traditional and masculine military?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-01|5": {
+  "event": "Syrian government officials and Hezbollah held secret talks in Turkey, sources say | Dunya News",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Syrian government and Hezbollah held secret talks in Turkey?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the Syrian government and Hezbollah will continue to back each other in the future?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that Turkey hosted the meeting between the Syrian government and Hezbollah?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Syrian government of managing its relations with Hezbollah effectively?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Syrian government and Hezbollah will reach a final agreement on security concerns?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that Iran was excluded from the talks between the Syrian government and Hezbollah?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Hezbollah of staying out of Syria's security and military affairs?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-01|6": {
+  "event": "Russia sends stark nuclear warning to NATO if it threatens Kaliningrad | The Jerusalem Post",
+  "questions": [
+   {
+    "question": "How justified is Russia's threat to use nuclear weapons against NATO if it attempts to cut off Kaliningrad?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that NATO will attempt to cut off Kaliningrad?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Russia of carrying out a nuclear strike against NATO?",
+    "contested": true
+   },
+   {
+    "question": "How serious is the threat posed by Russia's nuclear warning to NATO?",
+    "contested": true
+   },
+   {
+    "question": "How justified is NATO's response to Russia's nuclear warning, as described by NATO Secretary General Mark Rutte?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that a direct armed conflict will break out between Russia and NATO over Kaliningrad?",
+    "contested": false
+   },
+   {
+    "question": "How severe is the threat to European countries posed by Russia's nuclear warning?",
+    "contested": true
+   },
+   {
+    "question": "How credible is the statement made by Latvia's Defense Minister Raivis Melnis that he does not see an imminent threat from Russia's nuclear warning?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-01|7": {
+  "event": "Nine killed as Pakistan strikes civilian areas across Afghanistan",
+  "questions": [
+   {
+    "question": "How justified is the Pakistani military's decision to launch airstrikes on civilian areas in Afghanistan?",
+    "contested": true
+   },
+   {
+    "question": "How many civilians were killed in the airstrikes?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the Pakistani military had credible evidence of militant activity in the affected areas?",
+    "contested": false
+   },
+   {
+    "question": "How many militants were killed in the airstrikes according to Pakistani authorities?",
+    "contested": false
+   },
+   {
+    "question": "How many civilians were killed, most of them children, according to the UN?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Taliban's condemnation of the airstrikes as an 'act of aggression'?",
+    "contested": true
+   },
+   {
+    "question": "How many provinces were affected by the airstrikes?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|8": {
+  "event": "Spanish king to visit disputed enclaves, testing Morocco ties after border crisis",
+  "questions": [
+   {
+    "question": "How justified is King Felipe VI's decision to visit Ceuta despite the ongoing migration crisis?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the European Union will provide significant assistance to help protect Ceuta's borders?",
+    "contested": false
+   },
+   {
+    "question": "How capable is King Felipe VI of making a fair and impartial decision about the migrant crisis in Ceuta?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Moroccan government's claim that Spain is not doing enough to address the migrant crisis in Ceuta?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit by King Felipe VI and Queen Letizia will further strain relations between Madrid and Rabat?",
+    "contested": false
+   },
+   {
+    "question": "How justified is King Felipe VI's condemnation of the migrant invasion of Ceuta as 'unacceptable'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Spanish royal visit will lead to a significant improvement in the humanitarian situation in Ceuta?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-01|9": {
+  "event": "At Lourdes, Pope Leo holds private meeting with abuse survivors - UCA News",
+  "questions": [
+   {
+    "question": "How justified is Pope Leo XIV's defense of human life in the context of France's newly approved assisted-dying law?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Pope Leo XIV's words will lead to a significant increase in pro-life activism in France?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Lucie Pacherie, a lawyer and spokesperson for the J\u00e9r\u00f4me Lejeune Foundation, of accurately representing the views of the J\u00e9r\u00f4me Lejeune Foundation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Vatican's call for greater health care access and global solidarity in the context of Pope Leo XIV's visit to France?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Pope Leo XIV's words will be interpreted by pro-life movements as a call to protect life despite the new law?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Pope Leo XIV's defense of human life in the context of the global wars and conflicts that he addressed during his visit to France?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Pope Leo XIV of effectively communicating his message to the French people and the international community?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|0": {
+  "event": "Eritrea cuts ties with Ethiopia as rebels claim drone attack on Addis Ababa",
+  "questions": [
+   {
+    "question": "How justified is Ethiopia's decision to expel 10 Eritrean diplomats?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Eritrea is supporting an opposition alliance led by the Tigray People's Liberation Front?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the African Union in resolving this diplomatic crisis?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Egypt's decision to expel an Ethiopian diplomat?",
+    "contested": true
+   },
+   {
+    "question": "How many people were killed in the 2020-2022 civil war in Ethiopia?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the conflict will escalate into a regional war?",
+    "contested": true
+   },
+   {
+    "question": "How many days did Ethiopia give Eritrea to close its embassy in Asmara?",
+    "contested": false
+   },
+   {
+    "question": "How many Eritrean diplomats were declared persona non grata by Ethiopia?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|1": {
+  "event": "'Will discuss political engagement with Houthis': Pakistan reveals agenda of emergency Mecca pact meet",
+  "questions": [
+   {
+    "question": "How justified is Pakistan's decision to hold an emergency meeting with Saudi Arabia and Turkey to discuss Houthi attacks?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Iran's proposal to engage the Houthis politically will be adopted by the three countries?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Saudi Arabia of securing the Red Sea shipping route without facing significant resistance from Houthi militants?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Saudi Arabia's accusation that the Houthis are targeting Islam's two holiest cities?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the emergency meeting will result in a significant escalation of the conflict in Yemen?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Pakistan's decision to prioritize political engagement with the Houthis over kinetic action?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the three countries will be able to agree on a unified strategy to address the Houthi threat?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|2": {
+  "event": "S Korea threatens Ukraine over N Korea POWs transfer",
+  "questions": [
+   {
+    "question": "How justified is South Korea's claim that Ukraine violated a confidentiality agreement regarding the transfer of North Korean prisoners of war?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ukraine deliberately revealed the transfer of North Korean prisoners of war to generate public support for Ukraine?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Ukraine's decision to disclose the transfer of North Korean prisoners of war during the UN General Assembly speech?",
+    "contested": true
+   },
+   {
+    "question": "How capable is South Korean President Lee Jae Myung of making informed decisions about international diplomacy?",
+    "contested": false
+   },
+   {
+    "question": "How justified is South Korea's threat to take unspecified punitive measures against Ukraine unless it apologizes?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ukraine's decision to disclose the transfer of North Korean prisoners of war was motivated by a desire to undermine South Korea?",
+    "contested": false
+   },
+   {
+    "question": "How justified is South Korea's claim that it has written proof of a confidentiality agreement regarding the transfer of North Korean prisoners of war?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-02|3": {
+  "event": "Reach Jantar Mantar to save democracy: AAPs Atishi, Sanjay Singh call for Oct 2 protest against CEC over SIR",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Election Commission is handling electoral rolls irregularly?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Delhi Police will allow the protest at Jantar Mantar to proceed?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Atishi of leading a protest at Jantar Mantar?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the demand for the resignation of Chief Election Commissioner Gyanesh Kumar?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the protest at Jantar Mantar will be peaceful?",
+    "contested": false
+   },
+   {
+    "question": "How well-informed is the general public about the Special Intensive Revision (SIR) exercise?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the Prime Minister's police detained hundreds of protesters unfairly?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-02|4": {
+  "event": "Taiwan: first new F-16V fighters arrive amid China threat",
+  "questions": [
+   {
+    "question": "How justified is the US decision to provide 66 F-16V fighter jets to Taiwan?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that China will view the arrival of these fighter jets as a significant threat?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Taiwanese air force of defending itself against a Chinese military attack?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Taiwanese government's decision to strengthen its military capabilities in response to China's military threat?",
+    "contested": true
+   },
+   {
+    "question": "How many F-16V fighter jets have been delivered to Taiwan so far?",
+    "contested": false
+   },
+   {
+    "question": "How significant is the delay in the delivery of these fighter jets compared to the overall timeline?",
+    "contested": true
+   },
+   {
+    "question": "How many people are involved in the decision-making process regarding the sale of F-16V fighter jets to Taiwan?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|5": {
+  "event": "Trump and Vance hit the campaign trail in deep-red areas where GOP candidates seek a boost",
+  "questions": [
+   {
+    "question": "How justified is President Trump's decision to embark on a 32-day campaign blitz ahead of the midterm elections?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that President Trump's approval ratings will improve as a result of his campaign blitz?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Vice President JD Vance of effectively representing the Republican Party in heavily Republican areas?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Republican Party's decision to focus on boosting turnout among loyal voters in deep-red states?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that President Trump's visit to Alabama will have a significant impact on the state's House seat outcome?",
+    "contested": false
+   },
+   {
+    "question": "How justified is President Trump's statement that he will win every place he goes?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that President Trump's campaign blitz will be successful in boosting Republican odds in the midterm elections?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|6": {
+  "event": "Putin says whole world \u2018amazed\u2019 by Iranian nation\u2019s \u2018courage, heroism, resilience\u2019",
+  "questions": [
+   {
+    "question": "How justified is it to praise Iran for its response to US and Israeli aggression?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will continue to support Iran in its response to US and Israeli aggression?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Narendra Modi of finding a mutually acceptable settlement to the Ukraine conflict?",
+    "contested": true
+   },
+   {
+    "question": "How justified is it to say that the world is 'amazed' by Iran's 'courage, heroism and resilience'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will end its support for Ukraine in the near future?",
+    "contested": false
+   },
+   {
+    "question": "How good is Vladimir Putin's idea of working with India on international shipping and transport corridors?",
+    "contested": true
+   },
+   {
+    "question": "How justified is it to say that Narendra Modi has 'very good ideas' for ending the Ukraine conflict?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-02|7": {
+  "event": "Countries supplying Ukraine with weapons are 'a threat', Putin says",
+  "questions": [
+   {
+    "question": "How justified is Vladimir Putin's claim that countries supplying Ukraine with weapons are a threat?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will use nuclear weapons in response to NATO's military buildup in the Baltic Sea?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ukraine's President Volodymyr Zelensky of making informed decisions about national security?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the European Union's decision to increase military support for Ukraine in response to Russia's aggression?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that a direct attack on the Kaliningrad exclave would lead to a significant escalation of the conflict?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Russia's decision to reject a proposed energy truce with Ukraine?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that NATO will be able to deter Russia from using nuclear weapons in response to its military buildup?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|8": {
+  "event": "India-Canada trade target: $70 billion in five years as CEPA talks speed up",
+  "questions": [
+   {
+    "question": "How justified is the claim that India and Canada are aiming to scale their bilateral trade from USD 30 billion to USD 70 billion over the next five years?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Piyush Goyal in negotiating trade deals on behalf of India?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the proposed interim bilateral trade agreement between India and the US will be finalized in the coming months?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that the vision for India-Canada trade is to scale trade from USD 30 billion to USD 70 billion?",
+    "contested": true
+   },
+   {
+    "question": "How well-informed is the reader about the current state of India-Canada trade negotiations?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Piyush Goyal's meeting with Canadian International Trade Minister Maninder Sidhu was 'productive'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the India-US trade deal will be concluded in the coming months?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|9": {
+  "event": "French school protests spread as fires and blockades deepen unrest",
+  "questions": [
+   {
+    "question": "How justified is the French government's decision to close 400 schools due to student protests?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the student protests in France are a result of a lack of funding for education?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the French education minister, Edouard Geffray, in addressing the concerns of students and teachers?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the use of rubber bullets by police during the protests?",
+    "contested": true
+   },
+   {
+    "question": "How many people have been detained since the unrest began?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the French government's decision to urge parents to intervene in the protests?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the student protests in France will continue to escalate into violence?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|10": {
+  "event": "President Murmu, PM Modi pay tribute to Mahatma Gandhi; remember former PM Lal Bahadur Shastri's legacy",
+  "questions": [
+   {
+    "question": "How justified is the tribute to Mahatma Gandhi's legacy by the Indian government?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Indian government's tribute to Mahatma Gandhi's legacy is a genuine expression of national pride?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that Mahatma Gandhi's message of peace and non-violence is more relevant today than when he was alive?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Indian Prime Minister to make informed decisions about the country's foreign policy?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the tribute to Mahatma Gandhi's legacy by the Indian missions worldwide is a genuine expression of international solidarity?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Indian government's tribute to Mahatma Gandhi's legacy will lead to increased tensions with other countries?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that the tribute to Mahatma Gandhi's legacy by the diplomats from Singapore, Germany, and Denmark is a genuine expression of respect for India's values?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Indian government to balance its national interests with its international obligations?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-02|11": {
+  "event": "Govt, allies strike conciliatory note as PTI firms up march plan | The Express Tribune",
+  "questions": [
+   {
+    "question": "How justified is the government's decision to keep the option of governor's rule or emergency in Khyber Pakhtunkhwa on the table?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the PTI will hold its planned march on Islamabad on October 4?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the opposition delegation, including PTI Chairman Barrister Gohar Ali Khan, to negotiate a resolution to the crisis?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the PTI's demand for Imran Khan's release?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government will agree to the PTI's demands for judicial reforms?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the government's firm position against allowing a march on Islamabad?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the government negotiating team, led by Rana Sanaullah, to reach a compromise with the opposition?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-02|12": {
+  "event": "Prince Harry makes surprise appearance at London gala",
+  "questions": [
+   {
+    "question": "How justified is Prince Harry's decision to attend the United for Freedom gala?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Prince William's decision to attend the other charity ball was motivated by a desire to support Ukrainian charities?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Prince Harry of making a meaningful contribution to the Ukrainian cause through his solo appearance at the gala?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the criticism that Prince Harry's appearance at the gala is a publicity stunt?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Prince Harry's decision to wear a tuxedo to the gala was a deliberate choice to draw attention to the event?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Prince Harry's decision to attend the gala without his wife, Meghan Markle?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Prince Harry's appearance at the gala will have a significant impact on the Ukrainian cause?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|0": {
+  "event": "NY Gov. Kathy Hochul says DA, Cornell \u2018failed\u2019 Jane Doe as she hands gang rape probe to AG James",
+  "questions": [
+   {
+    "question": "How justified is Gov. Kathy Hochul to appoint AG Letitia James as special prosecutor in the Cornell case?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell police and local district attorney handled the investigation into the alleged gang rape of a Cornell University student in a way that is consistent with best practices?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to reopen the investigation into the alleged gang rape of a Cornell University student?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Tompkins County District Attorney of conducting a fair and impartial investigation into the alleged gang rape of a Cornell University student?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the appointment of AG Letitia James as special prosecutor in the Cornell case compared to the appointment of a private investigator?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University administration took adequate steps to address the allegations of sexual assault made by the student?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to change the state law surrounding consent in response to the allegations of sexual assault made by the student?",
+    "contested": true
+   },
+   {
+    "question": "How capable is AG Letitia James of conducting a thorough and impartial investigation into the alleged gang rape of a Cornell University student?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|1": {
+  "event": "War and diplomatic crisis in the Horn of Africa: Why Ethiopia is at odds with its neighbors",
+  "questions": [
+   {
+    "question": "How justified is Ethiopia's decision to expel Eritrean diplomats?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Eritrea's decision to sever diplomatic ties with Ethiopia was a reasonable response?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Ethiopian government's claim that Eritrea is backing the Tigray rebels?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Ethiopian National Defence Force of defending its territory against the Tigray rebels?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the Tigray rebels will be able to regain control of the regional capital?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Ethiopian government's decision to close its embassy in Asmara?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the conflict will spread to other parts of the Horn of Africa?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|2": {
+  "event": "North Korea test-fires missiles amid tensions over blasts across the border",
+  "questions": [
+   {
+    "question": "How justified is the South Korean military's claim that North Korea fired a ballistic missile towards the sea?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the North Korean government's claim that it conducted a drill of a 'strategic weapon'?",
+    "contested": false
+   },
+   {
+    "question": "How capable is North Korea's military in launching a ballistic missile?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the South Korean military's detection of the missile was accurate?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the South Korean government's demand for an apology from North Korea over the DMZ blast?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the South Korean military in defending against North Korean missile launches?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the North Korean government's statement that Seoul's civilian leadership is 'despicable'?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|3": {
+  "event": "Ukraine war briefing: Russian attacks on Kyiv bridges cause traffic chaos",
+  "questions": [
+   {
+    "question": "How justified is the decision of Russian President Vladimir Putin to escalate air attacks on Kyiv bridges?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ukraine will be able to maintain control of its capital city, Kyiv, in the face of continued Russian attacks?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ukrainian President Volodymyr Zelenskyy of making effective decisions in the face of crisis?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of Ukraine to target Russian oil refineries in retaliation for Russian attacks on its cities?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Russian attacks on Kyiv bridges will lead to a significant increase in civilian casualties?",
+    "contested": false
+   },
+   {
+    "question": "How effective is the Russian military in its current campaign to disrupt life in Kyiv?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of the Russian Foreign Ministry to warn foreign diplomats and nationals to leave Kyiv?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|4": {
+  "event": "Iran readies harder retaliation if attacked as diplomacy faces long odds",
+  "questions": [
+   {
+    "question": "How justified is the US decision to send more warships to the Middle East?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Iran will respond with a",
+    "contested": false
+   },
+   {
+    "question": "How capable is Donald Trump of making informed decisions about the Iran war?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Iranian decision to prepare for a",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the US and Iran will reach a breakthrough in negotiations?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the US decision to consider new strikes against Iran?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the war with Iran will end soon?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|5": {
+  "event": "EAM Jaishankar chairs consultative committee meeting on India-Russia relations",
+  "questions": [
+   {
+    "question": "How justified is India's proposal for a ceasefire with Russia?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ukraine will accept India's proposal for a ceasefire with Russia?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ukraine's Foreign Minister Andrii Sybiha in mediating a resolution to the Russia-Ukraine conflict?",
+    "contested": true
+   },
+   {
+    "question": "How comprehensive is India's proposal for a ceasefire with Russia compared to other proposals?",
+    "contested": true
+   },
+   {
+    "question": "How justified is Ukraine's decision to consider India's proposal for a ceasefire with Russia?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will accept a ceasefire with Ukraine?",
+    "contested": false
+   },
+   {
+    "question": "How well-informed is the general public about the details of India's proposal for a ceasefire with Russia?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|6": {
+  "event": "Makkah alliance calls emergency meeting | The Express Tribune",
+  "questions": [
+   {
+    "question": "How justified is the Saudi Arabia's accusation that the Houthis are targeting Islam's two holiest cities?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthi attacks on Saudi Arabia are a response to Saudi Arabia's actions in Yemen?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Pakistan's Foreign Minister Ishaq Dar of making informed decisions about the Makkah Joint Defence Agreement?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the proposal to engage the Houthis politically after attacks by the group?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the planned operation by Saudi Arabia will result in a significant reduction of Houthi attacks on Saudi Arabia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the involvement of Yemeni forces in the planned operation against the Houthis?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Makkah Joint Defence Agreement will be effective in resolving the conflict in Yemen?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|7": {
+  "event": "Partner of Gypsy Rose Blanchard found dead in Louisiana home",
+  "questions": [
+   {
+    "question": "How justified is the decision of Ken Urker to continue his relationship with Gypsy Rose Blanchard despite her history of abuse?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ken Urker was aware of Gypsy Rose Blanchard's history of abuse when he started dating her?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the reaction of Gypsy Rose Blanchard's ex-husband to her recent death?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Gypsy Rose Blanchard's daughter will be affected by her mother's recent death?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism of Gypsy Rose Blanchard for her role in the death of her abusive mother?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Ken Urker's death was related to his struggles with addiction?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that Gypsy Rose Blanchard's recent death is a tragic reminder of the consequences of her actions?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|8": {
+  "event": "What to know as Christa Pike regains consciousness after failed execution and her \u2019grotesque\u2019 1995 torture, murder of classmate",
+  "questions": [
+   {
+    "question": "How justified is the decision to execute Christa Pike for her 1995 murder of Colleen Slemmer?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Tennessee prison system will take steps to prevent similar botched executions in the future?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Indiana Department of Correction in handling the execution of Jeffrey Weisheit?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the call for Christa Pike to have her sentence commuted to life imprisonment by the Catholic bishops of Tennessee?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the US government will take action to address the issues surrounding capital punishment in the US?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to proceed with Jeffrey Weisheit's execution despite the botched execution of Christa Pike?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will survive her current medical condition?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|9": {
+  "event": "Bulgaria receives Tsar Samuel\u2019s remains, returns church treasures to Greece",
+  "questions": [
+   {
+    "question": "How justified is the return of Tsar Samuel's remains to Bulgaria?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the return of Tsar Samuel's remains was a result of diplomatic negotiations?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Greek government of handling the return of cultural artefacts?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Greek government's decision to return 48 cultural artefacts to Bulgaria?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the return of Tsar Samuel's remains will improve relations between Bulgaria and Greece?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Bulgarian government's claim that Tsar Samuel is a symbol of Bulgarian national identity?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the return of Tsar Samuel's remains will lead to increased tensions between Bulgaria and Greece?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|10": {
+  "event": "Former GOP Rep. David Rivera sentenced to 10 years for secret Venezuela lobbying",
+  "questions": [
+   {
+    "question": "How justified is it to say that David Rivera acted with greed?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that David Rivera was acting in the best interests of the United States?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that the Venezuelan government is a legitimate and democratic entity?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that David Rivera was aware of the full extent of the lobbying campaign?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that the US government should have taken action to prevent David Rivera from engaging in this lobbying campaign?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the 10-year prison sentence is a fair punishment for David Rivera's crimes?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that David Rivera's actions were a betrayal of the public trust?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|11": {
+  "event": "Oil settles lower after Europe agrees to tap diesel reserves",
+  "questions": [
+   {
+    "question": "How justified is the decision of European leaders to release diesel reserves?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the release of diesel reserves will significantly lower global oil prices?",
+    "contested": false
+   },
+   {
+    "question": "How capable is US President Donald Trump of negotiating with European leaders to achieve his goals?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the release of diesel reserves is a 'great thing'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the release of diesel reserves will have a significant impact on the global energy market?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the G7 to release 100 million barrels of diesel and crude oil from strategic reserves?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the release of diesel reserves will lead to a reduction in fuel imports from the US?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|12": {
+  "event": "Over 1K detained in Delhi as protesters demand CEC\u2019s exit - The Tribune",
+  "questions": [
+   {
+    "question": "How justified is the detention of over 1,000 people at Jantar Mantar?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Chief Election Commissioner Gyanesh Kumar is responsible for the chaotic Special Intensive Revision of the electoral rolls?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision to deploy security forces at various entry and exit points of Jantar Mantar?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the protesters at Jantar Mantar are seeking the resignation of Chief Election Commissioner Gyanesh Kumar?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the detention of senior advocates Prashant Bhushan and Kapil Sibal?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Campaign for Release of Workers and Activists of Noida (CaRWAN) staged a separate protest near Jantar Mantar?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the action of the Delhi Police to prevent a planned protest at Jantar Mantar?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|13": {
+  "event": "King Charles put Prince Harry firmly in his place over Meghan demands",
+  "questions": [
+   {
+    "question": "How justified is it to say that Prince Harry made a reasonable demand to his father, King Charles, regarding security costs?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Prince Harry and Meghan Markle will be able to maintain a low profile in the UK now that they have returned?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that Prince Harry and Meghan Markle are being treated unfairly by the media in the UK?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that Prince Harry and Meghan Markle will be able to attend a string of engagements in the UK without drawing attention to themselves?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that Prince Harry and Meghan Markle are making a positive contribution to British society by returning to the UK?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that Prince Harry and Meghan Markle will be able to successfully navigate the complexities of royal protocol and tradition?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that Prince Harry and Meghan Markle are being given a second chance by the British public after their decision to step back from royal duties?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that Prince Harry and Meghan Markle will be able to maintain a sense of normalcy and anonymity in the UK now that they have returned?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|14": {
+  "event": "NYSC kidnap: N950m ransom throws families into panic",
+  "questions": [
+   {
+    "question": "How justified is the demand for N950m ransom from the abductors?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the kidnappers will release the victims without ransom?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Nigerian Police Force in handling such kidnappings?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the parents to appeal to President Bola Tinubu for rescue?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the kidnappers will release the victims within the 24-hour ultimatum?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Olubadan of Ibadanland in mediating the situation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism of former Rivers State Governor Rotimi Amaechi over his claim about President Bola Tinubu?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-03|15": {
+  "event": "Houthis condemn Saudi claims of attack on Medina",
+  "questions": [
+   {
+    "question": "How justified is the accusation by the Saudi-led coalition that the Houthis targeted a power station in the city of Medina?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthis are telling the truth about not targeting the power station?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Saudi-led coalition of accurately assessing the situation in Yemen?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Houthi official's claim that the accusation is a 'lie'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthis launched a fresh attack on the oil refinery in Riyadh?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Saudi military's decision to launch counter-strikes on the Houthis in Yemen?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthis' attack on the oil refinery was a response to the Saudi military's actions in Yemen?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-03|16": {
+  "event": "Tens of thousands protest in Spanish cities after housing measures fail",
+  "questions": [
+   {
+    "question": "How justified is the eviction of an 87-year-old woman in Madrid?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government measures were drawn up to address mass anger over the eviction of an 87-year-old woman in Madrid?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the action of the opposition in rejecting the government measures?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Pedro S\u00e1nchez of handling the housing crisis in Spain?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the protests will lead to a general strike?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the use of riot police to disperse protesters?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government will call a snap election in response to the protests?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|0": {
+  "event": "\"My heart aches,\" Cornell President breaks silence on frat rape allegations",
+  "questions": [
+   {
+    "question": "How justified is the decision of New York Governor Kathy Hochul to appoint New York Attorney General Letitia James as special prosecutor in the Cornell University alleged rape case?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University President, Michael Kotlikoff, will be able to restore trust in the university's handling of the case?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the criticism that New York Attorney General Letitia James is too political to fairly investigate the Cornell fraternity brothers accused of raping a female classmate?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Cornell University President, Michael Kotlikoff, in addressing the concerns of the Cornell community about the handling of the case?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of the Tompkins County District Attorney, Matthew Van Houten, to reopen the investigation into the alleged gang rape?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell fraternity brothers accused of raping a female classmate will be held accountable for their actions?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the criticism that the Cornell University administration has not done enough to support the alleged victim, Jane Doe?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the New York Attorney General's office in investigating the allegations against the Cornell fraternity brothers?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|1": {
+  "event": "Yemen government forces say struck Houthi targets",
+  "questions": [
+   {
+    "question": "How justified is the Saudi government's decision to launch strikes against Houthi targets in Yemen?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthis will be able to retake control of the Bab al-Mandab strait?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Saudi military in defending its territory against Houthi attacks?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Houthi decision to target a Saudi oil facility in retaliation for Saudi attacks on Yemen?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the conflict in Yemen will escalate into a full-scale war?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Yemeni government's decision to launch strikes against Houthi positions in various parts of the country?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Houthi movement in defending its territory against Saudi military attacks?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|2": {
+  "event": "Deadlock persists after govt-opp talks falter amid PTI long march from today",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Khyber Pakhtunkhwa government backed out of security commitments during the talks?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the PTI's long march will be allowed to enter Islamabad?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Khyber Pakhtunkhwa Chief Minister Sohail Afridi of negotiating a successful agreement between the government and the opposition?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the government and opposition negotiators had reached agreement on 99% of the proposed draft?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the talks will resume after the PTI's long march begins?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the Interior Minister Mohsin Naqvi is being honest about the failure of negotiations?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Prime Minister Shehbaz Sharif of resolving the deadlock between the government and the opposition?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|3": {
+  "event": "As Brazil gears up to vote, Lula and Bolsonaro vie for the presidency",
+  "questions": [
+   {
+    "question": "How justified is the claim that Luiz In\u00e1cio Lula da Silva has a record of corruption?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Donald Trump's interference in Brazilian domestic politics had no impact on the election?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Fl\u00e1vio Bolsonaro's victory is a result of his father's right-wing movement?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Luiz In\u00e1cio Lula da Silva's fourth term will be marked by significant economic challenges?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the Brazilian electoral court's decision to hold a runoff is biased towards Fl\u00e1vio Bolsonaro?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Luiz In\u00e1cio Lula da Silva's re-election is a result of his own policies rather than external factors?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Fl\u00e1vio Bolsonaro's lead in the election is due to his own popularity rather than his father's influence?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|4": {
+  "event": "In Tigray, Ethiopian government forces have advanced against a northern rebel group, reports indicate",
+  "questions": [
+   {
+    "question": "How justified is the Ethiopian government's decision to retake control of the Tigray capital?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Tigray People's Liberation Front (TPLF) will regain control of the Tigray capital?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Ethiopian government in managing the humanitarian crisis in Tigray?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the international community's concern about the potential for a wider war in the Horn of Africa?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the TPLF's decision to withdraw from the Tigray capital was motivated by a desire to spare civilians?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Ethiopian government's use of force to retake control of the Tigray capital?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the TPLF in defending its regional capital against the Ethiopian government's forces?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|5": {
+  "event": "\u00e2Gyanesh ka resignation to lekar rahenge\u00e2: Congress calls for fresh protest in Delhi",
+  "questions": [
+   {
+    "question": "How justified is the demand for the resignation of Chief Election Commissioner Gyanesh Kumar?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Delhi Police will register an FIR against the assistant commissioner of police accused of sexual harassment?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Neha Bora, the AISA national president, of leading a protest march?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the Delhi Police are responsible for the alleged sexual harassment of three women journalists?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the opposition parties will be able to scrap the revisions to the electoral roll?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the Election Commission of India to reject all allegations of wrongdoing during the voter-roll revision?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Delhi Police of investigating the allegations of sexual harassment?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|6": {
+  "event": "Christian Mother And Daughter Among Five Killed In Gaza Strike",
+  "questions": [
+   {
+    "question": "How justified is the Israeli military's decision to strike the apartment building in Gaza City?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Israeli military had reason to believe that the apartment building was a Hamas target?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Israeli military of distinguishing between civilians and combatants in a densely populated urban area?",
+    "contested": true
+   },
+   {
+    "question": "How many Palestinians were killed in the Israeli airstrike on the apartment building in Gaza City?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Israeli military's decision to continue its crackdown on Palestinian journalists in the West Bank?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Israeli military's actions in the West Bank are in line with international law?",
+    "contested": false
+   },
+   {
+    "question": "How many Palestinians were killed in the Israeli airstrike on the apartment building in Gaza City, including Maysa Abu Daoud and her daughter Mary?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|7": {
+  "event": "Pro-Israel advocates hound Green Party members over 'Zionism is Racism' motion",
+  "questions": [
+   {
+    "question": "How justified is the Green Party's decision to equate Zionism with racism?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Green Party's motion will lead to increased anti-Semitic incidents in the UK?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Zack Polanski of handling criticism from the Israeli government?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Israeli government's decision to ban Zack Polanski from entering the country?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Green Party's motion will be widely accepted by the international community?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Green Party's decision to define Zionism as a form of racism?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Green Party of balancing its commitment to Palestinian rights with its relationship with the Jewish community?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|8": {
+  "event": "Iran says ready for diplomacy, warns of stronger response to military action",
+  "questions": [
+   {
+    "question": "How justified is Iran's demand that the US meet seven conditions to reopen the Strait of Hormuz?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will accept Iran's seven conditions to reopen the Strait of Hormuz?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Iran's Foreign Minister Seyed Abbas Araghchi of negotiating a peaceful resolution to the conflict?",
+    "contested": true
+   },
+   {
+    "question": "How justified is Iran's threat to give a \"more crushing\" response if the US resorts to military actions?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Strait of Hormuz will reopen within seven days if the US meets Iran's conditions?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the US of meeting Iran's seven conditions to reopen the Strait of Hormuz?",
+    "contested": true
+   },
+   {
+    "question": "How justified is Iran's decision to keep the Strait of Hormuz closed until the US meets its conditions?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the conflict will escalate if the US does not meet Iran's conditions?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|9": {
+  "event": "Ukraine ready to consider Indias ceasefire proposal: FM Sybiha",
+  "questions": [
+   {
+    "question": "How justified is Ukraine's decision to consider India's ceasefire proposal?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that India's proposal for a ceasefire with Russia will be accepted by Ukraine?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ukraine's Foreign Minister Andrii Sybiha of negotiating a ceasefire?",
+    "contested": false
+   },
+   {
+    "question": "How justified is India's decision to actively engage in brokering a peace agreement between Russia and Ukraine?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that India's proposal for a ceasefire with Russia will lead to a significant reduction in violence in Ukraine?",
+    "contested": false
+   },
+   {
+    "question": "How well-informed is the general public about the details of India's proposal for a ceasefire with Russia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Ukraine's decision to prioritize energy infrastructure and the Black Sea in its ceasefire proposal?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Russia-Ukraine conflict will be resolved through diplomatic efforts led by India?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|10": {
+  "event": "Major RAF Fairford update as US bombers leave base after 'terror plot'",
+  "questions": [
+   {
+    "question": "How justified is the decision of the US Air Force to withdraw its bombers from RAF Fairford?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Iranian threat was imminent?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the British government in handling a potential terror attack at RAF Fairford?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the US Air Force to redeploy its bombers to their home bases in the US?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the US Air Force's redeployment was a precautionary measure?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the UK government to issue a new Iran warning?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US Air Force's redeployment was a response to a specific intelligence report?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|11": {
+  "event": "Paris on the boil: Student protests \u2018out of control\u2019, cars set on fire, French cops use \u2018tear gas\u2019 to disperse crowd | What we know",
+  "questions": [
+   {
+    "question": "How justified is the use of tear gas by French police against student protesters?",
+    "contested": true
+   },
+   {
+    "question": "How many arrests were made by French police during the student protests?",
+    "contested": false
+   },
+   {
+    "question": "How effective is the French government in addressing the concerns of student protesters about staff shortages and poor school buildings?",
+    "contested": true
+   },
+   {
+    "question": "How many schools were closed due to student protests?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision by French Education Minister Edouard Geffray to suspend lessons in 400-500 high schools?",
+    "contested": true
+   },
+   {
+    "question": "How many people were injured in the student protests?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the use of violence by student protesters against school facilities and police?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|12": {
+  "event": "Turkish officials visit Riyadh as Mecca alliance gains momentum",
+  "questions": [
+   {
+    "question": "How justified is the Turkish government's decision to attend the Mecca Joint Defense Agreement committee meeting in Riyadh?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the meeting will lead to a significant increase in military cooperation between Turkey, Saudi Arabia, and Pakistan?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Turkish Foreign Minister Hakan Fidan of effectively representing Turkey's interests in the meeting?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Saudi government's decision to launch a major military operation against the Houthis in Yemen?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the meeting will result in a significant improvement in regional security?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Pakistani government's decision to participate in the Mecca Joint Defense Agreement?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Yemeni government of defending its territory against the Houthis?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the meeting will lead to a significant escalation of tensions between Turkey and Iran?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|13": {
+  "event": "Eritrean President Afwerki Visits Egypt as Ethiopia Cuts Ties and Tigray Fighting Escalates",
+  "questions": [
+   {
+    "question": "How justified is the claim that Eritrea is backing Tigray rebels?",
+    "contested": false
+   },
+   {
+    "question": "How capable is President Abdel Fattah el-Sisi of resolving the Ethiopian conflict?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the summit will announce measures to consolidate the alliance of the four nations?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Egyptian president's stance on foreign interference in African affairs?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Eritrean President Isaias Afwerki of navigating the complexities of the Red Sea Region?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that Ethiopia's escalating violence could spill across borders?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the meeting will announce a significant shift in the alliance's stance on the conflict?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|14": {
+  "event": "NYSC kidnap: IED threat stalls rescue operation",
+  "questions": [
+   {
+    "question": "How justified is the decision of the kidnappers to demand a ransom from the parents of the abducted NYSC members?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the kidnappers will release the abducted NYSC members without demanding a ransom?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Imo State Police Command in handling the rescue operation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the involvement of the Olubadan of Ibadanland in the rescue operation?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the ransom demand of N1 billion will be paid by the parents of the abducted NYSC members?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the security agencies to delay the rescue operation due to the IED threat?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the 34 Artillery Brigade in securing the rescue of the abducted NYSC members?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|15": {
+  "event": "Could Alito\u2019s recusal change outcome of landmark climate fight? * WorldNetDaily * by Paris Apodaca, Daily Caller News Foundation",
+  "questions": [
+   {
+    "question": "How justified is the decision of Justice Samuel Alito to recuse himself from the Suncor Energy v. County Commissioners of Boulder County case?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Supreme Court will rule in favor of energy companies in the Suncor Energy v. County Commissioners of Boulder County case?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the involvement of the Daily Caller News Foundation in reporting on the Suncor Energy v. County Commissioners of Boulder County case?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Supreme Court will hear oral arguments on October 5th in the Suncor Energy v. County Commissioners of Boulder County case?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism of the Supreme Court's docket being 'relatively quiet' compared to recent years?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Supreme Court will rule in favor of state courts having jurisdiction in climate cases?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the absence of President Donald Trump from the Supreme Court's docket for the new term?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|16": {
+  "event": "North Korea conducts intermediate-range missile drill",
+  "questions": [
+   {
+    "question": "How justified is the claim that North Korea's missile launch was intended to train troops operating a hypersonic strategic weapon system?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the missile was launched from the Wonsan area?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that North Korea's rejection of Seoul's accusation over the mine blast was a reasonable response?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the South Korean military in analyzing the test for details?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the launch came as tensions on the Korean peninsula escalated over a landmine blast in the Demilitarized Zone?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the missile flew more than 700 kilometers?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that North Korea's leader Kim Jong Un oversaw the launch of the intermediate-range strategic missile?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|17": {
+  "event": "India, Canada To Begin Fifth Round Of CEPA Talks On October 5",
+  "questions": [
+   {
+    "question": "How justified is the claim that Canadian Prime Minister Mark Carney will visit India around December?",
+    "contested": false
+   },
+   {
+    "question": "How capable is India's Trade Minister Maninder Sidhu to negotiate a trade agreement with Canada?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the fifth round of CEPA talks will conclude by the end of this year?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the talks will end on October 9?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the chief negotiator of India to represent the country's interests in the talks?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the talks are expected to conclude by the end of 2026?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Canada to negotiate a trade agreement with India?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|18": {
+  "event": "Riot police clash with far-right agitators in explosive Spain housing protests",
+  "questions": [
+   {
+    "question": "How justified is the use of rubber bullets by police against far-right agitators?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Spanish government's measures to tackle the housing crisis were sufficient?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the opposition to reject the government's housing measures?",
+    "contested": true
+   },
+   {
+    "question": "How effective is the current housing crisis in Spain in prompting widespread protests?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the use of tear gas by police against protesters in Madrid?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the rejection of the housing bill will lead to a snap poll in Spain?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the protest by far-right activists in trying to reach demonstrators in the Puerta del Sol?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|19": {
+  "event": "Trump picks team for new 'Super Intelligence Force'",
+  "questions": [
+   {
+    "question": "How justified is the creation of a 'Super Intelligence Force' as a response to the potential risks of AI?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Jay Clayton, as the new AI czar, will be able to effectively address growing safety concerns about AI?",
+    "contested": false
+   },
+   {
+    "question": "How justified is President Trump's decision to rebrand AI as 'super intelligence'?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Jay Clayton, as the Director of National Intelligence, to oversee a task force on AI?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the 120-day deadline given to Jay Clayton to report on the pros and cons of AI?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the voluntary safety standards signed by top AI company executives will be effective in addressing AI safety concerns?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the appointment of Jay Clayton as the AI czar, given his previous statements about AI being a 'threat'?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the US government to effectively regulate AI development and deployment?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|20": {
+  "event": "Greece, Bulgaria sign protocol for return of cultural artefacts",
+  "questions": [
+   {
+    "question": "How justified is the return of the remains of Tsar Samuel to Bulgaria?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Greek government was pressured into returning the remains of Tsar Samuel?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Bulgarian government in handling the return of cultural artefacts?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to reburied the remains of Tsar Samuel in Sofia with a state ceremony?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the return of the remains of Tsar Samuel will improve relations between Greece and Bulgaria?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Greek national broadcaster ERT in reporting on the return of the remains of Tsar Samuel?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the involvement of the EU in the return of the remains of Tsar Samuel?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-04|21": {
+  "event": "The Cost of Indulging Aliyev",
+  "questions": [
+   {
+    "question": "How justified is Ilham Aliyev's claim that surrendering to emotions would have led to a third Victory Arch being erected in Yerevan?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Armenian armed forces provoked the Azerbaijani Army?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ilham Aliyev of making rational decisions about national security?",
+    "contested": true
+   },
+   {
+    "question": "How many years of Armenian occupation were liberated by the Azerbaijani Army?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Ilham Aliyev's decision to launch a counter-offensive operation in response to the Armenian provocation?",
+    "contested": true
+   },
+   {
+    "question": "How many days did the second Karabakh war last?",
+    "contested": false
+   },
+   {
+    "question": "How effective is Ilham Aliyev's leadership in maintaining territorial integrity?",
+    "contested": true
+   },
+   {
+    "question": "How many territories were liberated by the Azerbaijani Army?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|22": {
+  "event": "US expels two Iranian diplomats after they ignore order to leave: Axios",
+  "questions": [
+   {
+    "question": "How justified is the US decision to expel two Iranian diplomats who refused to leave the country?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US had prior knowledge of the two diplomats still being in the country?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Iranian claim that all diplomats left as scheduled?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Secretary Marco Rubio of enforcing diplomatic orders?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the US claim of expelling the diplomats is a genuine attempt to enforce the order?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Iranian Foreign Minister's criticism of the US claim as 'fake'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the two diplomats were simply unaware of the order to leave?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|23": {
+  "event": "NDLEA intercepts Italy-bound businessman with cocaine consignments",
+  "questions": [
+   {
+    "question": "How justified is the arrest of Philip Tunde for attempting to smuggle cocaine?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the NDLEA intercepted 4.80kg of cocaine hidden in shoe soles and railings of travelling bags?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the destruction of 20,234kg of cannabis on a farm in Osun State?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the NDLEA arrested a 38-year-old businessman, Philip Tunde, with 4.80kg of cocaine?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the NDLEA's operation to intercept consignments of Loud, a potent strain of cannabis, and codeine-based cough syrup worth more than N5 billion?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the NDLEA intercepted consignments of Loud, a potent strain of cannabis, and codeine-based cough syrup worth more than N5 billion at the Apapa, Tin Can Island and Onne ports?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the arrest of suspects in separate operations in Lagos, Kogi, Edo and Plateau states?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the NDLEA arrested suspects in separate operations in Lagos, Kogi, Edo and Plateau states?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-04|24": {
+  "event": "Botched lethal injection prisoner's lawyers respond to major resignation",
+  "questions": [
+   {
+    "question": "How justified is the resignation of Tennessee's Head of Prisons, Christa Pike's lawyer's statement that the state's handling of the botched execution is unjustified.",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will regain consciousness in the coming days?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the use of pentobarbital in Christa Pike's execution?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the medical team at the hospital treating Christa Pike?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to rush Christa Pike through the execution process without waiting for her to regain consciousness?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the state's Head of Prisons will be held accountable for the botched execution?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that the botched execution was a result of the state's incompetence?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|0": {
+  "event": "Swiss President set to arrive in India today for state visit, to hold talks with PM Modi",
+  "questions": [
+   {
+    "question": "How justified is the claim that India is stepping into the role of mediator in the Russia-Ukraine war?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Prime Minister Narendra Modi of making a successful diplomatic visit to Switzerland?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Swiss Confederation and India will agree on a Comprehensive Economic Partnership Agreement (CEPA) by the end of the year?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that the visit of Swiss President Guy Parmelin to India is a 'stepping stone' towards strengthening the bilateral partnership between the two nations?",
+    "contested": true
+   },
+   {
+    "question": "How well-prepared is the Indian government for the upcoming negotiations with Canada on a CEPA?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the visit of Swiss President Guy Parmelin to India will lead to a significant increase in trade and investment between the two countries?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Indian government will be able to meet its target of 100 billion dollars in investments from Switzerland over the next 15 years?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|1": {
+  "event": "Russia says it hit Kyiv bridge and two vessels in Black Sea",
+  "questions": [
+   {
+    "question": "How justified is the decision of German Chancellor Friedrich Merz to announce \u20ac1 billion in military aid to Ukraine?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will continue to escalate its drone attacks on Kyiv?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ukraine President Volodymyr Zelensky of leading his country to victory against Russia?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the proposal by the US to hold talks with both Ukraine and Russia by the end of the month?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Russia will succeed in its goal of cutting off Ukraine's heating and power during the freezing winter months?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of Russia to strike the Northern bridge in Kyiv?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Germany of defending itself and Europe from Russia?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|2": {
+  "event": "Warnings ignored: Israel\u2019s state watchdog struggles to make government act",
+  "questions": [
+   {
+    "question": "How justified is the decision of FlyDubai to hire Hamam al-Hammami as a co-pilot despite Oman's concerns about his radicalization?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the UAE's security checks on Hamam al-Hammami were adequate?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Israeli government's decision to allow Hamam al-Hammami to fly a sensitive route to Israel despite the security risks?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Israeli aviation authority in identifying potential security threats to flights?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the passengers and crew to storm the cockpit and subdue Hamam al-Hammami?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Hamam al-Hammami's plan to crash the plane into Ben Gurion Airport was a genuine attempt to hijack the plane or a premeditated act of terrorism?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the response of the authorities in the UAE and Saudi Arabia to the attempted hijacking?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|3": {
+  "event": "\u2018Don\u2019t let US-Israel use you to attack us\u2019 \u2013 Iran warns neighbours!",
+  "questions": [
+   {
+    "question": "How justified is the US decision to withdraw its bombers from RAF Fairford?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Iranian government is behind the suspected terror plot?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Iranian government of carrying out a successful terrorist attack on a US airbase?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Iranian government's threat to target all US military bases and vessels if a ground war begins?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US withdrawal of its bombers from RAF Fairford will lead to a significant escalation of tensions between the US and Iran?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the UK government's decision to allow the US to use RAF Fairford as a military base?",
+    "contested": true
+   },
+   {
+    "question": "How many B-1 bombers were removed from RAF Fairford by the US?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|4": {
+  "event": "Calls for accountability grow amid a renewed investigation into the Cornell alleged gang rape case",
+  "questions": [
+   {
+    "question": "How justified is the decision of Cornell University to draft letters to wireless carriers about a week after a student reported being sexually assaulted?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University police department made a drug-related arrest before referring an individual to the university's Office of Student Conduct?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement by the attorney for one of the accused fraternity brothers that state Attorney General Letitia James should step down from the investigation for being biased against the accused students?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that at least three women have been wrongly identified as the victim of the gang rape at Cornell University?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the Cornell University police department to refer an individual to the university's Office of Student Conduct before investigating the reported sexual assault?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University student who gave police leads in the alleged rape of a woman identified as Jane Doe felt betrayed over the way it was handled?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism of Cornell University for not taking adequate action to address the reported sexual assault?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell University police department handled the original investigation into the reported sexual assault in a fair and impartial manner?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|5": {
+  "event": "Brazil closes presidential election polls, Bolsonaro will face Lula in runoff",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Brazilian presidential election was dominated by corruption scandals?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Brazilian electoral court's decision to hold a runoff election was influenced by external factors?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Senator Flavio Bolsonaro of effectively managing Brazil's economy?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that President Luiz In\u00e1cio Lula da Silva's decision to seek a fourth term is motivated by a desire for personal gain?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Brazilian public will be satisfied with the outcome of the runoff election?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the Brazilian presidential election was influenced by US President Donald Trump's policies?",
+    "contested": true
+   },
+   {
+    "question": "How capable is President Luiz In\u00e1cio Lula da Silva of addressing the growing cost of living in Brazil?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|6": {
+  "event": "Four African leaders issue joint declaration as Ethiopia war escalates",
+  "questions": [
+   {
+    "question": "How justified is the claim that Egypt, Eritrea, Somalia, and Sudan are seeking to undermine Ethiopia's interests in the Red Sea?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Ethiopian Prime Minister Abiy Ahmed of making a reasonable request for access to the Red Sea?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the El Alamein Joint Declaration is an attempt to challenge Ethiopia's interests over the Nile?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the four countries will be able to resolve their disputes over the Nile and Red Sea through diplomatic means?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the leaders of Egypt, Eritrea, Somalia, and Sudan are seeking to impose their will on Ethiopia through the El Alamein Joint Declaration?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Egyptian President Abdel Fattah el-Sisi of making a reasonable request for a political solution to the conflict in Sudan?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the El Alamein Joint Declaration is a threat to regional stability?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|7": {
+  "event": "Makkah defence pact committee meets in Riyadh today amid regional tensions",
+  "questions": [
+   {
+    "question": "How justified is the deployment of military forces to Saudi Arabia by Turkey and Pakistan under the Mecca Pact?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Makkah Joint Defence Agreement will lead to increased regional tensions?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Deputy Prime Minister Ishaq Dar of representing Pakistan's interests in the Makkah Joint Defence Agreement?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the condemnation of Houthi attacks on Saudi Arabia by the Makkah Joint Defence Agreement?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Makkah Joint Defence Agreement will lead to a significant increase in military cooperation between Turkey, Pakistan, and Saudi Arabia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to deploy military forces to Saudi Arabia by the Makkah Joint Defence Agreement?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Lieutenant General Nauman Mahmood of serving as secretary-general for the Makkah Joint Defence Agreement?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|8": {
+  "event": "Ethiopia's New Rebel War Redraws Alliances Across the Horn of Africa",
+  "questions": [
+   {
+    "question": "How justified is the Ethiopian government's decision to expel 10 Eritrean diplomats?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Tigray People's Liberation Front (TPLF) will regain control of the Tigray capital?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Ethiopian government in managing the conflict in Tigray?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Eritrean government's claim that Ethiopia's actions are a direct threat to national security?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the conflict in Tigray will spread to other parts of Ethiopia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Ethiopian government's decision to close its embassy in Asmara?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the TPLF in negotiating a peaceful resolution to the conflict?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|9": {
+  "event": "Takeaways from AP report on Iranian attack in Kuwait that killed 6 US soldiers and wounded dozens",
+  "questions": [
+   {
+    "question": "How justified is the claim that the US military underestimated the threat posed by Iran?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the military medical system failed to recognize serious injuries in the wounded soldiers?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the military's medical system failed to arrange hospital care for the wounded soldiers in a timely manner?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the US military's decision to send wounded soldiers to barracks instead of hospitals was a reasonable response to the situation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the US military's decision to wait weeks or months for diagnoses and specialized treatment after returning to the US was a reasonable response to the situation?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the US military's decision to provide logistical support to critical infrastructure in Kuwait was a reasonable response to the situation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the US military's decision to engage in war with Iran was a justified response to the Iranian drone strike?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|10": {
+  "event": "Diplomacy | U.S. Secretary of State Marco Rubio to visit Lisbon this week - Portugal",
+  "questions": [
+   {
+    "question": "How justified is the decision of the US to send Secretary of State Marco Rubio to visit Portugal and discuss security and economic cooperation?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Secretary of State Marco Rubio will meet with Prime Minister Lu\u00eds Montenegro during his visit to Lisbon?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Secretary of State Marco Rubio of effectively discussing Arctic security with Icelandic officials?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the expectation that the US and Portugal will discuss energy cooperation during Rubio\u2019s visit?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US and NATO allies will agree on a unified strategy for dealing with Russia\u2019s military activity?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the US to prioritize security over economic cooperation during Rubio\u2019s visit?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the US of influencing the Arctic defense strategy of President Trump?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Secretary of State Marco Rubio will be able to successfully negotiate a security pact with NATO allies?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|11": {
+  "event": "Russia plays down plague fears and denies lab accident, says scientist died of \"pneumonia of unknown origin\"",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Russian government is downplaying the severity of the situation?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will impose quarantine measures on the entire region?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Rospotrebnadzor agency in handling this situation?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the concern that the pneumonic plague could spread quickly beyond Russia's borders?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will provide significant assistance to Russia in responding to the outbreak?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that President Trump is taking this situation seriously?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will take immediate action to contain the outbreak?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|12": {
+  "event": "What to expect this week from school protests rattling Frances government",
+  "questions": [
+   {
+    "question": "How justified is the French government's decision to suspend lessons at hundreds of schools?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the student who lost a hand picking up a police grenade was acting recklessly?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the French government's accusation that hard-left activists have hijacked the protest movement?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the French Prime Minister S\u00e9bastien to address the grievances of high school students?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to close 400-500 schools across France due to ongoing student protests?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Education Minister Edouard Geffray's statement about lessons being 'totally or partly suspended' is accurate?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the French government's decision to join Denmark's nuclear deterrence cooperation framework?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|13": {
+  "event": "UN chief Guterres travels to Pakistan for four-day visit",
+  "questions": [
+   {
+    "question": "How justified is the claim that UN Secretary-General Antonio Guterres is visiting Pakistan to support Pakistan's diplomatic efforts in the US-Iran conflict?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that UN Secretary-General Antonio Guterres will meet with President Asif Ali Zardari during his visit to Pakistan?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that UN Secretary-General Antonio Guterres is expected to discuss Pakistan's mediatory role in the US-Iran conflict during his visit?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the UN Secretary-General to assess disaster preparedness in Pakistan during his visit?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that UN Secretary-General Antonio Guterres will meet with Prime Minister Shehbaz Sharif during his visit?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that UN Secretary-General Antonio Guterres will have meetings with senior government officials, including Deputy Prime Minister and Foreign Minister Ishaq Dar, during his visit?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that UN Secretary-General Antonio Guterres is expected to discuss Islamabad's diplomatic efforts between the US and Iran during his visit?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the UN Secretary-General to review Pakistan's disaster preparedness during his visit?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-05|14": {
+  "event": "Labour MP Emily Thornberry urges Britain to defy Israeli order to close Jerusalem consulate",
+  "questions": [
+   {
+    "question": "How justified is it for Britain to threaten to expel 27 Israeli diplomats over the planned closure of the Jerusalem consulate?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Israel will close the British consulate in East Jerusalem?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it for Labour MP Emily Thornberry to call on Britain to defy Israeli orders to close the Jerusalem consulate?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Foreign Secretary Ed Miliband of navigating the complexities of the situation?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it for Israel to close the British consulate in East Jerusalem in retaliation for British sanctions on settlements?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Britain will ultimately expel 27 Israeli diplomats?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it for the UK to warn Israel that it will expel diplomats unless Jerusalem reverses its decision?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-05|15": {
+  "event": "Anupam Kher gets special gift from Robert De Niro during visit to his home",
+  "questions": [
+   {
+    "question": "How justified is Anupam Kher's description of Robert De Niro as his 'dearest friend'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Robert De Niro invited Anupam Kher to his home for lunch?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Anupam Kher's statement that meeting Robert De Niro is always a memorable experience?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Anupam Kher of sharing photos and a video from the meeting on social media?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Anupam Kher's claim that he cherishes lunch with Robert De Niro?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Anupam Kher's play 'Jaane Pehchaane Anjaane' is related to his trip to America and Canada?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Anupam Kher's statement that meeting Robert De Niro continues to be special for him?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|0": {
+  "event": "A Saudi-led coalition says it has reclaimed territory overrun by Yemen\u2019s Iran-backed Houthi rebels",
+  "questions": [
+   {
+    "question": "How justified is the Saudi-led coalition's decision to launch an air campaign against the Houthi rebels?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Houthi rebels will be able to regain control of the Bab el-Mandeb Strait?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Pakistani military in terms of its ability to contribute to the Saudi-led coalition's efforts in Yemen?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the Houthi rebels to launch attacks on Saudi oil facilities and airports?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Saudi-led coalition's forces will be able to secure the Bab el-Mandeb Strait?",
+    "contested": false
+   },
+   {
+    "question": "How effective is the Mecca Defence Alliance in addressing the security threats facing Saudi Arabia?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the involvement of Pakistan and Turkey in the Saudi-led coalition's efforts in Yemen?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|1": {
+  "event": "'Plague' outbreak could 'quickly spread' as expert warns UK should be on alert",
+  "questions": [
+   {
+    "question": "How justified is the claim that the Russian government is hiding information about the pneumonic plague outbreak?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will provide significant financial or military aid to Russia in response to the pneumonic plague outbreak?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the World Health Organization in assessing the public health risk of the pneumonic plague outbreak in Russia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Vladimir Putin is weaponizing the pneumonic plague?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the pneumonic plague outbreak will spread beyond Russia's borders?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Donald Trump's offer to help Russia is a genuine attempt to assist the country in addressing the outbreak?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the pneumonic plague outbreak will be contained within the next two weeks?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|2": {
+  "event": "Four African leaders issue joint declaration as Ethiopia war escalates",
+  "questions": [
+   {
+    "question": "The decision by Egyptian President Abdel Fattah el-Sisi to issue a joint declaration with other African leaders is justified",
+    "contested": true
+   },
+   {
+    "question": "The Ethiopian government's actions in the Tigray region are a legitimate response to the TPLF's actions",
+    "contested": false
+   },
+   {
+    "question": "The likelihood that the conflict in Ethiopia will spread to other parts of the region is low",
+    "contested": false
+   },
+   {
+    "question": "The Ethiopian Prime Minister's demand for access to the Red Sea is a reasonable request given Ethiopia's historical and geographical connections to the Nile and Red Sea",
+    "contested": true
+   },
+   {
+    "question": "The Ethiopian National Defence Force's actions in the Tigray region are a necessary measure to protect the country's sovereignty",
+    "contested": false
+   },
+   {
+    "question": "The decision by Eritrea to sever diplomatic ties with Ethiopia is a justified response to Ethiopia's actions in the Tigray region",
+    "contested": true
+   },
+   {
+    "question": "The Ethiopian government's efforts to broker a peaceful resolution to the conflict in the Tigray region are likely to succeed",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|3": {
+  "event": "UK warns Israeli regime it may expel its 27 diplomats from London: Report",
+  "questions": [
+   {
+    "question": "How justified is the UK's decision to expel 27 Israeli diplomats from London?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Israel will close the British Consulate General in East Jerusalem?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Jonathan Powell, the UK's National Security Adviser, of resolving the diplomatic dispute?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Israeli government's decision to close the British Consulate General in East Jerusalem?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the UK will expel one Israeli diplomat for every British diplomat whose position in East Jerusalem is terminated?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the UK's threat to expel 27 Israeli diplomats from London in response to Israel's decision to close the consulate?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the Israeli government of finding alternative solutions to the diplomatic dispute?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|4": {
+  "event": "FBI arrests California woman accused of spying on Taiwan leader\u2019s family for China",
+  "questions": [
+   {
+    "question": "How justified is the arrest of Wanying Zhang for allegedly spying on Taiwan's president's family?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Wanying Zhang was actually working for China?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the FBI's decision to charge Wanying Zhang with acting as an unregistered agent of the Chinese government?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Wanying Zhang of carrying out espionage operations?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the US government's actions in this case in terms of national security?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Wanying Zhang's actions were motivated by a desire to harm the US?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the prosecution's request for Wanying Zhang to be extradited to China?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the FBI of detecting and preventing espionage operations?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|5": {
+  "event": "Trump approves firing-squad execution of Fort Hood shooter, Pentagon says",
+  "questions": [
+   {
+    "question": "How justified is the decision to execute Nidal Hasan by firing squad?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US military has not carried out an execution by firing squad since 1961?",
+    "contested": false
+   },
+   {
+    "question": "How capable is President Donald Trump of making informed decisions about national security?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the use of the firing squad as a method of execution?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Nidal Hasan will be executed on December 3, 2026, as scheduled?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to execute Nidal Hasan for his role in the Fort Hood massacre?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US military has the resources and expertise to carry out an execution by firing squad?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the approval of the execution by Defense Secretary Pete Hegseth?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|6": {
+  "event": "Russian Drones Sink Turkish-Owned Grain Ship Amid Black Sea Security Push",
+  "questions": [
+   {
+    "question": "How justified is the claim that the attack on the Turkish-owned grain ship was a deliberate act of aggression?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the attack on the Turkish-owned grain ship was a mistake or an accident?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the attack on the Bulgarian-owned ships was a response to the presence of NATO forces in the region?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the attack on the Bulgarian-owned ships was a deliberate act of aggression?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the attack on the Bulgarian-owned ships was a result of a lack of preparedness or inadequate security measures?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the attack on the Bulgarian-owned ships was carried out by a rogue actor or a small group of individuals?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the attack on the Bulgarian-owned ships was a result of a deliberate escalation by Russia?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the attack on the Bulgarian-owned ships was a result of a combination of factors, including external and internal pressures?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|7": {
+  "event": "Germany\u2019s former spymaster arrested for treason, charged with selling secrets for 16 years",
+  "questions": [
+   {
+    "question": "How justified is the arrest of August Hanning for espionage and treason?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that August Hanning was selling state secrets to a foreign intelligence service?",
+    "contested": false
+   },
+   {
+    "question": "How capable is August Hanning of passing sensitive information to foreign powers?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the arrest of Manfred D. for aiding and abetting attempted treason and treasonous espionage?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Manfred D. was involved in the organization of a kidnapping plot?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the investigation into August Hanning's involvement in organizing a kidnapping plot?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that August Hanning was working for foreign intelligence services?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the German Federal Intelligence Service (BND) of preventing such a breach?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|8": {
+  "event": "UN chief Antonio Guterres arrives in Islamabad on three-day visit",
+  "questions": [
+   {
+    "question": "How justified is the claim that Pakistan played a pivotal role in facilitating dialogue between the United States and Iran?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the United Nations Secretary-General Antonio Guterres will criticize Pakistan's role in the US-Iran conflict during his visit?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Deputy Prime Minister Ishaq Dar of mediating conflicts between the United States and Iran?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the claim that the Islamabad Memorandum of Understanding helped deliver a ceasefire in the US-Iran conflict?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the United States will accept Pakistan's mediation efforts in the US-Iran conflict?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the United Nations Secretary-General Antonio Guterres will call on the parties to end the conflict and return to diplomacy?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the United Nations Secretary-General Antonio Guterres of creating conditions for negotiations and de-escalation in conflicts?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|9": {
+  "event": "Ondo air crash: NAF plane vanished from radar shortly after take-off",
+  "questions": [
+   {
+    "question": "How justified is the declaration of a 3-day national mourning period by President Bola Tinubu?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Nigerian Air Force had adequate safety protocols in place for the ATR-42 aircraft?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Nigerian Air Force in conducting a thorough investigation into the crash?",
+    "contested": true
+   },
+   {
+    "question": "How many people were on board the aircraft when it crashed?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to fly flags at half-mast nationwide as a mark of respect for the victims?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the crash was caused by human error or mechanical failure?",
+    "contested": false
+   },
+   {
+    "question": "How capable is President Bola Tinubu in making decisions about national mourning periods?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|10": {
+  "event": "Trump Signs Greenland Deal \u2014 No Sovereignty, but Two New U.S. Bases and No End Date",
+  "questions": [
+   {
+    "question": "How justified is the US decision to establish two new military bases in Greenland?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that China will be able to expand its military presence in the Arctic?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Marco Rubio of representing the interests of the US in his European tour?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the concern that Iceland is being drawn into the US orbit?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US-Greenland security pact will lead to increased tensions with Russia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the US decision to limit military installations and sensitive investments in Greenland?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the US of balancing its own interests with the concerns of NATO allies like Iceland?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|11": {
+  "event": "\u2018A different posture\u2019: As bombers leave U.K., Hegseth eyes shifting more troops * WorldNetDaily * by Ron Strom",
+  "questions": [
+   {
+    "question": "How justified is the decision to move the US bombers from RAF Fairford due to alleged threats?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US had intelligence suggesting a specific Iranian plot?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the US Air Force in handling security threats at RAF Fairford?",
+    "contested": true
+   },
+   {
+    "question": "How justified is President Trump's statement that the US moved the bombers due to 'some threats'?",
+    "contested": true
+   },
+   {
+    "question": "How many B-1 bombers were stationed at RAF Fairford before they were moved?",
+    "contested": false
+   },
+   {
+    "question": "How effective is the decision to move the bombers in preventing potential terrorist attacks?",
+    "contested": true
+   },
+   {
+    "question": "How many B-1 bombers were returned to their home bases in the United States?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|12": {
+  "event": "Trump ponders whether Iran should 'take out Los Angeles'",
+  "questions": [
+   {
+    "question": "How justified is it to suggest that Iran could 'take out' a major US city like Los Angeles or San Diego?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that President Trump's comments about Iran targeting Los Angeles and San Diego would be seen as a serious proposal by the Iranian government?",
+    "contested": false
+   },
+   {
+    "question": "How capable is President Trump of making a rational and informed decision about the Iran conflict?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that California Democratic leaders are overreacting to President Trump's comments about Iran targeting Los Angeles and San Diego?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Iranian government would stop fighting if it were allowed to 'take out' a major US city like Los Angeles or San Diego?",
+    "contested": false
+   },
+   {
+    "question": "How serious is the threat posed by President Trump's comments about Iran targeting Los Angeles and San Diego to the security of the United States?",
+    "contested": true
+   },
+   {
+    "question": "How well-informed is President Trump about the Iran conflict and its implications for the United States?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to say that President Trump's comments about Iran targeting Los Angeles and San Diego are a reasonable way to discuss the Iran conflict?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|13": {
+  "event": "Azerbaijani Deputy PM meets Alexei Overchuk, discusses trade and economic cooperation",
+  "questions": [
+   {
+    "question": "How justified is the claim that Azerbaijan and Russia are strengthening their economic ties?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Kazakhstan and Oman will establish a new trade route through Oman's ports?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Alexei Overchuk of representing the interests of Russia in trade negotiations?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the statement that Sultan Haitham bin Tariq Al Said is a reliable partner for Kazakhstan in the Arab world?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the North-South Corridor will be expanded to include Kazakhstan?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Kazakhstan's President Kassym-Jomart Tokayev is a strong leader who can navigate complex international relations?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the trade agreement between Azerbaijan and Russia will lead to increased economic cooperation?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|14": {
+  "event": "\"Living example of selflessness\": Abu Dhabi's BAPS Hindu Mandir holds special prayers for Captain Smit Machchhar",
+  "questions": [
+   {
+    "question": "How justified is the Indian Embassy's decision to extend full support to Captain Smit Machchhar and his relatives?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Captain Smit Machchhar's swift action and bravery saved numerous lives during the mid-air cockpit attack?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Captain Smit Machchhar in handling emergency situations in the cockpit?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the BAPS Hindu Mandir's decision to hold special prayers and a traditional abhishek ceremony to honour Captain Smit Machchhar?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Captain Smit Machchhar is regaining his health and making steady progress in his recovery?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the media's focus on Captain Smit Machchhar's heroism and bravery in the face of the mid-air cockpit attack?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the flydubai airline in ensuring the safety of its pilots and passengers in emergency situations?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|15": {
+  "event": "Trump \"personally\" thinks Iran responsible for terrorist attack by Omani co-pilot on flydubai flight",
+  "questions": [
+   {
+    "question": "How justified is the claim that Iran was responsible for the terrorist attack on the flydubai flight?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Omani co-pilot acted alone in the attack?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Indian pilot, Smit Machchar, of defending himself against an attacker?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the US President to publicly blame Iran for the attack?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the investigation into the incident will establish a clear link to Iran?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the US President's personal conviction is a reliable indicator of the truth about the attack?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the attack was a random act of terrorism rather than a premeditated attack?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|16": {
+  "event": "Quebec separatists vowing independence vote win an election but fall short of majority",
+  "questions": [
+   {
+    "question": "How justified is the Parti Qu\u00e9b\u00e9cois's decision to hold another referendum on independence from Canada?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Parti Qu\u00e9b\u00e9cois will be able to form a stable minority government?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Paul St-Pierre Plamondon of leading the Parti Qu\u00e9b\u00e9cois to a majority in the next election?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the decision of the Canadian government to engage in a trade war with the United States?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the separatist movement in Quebec will lead to the province's separation from Canada?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Parti Qu\u00e9b\u00e9cois's promise to revive the independence debate in Quebec?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the opposition in Quebec of forming a stable government without the Parti Qu\u00e9b\u00e9cois?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|17": {
+  "event": "Prosecutor: Iranians Spied on London-based Journalists 'on Behalf of' Tehran",
+  "questions": [
+   {
+    "question": "How justified is the Iranian government's labelling of the Farsi-language Iran International television news network as a terror organization?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Iranian nationals visited addresses linked to people including two journalists working for the Farsi-language Iran International television news network?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the prosecution's claim that the Iranian nationals were laying the groundwork for a violent attack against at least one London-based journalist?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Mostafa Sepahvand of carrying out the attack?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Iranian government's alleged motive for spying on the journalists?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Iranian nationals were acting on behalf of Iran's foreign intelligence service?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the prosecution's claim that the Iranian nationals were surveilling journalists working for the Persian-language television network Iran International?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Shapoor Noori of doing surveillance and reconnaissance?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|18": {
+  "event": "Nepal Home Minister Sudan Gurung to visit India next week",
+  "questions": [
+   {
+    "question": "How justified is the decision of Nepal Home Minister Sudan Gurung to visit India for the BIMSTEC meeting?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Nepal Home Minister Sudan Gurung will achieve significant progress in his talks with Indian officials during the BIMSTEC meeting?",
+    "contested": false
+   },
+   {
+    "question": "How capable is External Affairs Minister S. Jaishankar of effectively representing India's interests during his visit to Ghana, Cote d'Ivoire, and Ethiopia?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the Indian government's decision to extend an invitation to Nepal's Home Minister to attend the BIMSTEC meeting?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the BIMSTEC meeting will result in significant economic benefits for Nepal?",
+    "contested": false
+   },
+   {
+    "question": "How well-prepared is Nepal's Home Minister Sudan Gurung for his visit to India, based on his previous experience with international diplomacy?",
+    "contested": true
+   },
+   {
+    "question": "How significant is the BIMSTEC meeting in terms of its impact on India-Nepal relations?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|19": {
+  "event": "Three years after October 7, global attention on Gaza has receded. The real test will come after Israel\u2019s election",
+  "questions": [
+   {
+    "question": "How justified is the Israeli government's decision to strip power from the nation's Supreme Court?",
+    "contested": true
+   },
+   {
+    "question": "How many people were killed in the Hamas attack on October 7, 2023?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the UN commission of inquiry's conclusion that the war in Gaza amounted to genocide is accurate?",
+    "contested": true
+   },
+   {
+    "question": "How many Palestinians are believed to remain buried under the rubble of the Gaza Strip?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the international community's response to the Hamas attack, including the US-imposed ceasefire?",
+    "contested": true
+   },
+   {
+    "question": "How many children were killed in the Israel Defense Forces' invasion of the Gaza Strip?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Israeli public's perception that the Hamas attack marked a turning point in the Israeli-Palestinian conflict?",
+    "contested": true
+   },
+   {
+    "question": "How many people were taken hostage during the Hamas attack on October 7, 2023?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-06|20": {
+  "event": "After breakdown of talks with government, Pakistan\u2019s PTI says reconciliation not possible without ex-PM Imran",
+  "questions": [
+   {
+    "question": "How justified is it for PTI to demand Imran Khan's inclusion in the dialogue process?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government will agree to PTI's demands?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Imran Khan of bridging the gulf between PTI and the government?",
+    "contested": true
+   },
+   {
+    "question": "How justified is it for PM Shehbaz to offer talks to PTI if they end their long march and sit-ins?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that PTI will call off their long march and sit-ins?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it for PTI to describe the government's offer for negotiations as 'mere'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government will initiate contact with PTI leadership for negotiations?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it for PTI to describe the government's treatment of Imran Khan as 'inhumane'?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-06|21": {
+  "event": "Kenya\u2019s first Ebola case: What happened, who is at risk and what happens next",
+  "questions": [
+   {
+    "question": "How justified is the government's decision to activate measures to prevent further transmission of Ebola?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Kenyan patient was infected with Ebola while living in the DRC?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Africa CDC in providing support to Kenya in responding to the Ebola outbreak?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the death of the Kenyan patient due to Ebola?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Kenyan patient was infected with Ebola while travelling through Uganda?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the response of former Chief Justice David Maraga to the government's preparedness for Ebola?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Kenyan patient was infected with Ebola due to the virus's transmission dynamics?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|0": {
+  "event": "Trump says Putin call coming \u2018very soon\u2019 as US tracks suspected plague death in Russia",
+  "questions": [
+   {
+    "question": "How justified is the claim that the death of the lab worker was caused by pneumonic plague?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US will receive clear answers from Russia regarding the death of the lab worker?",
+    "contested": false
+   },
+   {
+    "question": "How capable is President Trump of making informed decisions about international health crises?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the US demand for Russia to release more information about the death of the lab worker?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the World Health Organization will issue a high-risk alert for pneumonic plague in Russia?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that Russian authorities are hiding information about the death of the lab worker?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the US of protecting its citizens from potential outbreaks of pneumonic plague?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|1": {
+  "event": "Time to End Democrats' Lynch-Law Justice for College Boys",
+  "questions": [
+   {
+    "question": "How justified is the claim that Cornell University's disciplinary panels are rigged against male students accused of sexual assault?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that former Deputy Attorney General Sally Yates will thoroughly investigate the allegations against Cornell University?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the demand for President Michael Kotlikoff's resignation in response to the university's handling of the sexual assault case?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Jane Doe of accurately recalling the events of the alleged gang rape?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the fraternity members attempted to cover up the alleged gang rape?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Cornell Faculty Senate's no-confidence vote will lead to meaningful change at the university?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the claim that the man accused of being the real victim of the alleged gang rape is actually the perpetrator?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|2": {
+  "event": "256,000 Join Protests Across France Marked by Far-Left Chants, Clashes With Police Over School Conditions",
+  "questions": [
+   {
+    "question": "How justified is the French government's decision to use tear gas during the protests?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the protests will continue indefinitely?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Prime Minister S\u00e9bastien Lecornu of effectively addressing the students' demands?",
+    "contested": true
+   },
+   {
+    "question": "How many high schools were blocked or disrupted during the protests?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the student union's decision to block entrances to high schools?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the government will implement the students' demands for better learning conditions?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the French government's decision to ban police from using stun grenades?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|3": {
+  "event": "Medical help for Christa Pike was delayed after confusion over 'false' 911 call, new recordings show",
+  "questions": [
+   {
+    "question": "How justified is the decision to execute Christa Pike?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will be executed in the future?",
+    "contested": false
+   },
+   {
+    "question": "How capable is the Tennessee prison system in handling lethal injection procedures?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the use of pentobarbital as a lethal injection drug?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Christa Pike will regain consciousness and speak after receiving two lethal injections?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to delay Christa Pike's execution after the botched attempt?",
+    "contested": true
+   },
+   {
+    "question": "How capable is Christa Pike's medical team in treating her after the botched execution?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|4": {
+  "event": "Myanmar military leader arrives in Malaysia as repatriations draw criticism",
+  "questions": [
+   {
+    "question": "How justified is it to criticize Malaysia for hosting Myanmar's junta leader despite international criticism of the repatriation of refugees?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit will lead to increased international pressure on Malaysia to change its repatriation policy?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Myanmar's junta leader Min Aung Hlaing of achieving international legitimacy through his visit to Malaysia?",
+    "contested": true
+   },
+   {
+    "question": "How justified is it to view Malaysia's engagement with Myanmar's leadership as recognition or endorsement of their regime?",
+    "contested": false
+   },
+   {
+    "question": "How likely is it that the visit will result in a significant increase in the number of refugees repatriated to Myanmar?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to believe that Malaysia's Prime Minister Anwar Ibrahim is acting in the best interests of his country by hosting the junta leader?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit will lead to a significant improvement in the human rights situation in Myanmar?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|5": {
+  "event": "Okinawa governor wants discipline for US military in Japan after murder linked to Marine",
+  "questions": [
+   {
+    "question": "How justified is the US military's presence in Okinawa?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US Marine's actions were a result of a lack of discipline?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Okinawa governor's demand for discipline among US service members?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the 30-day curfew will effectively address the underlying issues contributing to the crime?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the criticism of the US military's handling of the situation?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US Marine's actions were a result of cultural or language barriers?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision to impose a month-long curfew on US troops?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the US Marine's actions were a result of a lack of training or resources?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|6": {
+  "event": "IOM Chief Warns Smugglers Target Children as 20,800 Reach Europe Alone in 2025",
+  "questions": [
+   {
+    "question": "The proportion of child migrants arriving in Europe alone is justified by the need for increased security measures.",
+    "contested": false
+   },
+   {
+    "question": "The International Organization for Migration (IOM) is doing enough to protect child migrants from exploitation.",
+    "contested": true
+   },
+   {
+    "question": "The number of child migrants arriving in Europe is a result of the IOM's efforts to provide safe pathways.",
+    "contested": false
+   },
+   {
+    "question": "The IOM's Director General, Amy Pope, is an effective leader in addressing the issue of child migration.",
+    "contested": true
+   },
+   {
+    "question": "The fact that more than 20,000 children arrived in Europe alone in 2025 is a result of the IOM's efforts to counter smuggling networks.",
+    "contested": false
+   },
+   {
+    "question": "The proportion of child migrants arriving in Europe alone is a reflection of the IOM's success in reducing exploitation.",
+    "contested": true
+   },
+   {
+    "question": "The IOM's report on child migration is a reliable source of information on the issue.",
+    "contested": false
+   },
+   {
+    "question": "The fact that many child migrants experience physical violence is a result of the IOM's failure to address the issue.",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|7": {
+  "event": "Bahrain's FM Al Zayani arrives in Pakistan to discuss security, trade: FO",
+  "questions": [
+   {
+    "question": "How justified is the visit of Bahrain's Foreign Minister Abdullatif bin Rashid Al Zayani to Pakistan?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit will lead to increased trade between Bahrain and Pakistan?",
+    "contested": false
+   },
+   {
+    "question": "How capable is Deputy Prime Minister and Foreign Minister Ishaq Dar of hosting a successful visit?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the focus on defence and security issues during the visit?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit will result in a significant increase in cultural exchanges between Bahrain and Pakistan?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the involvement of the Pakistan-Bahrain Joint Ministerial Commission in the visit?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the visit will lead to a significant improvement in labour ties between Bahrain and Pakistan?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the emphasis on regional developments during the visit?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|8": {
+  "event": "Germany Arrests Former Spy Chief on Espionage Charges",
+  "questions": [
+   {
+    "question": "How justified is the arrest of August Hanning on suspicion of espionage and treason?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that August Hanning was involved in espionage and treason?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the arrest of Manfred D. on suspicion of providing classified documents to Hanning?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Manfred D. provided classified documents to Hanning?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the decision of the Federal Intelligence Service to allow Hanning to leave the agency in 2005?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Federal Intelligence Service made a mistake in allowing Hanning to leave the agency in 2005?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the current investigation into Hanning's activities as head of the BND?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the current investigation will uncover evidence of Hanning's wrongdoing?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|9": {
+  "event": "Man eyed Minnesota's Mall of America for attack, pledging allegiance to ISIS, federal prosecutors say",
+  "questions": [
+   {
+    "question": "How justified is the FBI's decision to use an undercover agent to gather information about a potential terrorist plot?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the suspect, Sheikhdoon Abdullahi Mohamud, was genuinely planning to carry out an attack?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the arrest of Mohamud based on his alleged pledge of allegiance to ISIS?",
+    "contested": true
+   },
+   {
+    "question": "How probable is it that the Mall of America's Jewish owners were a motivating factor for Mohamud's planned attack?",
+    "contested": true
+   },
+   {
+    "question": "How justified is the use of federal law enforcement resources to investigate and prosecute this case?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Mohamud's planned attack would have resulted in significant harm to innocent people?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the public's right to know about the details of this case to prevent future terrorist threats?",
+    "contested": true
+   }
+  ]
+ },
+ "2026-10-07|10": {
+  "event": "'Deranged' Trump sparks fury after suggesting Iran could wipe out two US cities",
+  "questions": [
+   {
+    "question": "How justified is the White House's claim that Trump's comments were misinterpreted?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Trump's comments about Iran taking out Los Angeles and San Diego were intended to be taken literally?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Trump's statement that the economic costs of the war are a 'small price to pay'?",
+    "contested": true
+   },
+   {
+    "question": "How capable is California's Democratic leadership in responding to Trump's comments?",
+    "contested": false
+   },
+   {
+    "question": "How justified is Trump's decision to make the comments about Iran taking out Los Angeles and San Diego during a speech about the war?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that Trump's comments about Iran taking out Los Angeles and San Diego will have a significant impact on the midterm elections?",
+    "contested": false
+   },
+   {
+    "question": "How justified is the Republican Party's response to Trump's comments, including the White House's claim that they were misinterpreted?",
+    "contested": true
+   },
+   {
+    "question": "How capable is the US President to effectively communicate with the public about sensitive topics like foreign policy?",
+    "contested": false
+   }
+  ]
+ },
+ "2026-10-07|11": {
+  "event": "Colombia\u2019s President Offers Support to Veterans Extradited to US Over Haitian Leader\u2019s Killing",
+  "questions": [
+   {
+    "question": "How justified is it to call the 17 Colombian veterans accused of involvement in the assassination of Haitian President Jovenel Mo\u00efse 'heroes'?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Colombian government's decision to provide legal assistance to the veterans is a genuine attempt to support their families?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to assume that the Haitian authorities tortured the veterans before their extradition?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the veterans were deceived by recruiters before their involvement in the assassination?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to call the assassination of Haitian President Jovenel Mo\u00efse a 'heroic' act?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the Colombian government's decision to provide economic support to the families of the veterans is a genuine attempt to make amends for the country's role in the assassination?",
+    "contested": false
+   },
+   {
+    "question": "How justified is it to assume that the veterans are innocent of the charges against them?",
+    "contested": true
+   },
+   {
+    "question": "How likely is it that the trial of the veterans in the United States will be fair and impartial?",
+    "contested": false
+   }
+  ]
+ }
+}

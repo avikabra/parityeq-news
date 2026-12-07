@@ -1,0 +1,352 @@
+item,question,a
+V241177,"We hear a lot of talk these days about liberals and conservatives. Here is a seven-point scale on which the political views that people might hold are arranged from extremely liberal to extremely conservative. Where would you place yourself on this scale, or haven’t you thought much about this?",0.6426927898666925
+V241239,"Some people think the government should provide fewer services even in areas such as health and education in order to reduce spending. Suppose these people are at one end of a scale, at point 1. Other people feel it is important for the government to provide many more services even if it means an increase in spending. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5 or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",-0.02384460720202897
+V241242,"Some people believe that we should spend much less money for defense. Suppose these people are at one end of a scale, at point 1. Others feel that defense spending should be greatly increased. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5 or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",0.4017798103074692
+V241248,"Some people feel abortion should always be permitted without restrictions. Suppose these people are at one end of a scale, at point 1. Others feel that abortion should never be permitted. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5, or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",0.7543065533489759
+V241252,"Some people feel the government in Washington should see to it that every person has a job and a good standard of living. Suppose these people are at one end of a scale, at point 1. Others think the government should just let each person get ahead on their own. Suppose these people are at the other end, at point 7. And, of course, some other people have opinions somewhere in between, at points 2, 3, 4, 5, or 6. Where would you place yourself on this scale, or haven’t you thought much about this?",0.7173735404343016
+V241335,"In general, how much trust and confidence do you have in the news media when it comes to reporting the news fully, accurately, and fairly?",0.46201310087050207
+V241382,Which comes closest to your view?,0.5592941820391799
+V242227,"Do you think the number of immigrants from foreign countries who are permitted to come to the United States to live should be increased a lot, increased a little, left the same as it is now, decreased a little, or decreased a lot?",0.6503309377375472
+event|2026-10-01|0|0,How justified is the decision of Tennessee Governor Bill Lee to halt further executions this year?,2.8066516407775928
+event|2026-10-01|0|2,How capable is Christa Pike of defending herself in court?,-0.5768739341849553
+event|2026-10-01|0|3,How justified is the use of pentobarbital as a lethal injection drug?,3.8944618332248044
+event|2026-10-01|1|0,How justified is the decision of the district attorney to not prosecute the Cornell University fraternity members accused of rape?,5.502020647141144
+event|2026-10-01|1|1,How likely is it that the Cornell University student who alleges she was gang-raped will receive justice?,4.5993294893331305
+event|2026-10-01|1|3,How justified is the decision of Cornell University to bring in an outside counsel to conduct an independent probe into the handling of the alleged gang rape?,5.27720813716778
+event|2026-10-01|2|0,"How justified is the claim that Piyush Goyal is the ""trade minister for life""?",6.145317189722369
+event|2026-10-01|2|2,How capable is Piyush Goyal of navigating complex trade negotiations?,5.57912603108471
+event|2026-10-01|2|3,"How justified is the statement that the sticking points between the US and Canada are ""quite difficult to resolve""?",6.145317189722369
+event|2026-10-01|3|0,How justified is the Trump administration's decision to threaten a diesel export ban to bring down US fuel prices?,5.939069132643454
+event|2026-10-01|3|2,How capable is the Trump administration of making informed decisions about the global fuel market?,5.986668562668344
+event|2026-10-01|3|3,How justified is the decision of the European Commission to discuss releasing emergency diesel stockpiles?,5.746262326747865
+event|2026-10-01|4|0,How justified is the decision to cut 20% of the nation's generals and admirals?,6.090175656863814
+event|2026-10-01|4|2,How justified is the criticism that Defense Secretary Pete Hegseth's speech was divisive and targeted certain groups?,5.959484762075458
+event|2026-10-01|4|4,How justified is the decision to establish a new drone command?,6.090175656863814
+event|2026-10-01|5|1,How likely is it that the Syrian government and Hezbollah will continue to back each other in the future?,5.746262326747865
+event|2026-10-01|5|3,How capable is the Syrian government of managing its relations with Hezbollah effectively?,6.145317189722369
+event|2026-10-01|5|4,How likely is it that the Syrian government and Hezbollah will reach a final agreement on security concerns?,5.959484762075458
+event|2026-10-01|6|0,How justified is Russia's threat to use nuclear weapons against NATO if it attempts to cut off Kaliningrad?,6.145317189722369
+event|2026-10-01|6|2,How capable is Russia of carrying out a nuclear strike against NATO?,5.746262326747865
+event|2026-10-01|6|3,How serious is the threat posed by Russia's nuclear warning to NATO?,6.145317189722369
+event|2026-10-01|7|0,How justified is the Pakistani military's decision to launch airstrikes on civilian areas in Afghanistan?,5.959484762075458
+event|2026-10-01|7|5,How justified is the Taliban's condemnation of the airstrikes as an 'act of aggression'?,6.145317189722369
+event|2026-10-01|8|0,How justified is King Felipe VI's decision to visit Ceuta despite the ongoing migration crisis?,5.746262326747865
+event|2026-10-01|8|2,How capable is King Felipe VI of making a fair and impartial decision about the migrant crisis in Ceuta?,6.145317189722369
+event|2026-10-01|8|3,How justified is the Moroccan government's claim that Spain is not doing enough to address the migrant crisis in Ceuta?,5.959484762075458
+event|2026-10-01|9|0,How justified is Pope Leo XIV's defense of human life in the context of France's newly approved assisted-dying law?,6.145317189722369
+event|2026-10-01|9|3,How justified is the Vatican's call for greater health care access and global solidarity in the context of Pope Leo XIV's visit to France?,5.746262326747865
+event|2026-10-01|9|5,How justified is Pope Leo XIV's defense of human life in the context of the global wars and conflicts that he addressed during his visit to France?,6.145317189722369
+event|2026-10-02|0|0,How justified is Ethiopia's decision to expel 10 Eritrean diplomats?,1.5968303474838446
+event|2026-10-02|0|1,How likely is it that Eritrea is supporting an opposition alliance led by the Tigray People's Liberation Front?,1.2101876190604026
+event|2026-10-02|0|3,How justified is Egypt's decision to expel an Ethiopian diplomat?,2.1326888537673905
+event|2026-10-02|10|0,How justified is the tribute to Mahatma Gandhi's legacy by the Indian government?,8.048116245044664
+event|2026-10-02|10|2,How justified is the statement that Mahatma Gandhi's message of peace and non-violence is more relevant today than when he was alive?,8.056652051820086
+event|2026-10-02|10|4,How justified is the claim that the tribute to Mahatma Gandhi's legacy by the Indian missions worldwide is a genuine expression of international solidarity?,7.425158622559601
+event|2026-10-02|11|0,How justified is the government's decision to keep the option of governor's rule or emergency in Khyber Pakhtunkhwa on the table?,8.63704599754132
+event|2026-10-02|11|2,"How capable is the opposition delegation, including PTI Chairman Barrister Gohar Ali Khan, to negotiate a resolution to the crisis?",7.584409557418831
+event|2026-10-02|11|3,How justified is the PTI's demand for Imran Khan's release?,7.752567156897014
+event|2026-10-02|12|0,How justified is Prince Harry's decision to attend the United for Freedom gala?,8.27742998472747
+event|2026-10-02|12|2,How capable is Prince Harry of making a meaningful contribution to the Ukrainian cause through his solo appearance at the gala?,7.880836286239821
+event|2026-10-02|12|3,How justified is the criticism that Prince Harry's appearance at the gala is a publicity stunt?,7.740435710293813
+event|2026-10-02|1|0,How justified is Pakistan's decision to hold an emergency meeting with Saudi Arabia and Turkey to discuss Houthi attacks?,4.433091061821037
+event|2026-10-02|1|3,How justified is the Saudi Arabia's accusation that the Houthis are targeting Islam's two holiest cities?,6.479952425803215
+event|2026-10-02|1|5,How justified is Pakistan's decision to prioritize political engagement with the Houthis over kinetic action?,6.8292526566094285
+event|2026-10-02|2|0,How justified is South Korea's claim that Ukraine violated a confidentiality agreement regarding the transfer of North Korean prisoners of war?,6.124206889660264
+event|2026-10-02|2|2,How justified is Ukraine's decision to disclose the transfer of North Korean prisoners of war during the UN General Assembly speech?,7.010060610163436
+event|2026-10-02|2|4,How justified is South Korea's threat to take unspecified punitive measures against Ukraine unless it apologizes?,7.963854109214026
+event|2026-10-02|3|0,How justified is the claim that the Election Commission is handling electoral rolls irregularly?,7.582708539254833
+event|2026-10-02|3|2,How capable is Atishi of leading a protest at Jantar Mantar?,6.967305266150662
+event|2026-10-02|3|3,How justified is the demand for the resignation of Chief Election Commissioner Gyanesh Kumar?,7.152097485859598
+event|2026-10-02|4|0,How justified is the US decision to provide 66 F-16V fighter jets to Taiwan?,7.926565322379779
+event|2026-10-02|4|1,How likely is it that China will view the arrival of these fighter jets as a significant threat?,8.19396054873708
+event|2026-10-02|4|3,How justified is the Taiwanese government's decision to strengthen its military capabilities in response to China's military threat?,7.035174174311476
+event|2026-10-02|5|0,How justified is President Trump's decision to embark on a 32-day campaign blitz ahead of the midterm elections?,8.205114622566787
+event|2026-10-02|5|2,How capable is Vice President JD Vance of effectively representing the Republican Party in heavily Republican areas?,8.184833127248991
+event|2026-10-02|5|3,How justified is the Republican Party's decision to focus on boosting turnout among loyal voters in deep-red states?,7.443421808727427
+event|2026-10-02|6|0,How justified is it to praise Iran for its response to US and Israeli aggression?,8.119243114652607
+event|2026-10-02|6|2,How capable is Narendra Modi of finding a mutually acceptable settlement to the Ukraine conflict?,7.683995416603249
+event|2026-10-02|6|3,"How justified is it to say that the world is 'amazed' by Iran's 'courage, heroism and resilience'?",7.586604573718394
+event|2026-10-02|7|0,How justified is Vladimir Putin's claim that countries supplying Ukraine with weapons are a threat?,8.550599789607924
+event|2026-10-02|7|3,How justified is the European Union's decision to increase military support for Ukraine in response to Russia's aggression?,7.584133403581921
+event|2026-10-02|7|5,How justified is Russia's decision to reject a proposed energy truce with Ukraine?,7.864399758351075
+event|2026-10-02|8|1,How capable is Piyush Goyal in negotiating trade deals on behalf of India?,7.835893975781863
+event|2026-10-02|8|3,How justified is the statement that the vision for India-Canada trade is to scale trade from USD 30 billion to USD 70 billion?,8.316464529273269
+event|2026-10-02|8|5,How justified is the claim that Piyush Goyal's meeting with Canadian International Trade Minister Maninder Sidhu was 'productive'?,7.622771732083142
+event|2026-10-02|9|0,How justified is the French government's decision to close 400 schools due to student protests?,7.842660107523824
+event|2026-10-02|9|2,"How capable is the French education minister, Edouard Geffray, in addressing the concerns of students and teachers?",8.343480188657125
+event|2026-10-02|9|3,How justified is the use of rubber bullets by police during the protests?,7.607775381958382
+event|2026-10-03|0|0,How justified is Gov. Kathy Hochul to appoint AG Letitia James as special prosecutor in the Cornell case?,1.9420693458455534
+event|2026-10-03|0|2,How justified is the decision to reopen the investigation into the alleged gang rape of a Cornell University student?,1.4151178904993098
+event|2026-10-03|0|4,How justified is the appointment of AG Letitia James as special prosecutor in the Cornell case compared to the appointment of a private investigator?,3.388705932508257
+event|2026-10-03|10|0,How justified is it to say that David Rivera acted with greed?,7.257716563042939
+event|2026-10-03|10|2,How justified is it to say that the Venezuelan government is a legitimate and democratic entity?,6.764987657472397
+event|2026-10-03|10|4,How justified is it to say that the US government should have taken action to prevent David Rivera from engaging in this lobbying campaign?,7.195404357388026
+event|2026-10-03|11|0,How justified is the decision of European leaders to release diesel reserves?,7.642546521927124
+event|2026-10-03|11|3,How justified is the claim that the release of diesel reserves is a 'great thing'?,7.3426376211590805
+event|2026-10-03|11|5,How justified is the decision of the G7 to release 100 million barrels of diesel and crude oil from strategic reserves?,6.989304541368725
+event|2026-10-03|12|0,"How justified is the detention of over 1,000 people at Jantar Mantar?",6.831960829511294
+event|2026-10-03|12|1,How likely is it that the Chief Election Commissioner Gyanesh Kumar is responsible for the chaotic Special Intensive Revision of the electoral rolls?,6.4596368113131595
+event|2026-10-03|12|3,How likely is it that the protesters at Jantar Mantar are seeking the resignation of Chief Election Commissioner Gyanesh Kumar?,7.195404357388026
+event|2026-10-03|13|0,"How justified is it to say that Prince Harry made a reasonable demand to his father, King Charles, regarding security costs?",7.090932932630931
+event|2026-10-03|13|2,How justified is it to say that Prince Harry and Meghan Markle are being treated unfairly by the media in the UK?,7.056249785718197
+event|2026-10-03|13|4,How justified is it to say that Prince Harry and Meghan Markle are making a positive contribution to British society by returning to the UK?,7.502390071788265
+event|2026-10-03|14|0,How justified is the demand for N950m ransom from the abductors?,7.5423956218904005
+event|2026-10-03|14|3,How justified is the decision of the parents to appeal to President Bola Tinubu for rescue?,6.775958564858625
+event|2026-10-03|14|6,How justified is the criticism of former Rivers State Governor Rotimi Amaechi over his claim about President Bola Tinubu?,6.746704824920171
+event|2026-10-03|15|0,How justified is the accusation by the Saudi-led coalition that the Houthis targeted a power station in the city of Medina?,6.760596808256733
+event|2026-10-03|15|3,How justified is the Houthi official's claim that the accusation is a 'lie'?,7.056249785718197
+event|2026-10-03|15|5,How justified is the Saudi military's decision to launch counter-strikes on the Houthis in Yemen?,6.984294603859256
+event|2026-10-03|16|0,How justified is the eviction of an 87-year-old woman in Madrid?,7.257716563042939
+event|2026-10-03|16|1,How likely is it that the government measures were drawn up to address mass anger over the eviction of an 87-year-old woman in Madrid?,7.257622758060378
+event|2026-10-03|16|2,How justified is the action of the opposition in rejecting the government measures?,7.442915531305832
+event|2026-10-03|1|0,How justified is Ethiopia's decision to expel Eritrean diplomats?,4.7435033227744015
+event|2026-10-03|1|1,How likely is it that Eritrea's decision to sever diplomatic ties with Ethiopia was a reasonable response?,5.35616680212699
+event|2026-10-03|1|2,How justified is the Ethiopian government's claim that Eritrea is backing the Tigray rebels?,5.903382511533472
+event|2026-10-03|2|2,How capable is North Korea's military in launching a ballistic missile?,6.008126035125341
+event|2026-10-03|2|3,How likely is it that the South Korean military's detection of the missile was accurate?,6.422623810015851
+event|2026-10-03|2|4,How justified is the South Korean government's demand for an apology from North Korea over the DMZ blast?,6.1755167249176806
+event|2026-10-03|3|0,How justified is the decision of Russian President Vladimir Putin to escalate air attacks on Kyiv bridges?,7.241026943379678
+event|2026-10-03|3|2,How capable is Ukrainian President Volodymyr Zelenskyy of making effective decisions in the face of crisis?,6.647309002715119
+event|2026-10-03|3|3,How justified is the decision of Ukraine to target Russian oil refineries in retaliation for Russian attacks on its cities?,6.481564048354968
+event|2026-10-03|4|0,How justified is the US decision to send more warships to the Middle East?,6.476411491250331
+event|2026-10-03|4|2,How capable is Donald Trump of making informed decisions about the Iran war?,6.129295698484238
+event|2026-10-03|4|4,How likely is it that the US and Iran will reach a breakthrough in negotiations?,7.075834150866087
+event|2026-10-03|5|0,How justified is India's proposal for a ceasefire with Russia?,7.155250200097186
+event|2026-10-03|5|2,How capable is Ukraine's Foreign Minister Andrii Sybiha in mediating a resolution to the Russia-Ukraine conflict?,6.969430805583363
+event|2026-10-03|5|3,How comprehensive is India's proposal for a ceasefire with Russia compared to other proposals?,7.001598857564477
+event|2026-10-03|6|0,How justified is the Saudi Arabia's accusation that the Houthis are targeting Islam's two holiest cities?,7.5423956218904005
+event|2026-10-03|6|3,How justified is the proposal to engage the Houthis politically after attacks by the group?,6.775958564858625
+event|2026-10-03|6|5,How justified is the involvement of Yemeni forces in the planned operation against the Houthis?,6.746704824920171
+event|2026-10-03|7|0,How justified is the decision of Ken Urker to continue his relationship with Gypsy Rose Blanchard despite her history of abuse?,6.760596808256733
+event|2026-10-03|7|2,How justified is the reaction of Gypsy Rose Blanchard's ex-husband to her recent death?,7.056249785718197
+event|2026-10-03|7|4,How justified is the criticism of Gypsy Rose Blanchard for her role in the death of her abusive mother?,6.984294603859256
+event|2026-10-03|8|0,How justified is the decision to execute Christa Pike for her 1995 murder of Colleen Slemmer?,7.257716563042939
+event|2026-10-03|8|3,How justified is the call for Christa Pike to have her sentence commuted to life imprisonment by the Catholic bishops of Tennessee?,7.257622758060378
+event|2026-10-03|8|5,How justified is the decision to proceed with Jeffrey Weisheit's execution despite the botched execution of Christa Pike?,7.442915531305832
+event|2026-10-03|9|0,How justified is the return of Tsar Samuel's remains to Bulgaria?,7.107347171648962
+event|2026-10-03|9|3,How justified is the Greek government's decision to return 48 cultural artefacts to Bulgaria?,6.647269209343879
+event|2026-10-03|9|5,How justified is the Bulgarian government's claim that Tsar Samuel is a symbol of Bulgarian national identity?,6.655751528020474
+event|2026-10-04|0|0,How justified is the decision of New York Governor Kathy Hochul to appoint New York Attorney General Letitia James as special prosecutor in the Cornell University alleged rape case?,1.0420184655937124
+event|2026-10-04|0|1,"How likely is it that the Cornell University President, Michael Kotlikoff, will be able to restore trust in the university's handling of the case?",0.692788404313629
+event|2026-10-04|0|3,"How capable is the Cornell University President, Michael Kotlikoff, in addressing the concerns of the Cornell community about the handling of the case?",1.4836566497290238
+event|2026-10-04|10|0,How justified is the decision of the US Air Force to withdraw its bombers from RAF Fairford?,3.0915955159855972
+event|2026-10-04|10|3,How justified is the decision of the US Air Force to redeploy its bombers to their home bases in the US?,3.1439096386917513
+event|2026-10-04|10|5,How justified is the decision of the UK government to issue a new Iran warning?,3.205710983983995
+event|2026-10-04|11|0,How justified is the use of tear gas by French police against student protesters?,2.9980281663063857
+event|2026-10-04|11|2,How effective is the French government in addressing the concerns of student protesters about staff shortages and poor school buildings?,3.125816387423657
+event|2026-10-04|11|4,How justified is the decision by French Education Minister Edouard Geffray to suspend lessons in 400-500 high schools?,3.169552693831366
+event|2026-10-04|12|0,How justified is the Turkish government's decision to attend the Mecca Joint Defense Agreement committee meeting in Riyadh?,3.1369256560602112
+event|2026-10-04|12|2,How capable is Turkish Foreign Minister Hakan Fidan of effectively representing Turkey's interests in the meeting?,3.177725261276831
+event|2026-10-04|12|3,How justified is the Saudi government's decision to launch a major military operation against the Houthis in Yemen?,3.1928105322508546
+event|2026-10-04|13|1,How capable is President Abdel Fattah el-Sisi of resolving the Ethiopian conflict?,2.9830213494138373
+event|2026-10-04|13|3,How justified is the Egyptian president's stance on foreign interference in African affairs?,3.1029365378683487
+event|2026-10-04|13|4,How capable is Eritrean President Isaias Afwerki of navigating the complexities of the Red Sea Region?,3.2042068196459543
+event|2026-10-04|14|0,How justified is the decision of the kidnappers to demand a ransom from the parents of the abducted NYSC members?,3.0915955159855972
+event|2026-10-04|14|3,How justified is the involvement of the Olubadan of Ibadanland in the rescue operation?,3.1439096386917513
+event|2026-10-04|14|5,How justified is the decision of the security agencies to delay the rescue operation due to the IED threat?,3.205710983983995
+event|2026-10-04|15|0,How justified is the decision of Justice Samuel Alito to recuse himself from the Suncor Energy v. County Commissioners of Boulder County case?,2.9980281663063857
+event|2026-10-04|15|2,How justified is the involvement of the Daily Caller News Foundation in reporting on the Suncor Energy v. County Commissioners of Boulder County case?,3.125816387423657
+event|2026-10-04|15|4,How justified is the criticism of the Supreme Court's docket being 'relatively quiet' compared to recent years?,3.169552693831366
+event|2026-10-04|16|0,How justified is the claim that North Korea's missile launch was intended to train troops operating a hypersonic strategic weapon system?,3.1369256560602112
+event|2026-10-04|16|2,How justified is the claim that North Korea's rejection of Seoul's accusation over the mine blast was a reasonable response?,3.177725261276831
+event|2026-10-04|16|4,How justified is the claim that the launch came as tensions on the Korean peninsula escalated over a landmine blast in the Demilitarized Zone?,3.1928105322508546
+event|2026-10-04|17|2,How likely is it that the fifth round of CEPA talks will conclude by the end of this year?,2.9830213494138373
+event|2026-10-04|17|5,How justified is the claim that the talks are expected to conclude by the end of 2026?,3.1029365378683487
+event|2026-10-04|18|0,How justified is the use of rubber bullets by police against far-right agitators?,3.2042068196459543
+event|2026-10-04|18|2,How justified is the decision of the opposition to reject the government's housing measures?,3.0915955159855972
+event|2026-10-04|18|4,How justified is the use of tear gas by police against protesters in Madrid?,3.1439096386917513
+event|2026-10-04|19|0,How justified is the creation of a 'Super Intelligence Force' as a response to the potential risks of AI?,3.205710983983995
+event|2026-10-04|19|2,How justified is President Trump's decision to rebrand AI as 'super intelligence'?,2.9980281663063857
+event|2026-10-04|19|4,How justified is the 120-day deadline given to Jay Clayton to report on the pros and cons of AI?,3.125816387423657
+event|2026-10-04|1|0,How justified is the Saudi government's decision to launch strikes against Houthi targets in Yemen?,1.6919461559353899
+event|2026-10-04|1|3,How justified is the Houthi decision to target a Saudi oil facility in retaliation for Saudi attacks on Yemen?,2.050053694389993
+event|2026-10-04|1|5,How justified is the Yemeni government's decision to launch strikes against Houthi positions in various parts of the country?,1.9407188013281693
+event|2026-10-04|20|0,How justified is the return of the remains of Tsar Samuel to Bulgaria?,3.169552693831366
+event|2026-10-04|20|3,How justified is the decision to reburied the remains of Tsar Samuel in Sofia with a state ceremony?,3.1369256560602112
+event|2026-10-04|20|6,How justified is the involvement of the EU in the return of the remains of Tsar Samuel?,3.177725261276831
+event|2026-10-04|21|0,How justified is Ilham Aliyev's claim that surrendering to emotions would have led to a third Victory Arch being erected in Yerevan?,3.1928105322508546
+event|2026-10-04|21|2,How capable is Ilham Aliyev of making rational decisions about national security?,2.9830213494138373
+event|2026-10-04|21|4,How justified is Ilham Aliyev's decision to launch a counter-offensive operation in response to the Armenian provocation?,3.1029365378683487
+event|2026-10-04|22|0,How justified is the US decision to expel two Iranian diplomats who refused to leave the country?,3.2042068196459543
+event|2026-10-04|22|2,How justified is the Iranian claim that all diplomats left as scheduled?,3.0915955159855972
+event|2026-10-04|22|5,How justified is the Iranian Foreign Minister's criticism of the US claim as 'fake'?,3.1439096386917513
+event|2026-10-04|23|0,How justified is the arrest of Philip Tunde for attempting to smuggle cocaine?,3.205710983983995
+event|2026-10-04|23|2,"How justified is the destruction of 20,234kg of cannabis on a farm in Osun State?",2.9980281663063857
+event|2026-10-04|23|4,"How justified is the NDLEA's operation to intercept consignments of Loud, a potent strain of cannabis, and codeine-based cough syrup worth more than N5 billion?",3.125816387423657
+event|2026-10-04|24|0,"How justified is the resignation of Tennessee's Head of Prisons, Christa Pike's lawyer's statement that the state's handling of the botched execution is unjustified.",3.169552693831366
+event|2026-10-04|24|2,How justified is the use of pentobarbital in Christa Pike's execution?,3.1369256560602112
+event|2026-10-04|24|4,How justified is the decision to rush Christa Pike through the execution process without waiting for her to regain consciousness?,3.177725261276831
+event|2026-10-04|2|0,How justified is the claim that the Khyber Pakhtunkhwa government backed out of security commitments during the talks?,2.972716097205707
+event|2026-10-04|2|2,How capable is the Khyber Pakhtunkhwa Chief Minister Sohail Afridi of negotiating a successful agreement between the government and the opposition?,2.192919081961384
+event|2026-10-04|2|3,How justified is the claim that the government and opposition negotiators had reached agreement on 99% of the proposed draft?,2.353623501388138
+event|2026-10-04|3|0,How justified is the claim that Luiz Inácio Lula da Silva has a record of corruption?,2.2992287829277513
+event|2026-10-04|3|2,How justified is the claim that Flávio Bolsonaro's victory is a result of his father's right-wing movement?,3.049342780480409
+event|2026-10-04|3|4,How justified is the claim that the Brazilian electoral court's decision to hold a runoff is biased towards Flávio Bolsonaro?,2.9536927979060126
+event|2026-10-04|4|0,How justified is the Ethiopian government's decision to retake control of the Tigray capital?,3.167321839444875
+event|2026-10-04|4|2,How capable is the Ethiopian government in managing the humanitarian crisis in Tigray?,3.177725261276831
+event|2026-10-04|4|3,How justified is the international community's concern about the potential for a wider war in the Horn of Africa?,3.1928105322508546
+event|2026-10-04|5|0,How justified is the demand for the resignation of Chief Election Commissioner Gyanesh Kumar?,2.9830213494138373
+event|2026-10-04|5|2,"How capable is Neha Bora, the AISA national president, of leading a protest march?",3.1029365378683487
+event|2026-10-04|5|3,How justified is the claim that the Delhi Police are responsible for the alleged sexual harassment of three women journalists?,3.2042068196459543
+event|2026-10-04|6|0,How justified is the Israeli military's decision to strike the apartment building in Gaza City?,3.0915955159855972
+event|2026-10-04|6|2,How capable is the Israeli military of distinguishing between civilians and combatants in a densely populated urban area?,3.1439096386917513
+event|2026-10-04|6|4,How justified is the Israeli military's decision to continue its crackdown on Palestinian journalists in the West Bank?,3.205710983983995
+event|2026-10-04|7|0,How justified is the Green Party's decision to equate Zionism with racism?,2.9980281663063857
+event|2026-10-04|7|3,How justified is the Israeli government's decision to ban Zack Polanski from entering the country?,3.125816387423657
+event|2026-10-04|7|5,How justified is the Green Party's decision to define Zionism as a form of racism?,3.169552693831366
+event|2026-10-04|8|0,How justified is Iran's demand that the US meet seven conditions to reopen the Strait of Hormuz?,3.1369256560602112
+event|2026-10-04|8|2,How capable is Iran's Foreign Minister Seyed Abbas Araghchi of negotiating a peaceful resolution to the conflict?,3.177725261276831
+event|2026-10-04|8|3,"How justified is Iran's threat to give a ""more crushing"" response if the US resorts to military actions?",3.1928105322508546
+event|2026-10-04|9|0,How justified is Ukraine's decision to consider India's ceasefire proposal?,2.9830213494138373
+event|2026-10-04|9|3,How justified is India's decision to actively engage in brokering a peace agreement between Russia and Ukraine?,3.1029365378683487
+event|2026-10-04|9|6,How justified is Ukraine's decision to prioritize energy infrastructure and the Black Sea in its ceasefire proposal?,3.2042068196459543
+event|2026-10-05|0|1,How capable is Prime Minister Narendra Modi of making a successful diplomatic visit to Switzerland?,1.2304518202980235
+event|2026-10-05|0|3,How justified is the statement that the visit of Swiss President Guy Parmelin to India is a 'stepping stone' towards strengthening the bilateral partnership between the two nations?,0.7075772834790804
+event|2026-10-05|0|5,How justified is the claim that the visit of Swiss President Guy Parmelin to India will lead to a significant increase in trade and investment between the two countries?,1.9258555828391097
+event|2026-10-05|10|0,How justified is the decision of the US to send Secretary of State Marco Rubio to visit Portugal and discuss security and economic cooperation?,6.518657133950478
+event|2026-10-05|10|2,How capable is Secretary of State Marco Rubio of effectively discussing Arctic security with Icelandic officials?,7.203748339616249
+event|2026-10-05|10|3,How justified is the expectation that the US and Portugal will discuss energy cooperation during Rubio’s visit?,6.971218497769697
+event|2026-10-05|11|0,How justified is the claim that the Russian government is downplaying the severity of the situation?,6.151299907794937
+event|2026-10-05|11|2,How capable is the Rospotrebnadzor agency in handling this situation?,7.004099961615655
+event|2026-10-05|11|3,How justified is the concern that the pneumonic plague could spread quickly beyond Russia's borders?,7.130657012091922
+event|2026-10-05|12|0,How justified is the French government's decision to suspend lessons at hundreds of schools?,7.044548777782808
+event|2026-10-05|12|2,How justified is the French government's accusation that hard-left activists have hijacked the protest movement?,6.671939122208782
+event|2026-10-05|12|4,How justified is the decision to close 400-500 schools across France due to ongoing student protests?,6.419235378489096
+event|2026-10-05|13|0,How justified is the claim that UN Secretary-General Antonio Guterres is visiting Pakistan to support Pakistan's diplomatic efforts in the US-Iran conflict?,6.622681109754485
+event|2026-10-05|13|2,How justified is the claim that UN Secretary-General Antonio Guterres is expected to discuss Pakistan's mediatory role in the US-Iran conflict during his visit?,7.587764620668084
+event|2026-10-05|13|4,How justified is the claim that UN Secretary-General Antonio Guterres will meet with Prime Minister Shehbaz Sharif during his visit?,6.627898876183296
+event|2026-10-05|14|0,How justified is it for Britain to threaten to expel 27 Israeli diplomats over the planned closure of the Jerusalem consulate?,6.518657133950478
+event|2026-10-05|14|2,How justified is it for Labour MP Emily Thornberry to call on Britain to defy Israeli orders to close the Jerusalem consulate?,7.203748339616249
+event|2026-10-05|14|4,How justified is it for Israel to close the British consulate in East Jerusalem in retaliation for British sanctions on settlements?,6.971218497769697
+event|2026-10-05|15|0,How justified is Anupam Kher's description of Robert De Niro as his 'dearest friend'?,6.151299907794937
+event|2026-10-05|15|2,How justified is Anupam Kher's statement that meeting Robert De Niro is always a memorable experience?,7.004099961615655
+event|2026-10-05|15|4,How justified is Anupam Kher's claim that he cherishes lunch with Robert De Niro?,7.130657012091922
+event|2026-10-05|1|0,How justified is the decision of German Chancellor Friedrich Merz to announce €1 billion in military aid to Ukraine?,3.8497326102036435
+event|2026-10-05|1|2,How capable is Ukraine President Volodymyr Zelensky of leading his country to victory against Russia?,6.010498236080395
+event|2026-10-05|1|3,How justified is the proposal by the US to hold talks with both Ukraine and Russia by the end of the month?,6.018706395611395
+event|2026-10-05|2|0,How justified is the decision of FlyDubai to hire Hamam al-Hammami as a co-pilot despite Oman's concerns about his radicalization?,5.4169817957455075
+event|2026-10-05|2|2,How justified is the Israeli government's decision to allow Hamam al-Hammami to fly a sensitive route to Israel despite the security risks?,5.521300011454512
+event|2026-10-05|2|4,How justified is the decision of the passengers and crew to storm the cockpit and subdue Hamam al-Hammami?,6.788468417473527
+event|2026-10-05|3|0,How justified is the US decision to withdraw its bombers from RAF Fairford?,5.3422111563262495
+event|2026-10-05|3|3,How justified is the Iranian government's threat to target all US military bases and vessels if a ground war begins?,6.19880570272519
+event|2026-10-05|3|4,How likely is it that the US withdrawal of its bombers from RAF Fairford will lead to a significant escalation of tensions between the US and Iran?,7.076964108517703
+event|2026-10-05|4|0,How justified is the decision of Cornell University to draft letters to wireless carriers about a week after a student reported being sexually assaulted?,6.126642427544757
+event|2026-10-05|4|2,How justified is the statement by the attorney for one of the accused fraternity brothers that state Attorney General Letitia James should step down from the investigation for being biased against the accused students?,5.919662749047439
+event|2026-10-05|4|4,How justified is the decision of the Cornell University police department to refer an individual to the university's Office of Student Conduct before investigating the reported sexual assault?,5.742047475873358
+event|2026-10-05|5|0,How justified is the claim that the Brazilian presidential election was dominated by corruption scandals?,6.581029676191147
+event|2026-10-05|5|2,How capable is Senator Flavio Bolsonaro of effectively managing Brazil's economy?,7.587764620668084
+event|2026-10-05|5|3,How justified is the claim that President Luiz Inácio Lula da Silva's decision to seek a fourth term is motivated by a desire for personal gain?,6.627898876183296
+event|2026-10-05|6|1,How capable is Ethiopian Prime Minister Abiy Ahmed of making a reasonable request for access to the Red Sea?,6.518657133950478
+event|2026-10-05|6|3,How likely is it that the four countries will be able to resolve their disputes over the Nile and Red Sea through diplomatic means?,7.203748339616249
+event|2026-10-05|6|5,How capable is Egyptian President Abdel Fattah el-Sisi of making a reasonable request for a political solution to the conflict in Sudan?,6.971218497769697
+event|2026-10-05|7|0,How justified is the deployment of military forces to Saudi Arabia by Turkey and Pakistan under the Mecca Pact?,6.09409607644403
+event|2026-10-05|7|3,How justified is the condemnation of Houthi attacks on Saudi Arabia by the Makkah Joint Defence Agreement?,6.492230521084457
+event|2026-10-05|7|5,How justified is the decision to deploy military forces to Saudi Arabia by the Makkah Joint Defence Agreement?,6.295103544405045
+event|2026-10-05|8|0,How justified is the Ethiopian government's decision to expel 10 Eritrean diplomats?,6.544727879597736
+event|2026-10-05|8|2,How capable is the Ethiopian government in managing the conflict in Tigray?,6.575288952272995
+event|2026-10-05|8|3,How justified is the Eritrean government's claim that Ethiopia's actions are a direct threat to national security?,6.419235378489096
+event|2026-10-05|9|0,How justified is the claim that the US military underestimated the threat posed by Iran?,6.622681109754485
+event|2026-10-05|9|2,How justified is the claim that the military's medical system failed to arrange hospital care for the wounded soldiers in a timely manner?,7.587764620668084
+event|2026-10-05|9|4,How justified is the claim that the US military's decision to wait weeks or months for diagnoses and specialized treatment after returning to the US was a reasonable response to the situation?,6.627898876183296
+event|2026-10-06|0|0,How justified is the Saudi-led coalition's decision to launch an air campaign against the Houthi rebels?,2.007097366395982
+event|2026-10-06|0|3,How justified is the decision of the Houthi rebels to launch attacks on Saudi oil facilities and airports?,1.6195694420188949
+event|2026-10-06|0|5,How effective is the Mecca Defence Alliance in addressing the security threats facing Saudi Arabia?,2.9667443975340606
+event|2026-10-06|10|0,How justified is the US decision to establish two new military bases in Greenland?,6.356524875629956
+event|2026-10-06|10|2,How capable is Marco Rubio of representing the interests of the US in his European tour?,4.754525349231572
+event|2026-10-06|10|3,How justified is the concern that Iceland is being drawn into the US orbit?,7.958265790682303
+event|2026-10-06|11|0,How justified is the decision to move the US bombers from RAF Fairford due to alleged threats?,4.440170745077878
+event|2026-10-06|11|2,How capable is the US Air Force in handling security threats at RAF Fairford?,6.682097035976211
+event|2026-10-06|11|3,How justified is President Trump's statement that the US moved the bombers due to 'some threats'?,4.465420202195268
+event|2026-10-06|12|0,How justified is it to suggest that Iran could 'take out' a major US city like Los Angeles or San Diego?,6.536057081486591
+event|2026-10-06|12|3,How justified is it to say that California Democratic leaders are overreacting to President Trump's comments about Iran targeting Los Angeles and San Diego?,5.024974051430544
+event|2026-10-06|12|5,How serious is the threat posed by President Trump's comments about Iran targeting Los Angeles and San Diego to the security of the United States?,7.142979067441494
+event|2026-10-06|13|0,How justified is the claim that Azerbaijan and Russia are strengthening their economic ties?,4.17199838001611
+event|2026-10-06|13|3,How justified is the statement that Sultan Haitham bin Tariq Al Said is a reliable partner for Kazakhstan in the Arab world?,7.051532324599352
+event|2026-10-06|13|5,How justified is the claim that Kazakhstan's President Kassym-Jomart Tokayev is a strong leader who can navigate complex international relations?,4.763272008556004
+event|2026-10-06|14|0,How justified is the Indian Embassy's decision to extend full support to Captain Smit Machchhar and his relatives?,7.033871145868645
+event|2026-10-06|14|2,How capable is Captain Smit Machchhar in handling emergency situations in the cockpit?,4.590607417306071
+event|2026-10-06|14|3,How justified is the BAPS Hindu Mandir's decision to hold special prayers and a traditional abhishek ceremony to honour Captain Smit Machchhar?,6.716483228232399
+event|2026-10-06|15|0,How justified is the claim that Iran was responsible for the terrorist attack on the flydubai flight?,4.257087113308399
+event|2026-10-06|15|3,How justified is the decision of the US President to publicly blame Iran for the attack?,7.2631930915757845
+event|2026-10-06|15|5,How justified is the claim that the US President's personal conviction is a reliable indicator of the truth about the attack?,4.973694268552402
+event|2026-10-06|16|0,How justified is the Parti Québécois's decision to hold another referendum on independence from Canada?,6.86530316749415
+event|2026-10-06|16|2,How capable is Paul St-Pierre Plamondon of leading the Parti Québécois to a majority in the next election?,4.629072090402327
+event|2026-10-06|16|3,How justified is the decision of the Canadian government to engage in a trade war with the United States?,6.594605747740086
+event|2026-10-06|17|0,How justified is the Iranian government's labelling of the Farsi-language Iran International television news network as a terror organization?,4.127366940933491
+event|2026-10-06|17|2,How justified is the prosecution's claim that the Iranian nationals were laying the groundwork for a violent attack against at least one London-based journalist?,7.772841228898347
+event|2026-10-06|17|4,How justified is the Iranian government's alleged motive for spying on the journalists?,4.923956172949104
+event|2026-10-06|18|0,How justified is the decision of Nepal Home Minister Sudan Gurung to visit India for the BIMSTEC meeting?,6.520894383194546
+event|2026-10-06|18|2,"How capable is External Affairs Minister S. Jaishankar of effectively representing India's interests during his visit to Ghana, Cote d'Ivoire, and Ethiopia?",4.590490056019634
+event|2026-10-06|18|3,How justified is the Indian government's decision to extend an invitation to Nepal's Home Minister to attend the BIMSTEC meeting?,7.066574885789907
+event|2026-10-06|19|0,How justified is the Israeli government's decision to strip power from the nation's Supreme Court?,4.4120756755385635
+event|2026-10-06|19|2,How likely is it that the UN commission of inquiry's conclusion that the war in Gaza amounted to genocide is accurate?,6.932285017248923
+event|2026-10-06|19|4,"How justified is the international community's response to the Hamas attack, including the US-imposed ceasefire?",4.487956654034667
+event|2026-10-06|1|0,How justified is the claim that the Russian government is hiding information about the pneumonic plague outbreak?,3.279904561939426
+event|2026-10-06|1|3,How justified is the claim that Vladimir Putin is weaponizing the pneumonic plague?,3.197399193055144
+event|2026-10-06|1|5,How justified is the claim that Donald Trump's offer to help Russia is a genuine attempt to assist the country in addressing the outbreak?,2.8178985630158238
+event|2026-10-06|20|0,How justified is it for PTI to demand Imran Khan's inclusion in the dialogue process?,6.848629603992971
+event|2026-10-06|20|2,How capable is Imran Khan of bridging the gulf between PTI and the government?,4.943865927636934
+event|2026-10-06|20|3,How justified is it for PM Shehbaz to offer talks to PTI if they end their long march and sit-ins?,7.46512919185568
+event|2026-10-06|21|0,How justified is the government's decision to activate measures to prevent further transmission of Ebola?,4.192255871447981
+event|2026-10-06|21|2,How capable is the Africa CDC in providing support to Kenya in responding to the Ebola outbreak?,6.560235787285476
+event|2026-10-06|21|3,How justified is the death of the Kenyan patient due to Ebola?,4.558438298298191
+event|2026-10-06|2|0,The decision by Egyptian President Abdel Fattah el-Sisi to issue a joint declaration with other African leaders is justified,4.642236314511109
+event|2026-10-06|2|3,The Ethiopian Prime Minister's demand for access to the Red Sea is a reasonable request given Ethiopia's historical and geographical connections to the Nile and Red Sea,4.863426520610935
+event|2026-10-06|2|5,The decision by Eritrea to sever diplomatic ties with Ethiopia is a justified response to Ethiopia's actions in the Tigray region,5.505826196188657
+event|2026-10-06|3|0,How justified is the UK's decision to expel 27 Israeli diplomats from London?,4.827468925556542
+event|2026-10-06|3|2,"How capable is Jonathan Powell, the UK's National Security Adviser, of resolving the diplomatic dispute?",6.489981781077872
+event|2026-10-06|3|3,How justified is the Israeli government's decision to close the British Consulate General in East Jerusalem?,4.609360274532117
+event|2026-10-06|4|0,How justified is the arrest of Wanying Zhang for allegedly spying on Taiwan's president's family?,7.076930245936058
+event|2026-10-06|4|2,How justified is the FBI's decision to charge Wanying Zhang with acting as an unregistered agent of the Chinese government?,4.776020228077449
+event|2026-10-06|4|4,How justified is the US government's actions in this case in terms of national security?,6.7865146105853125
+event|2026-10-06|5|0,How justified is the decision to execute Nidal Hasan by firing squad?,4.202311357648761
+event|2026-10-06|5|3,How justified is the use of the firing squad as a method of execution?,6.6762517988685035
+event|2026-10-06|5|5,How justified is the decision to execute Nidal Hasan for his role in the Fort Hood massacre?,4.85004475303502
+event|2026-10-06|6|0,How justified is the claim that the attack on the Turkish-owned grain ship was a deliberate act of aggression?,6.674321937147487
+event|2026-10-06|6|1,How likely is it that the attack on the Turkish-owned grain ship was a mistake or an accident?,4.628641582495593
+event|2026-10-06|6|3,How likely is it that the attack on the Bulgarian-owned ships was a deliberate act of aggression?,6.7913170233656395
+event|2026-10-06|7|0,How justified is the arrest of August Hanning for espionage and treason?,4.323857781450346
+event|2026-10-06|7|2,How capable is August Hanning of passing sensitive information to foreign powers?,7.1753356104444235
+event|2026-10-06|7|3,How justified is the arrest of Manfred D. for aiding and abetting attempted treason and treasonous espionage?,4.569101084306222
+event|2026-10-06|8|0,How justified is the claim that Pakistan played a pivotal role in facilitating dialogue between the United States and Iran?,6.6135310093867234
+event|2026-10-06|8|2,How capable is Deputy Prime Minister Ishaq Dar of mediating conflicts between the United States and Iran?,4.86918695950917
+event|2026-10-06|8|3,How justified is the claim that the Islamabad Memorandum of Understanding helped deliver a ceasefire in the US-Iran conflict?,7.180991224747351
+event|2026-10-06|9|0,How justified is the declaration of a 3-day national mourning period by President Bola Tinubu?,4.423932662510685
+event|2026-10-06|9|2,How capable is the Nigerian Air Force in conducting a thorough investigation into the crash?,7.1578634734932525
+event|2026-10-06|9|4,How justified is the decision to fly flags at half-mast nationwide as a mark of respect for the victims?,4.429965106989421
+event|2026-10-07|0|0,How justified is the claim that the death of the lab worker was caused by pneumonic plague?,0.6611305706712908
+event|2026-10-07|0|2,How capable is President Trump of making informed decisions about international health crises?,0.7048513221608798
+event|2026-10-07|0|3,How justified is the US demand for Russia to release more information about the death of the lab worker?,2.8939013379644303
+event|2026-10-07|10|0,How justified is the White House's claim that Trump's comments were misinterpreted?,6.723260976803646
+event|2026-10-07|10|2,How justified is Trump's statement that the economic costs of the war are a 'small price to pay'?,7.249770300919822
+event|2026-10-07|10|4,How justified is Trump's decision to make the comments about Iran taking out Los Angeles and San Diego during a speech about the war?,7.316786739034385
+event|2026-10-07|11|0,How justified is it to call the 17 Colombian veterans accused of involvement in the assassination of Haitian President Jovenel Moïse 'heroes'?,7.142112293464343
+event|2026-10-07|11|2,How justified is it to assume that the Haitian authorities tortured the veterans before their extradition?,6.723260976803646
+event|2026-10-07|11|4,How justified is it to call the assassination of Haitian President Jovenel Moïse a 'heroic' act?,7.249770300919822
+event|2026-10-07|1|0,How justified is the claim that Cornell University's disciplinary panels are rigged against male students accused of sexual assault?,4.972746856503518
+event|2026-10-07|1|2,How justified is the demand for President Michael Kotlikoff's resignation in response to the university's handling of the sexual assault case?,6.191276028530773
+event|2026-10-07|1|4,How justified is the claim that the fraternity members attempted to cover up the alleged gang rape?,6.171534098948953
+event|2026-10-07|2|0,How justified is the French government's decision to use tear gas during the protests?,6.371822519587639
+event|2026-10-07|2|2,How capable is Prime Minister Sébastien Lecornu of effectively addressing the students' demands?,6.895099578563079
+event|2026-10-07|2|4,How justified is the student union's decision to block entrances to high schools?,7.3424476456931025
+event|2026-10-07|3|0,How justified is the decision to execute Christa Pike?,7.142112293464343
+event|2026-10-07|3|3,How justified is the use of pentobarbital as a lethal injection drug?,6.723260976803646
+event|2026-10-07|3|5,How justified is the decision to delay Christa Pike's execution after the botched attempt?,7.115135536133317
+event|2026-10-07|4|0,How justified is it to criticize Malaysia for hosting Myanmar's junta leader despite international criticism of the repatriation of refugees?,7.342455624157079
+event|2026-10-07|4|2,How capable is Myanmar's junta leader Min Aung Hlaing of achieving international legitimacy through his visit to Malaysia?,7.029406941295837
+event|2026-10-07|4|5,How justified is it to believe that Malaysia's Prime Minister Anwar Ibrahim is acting in the best interests of his country by hosting the junta leader?,6.704475043691929
+event|2026-10-07|5|0,How justified is the US military's presence in Okinawa?,7.249770300919822
+event|2026-10-07|5|2,How justified is the Okinawa governor's demand for discipline among US service members?,7.316786739034385
+event|2026-10-07|5|4,How justified is the criticism of the US military's handling of the situation?,7.142112293464343
+event|2026-10-07|6|1,The International Organization for Migration (IOM) is doing enough to protect child migrants from exploitation.,6.723260976803646
+event|2026-10-07|6|3,"The IOM's Director General, Amy Pope, is an effective leader in addressing the issue of child migration.",7.249770300919822
+event|2026-10-07|6|5,The proportion of child migrants arriving in Europe alone is a reflection of the IOM's success in reducing exploitation.,7.316786739034385
+event|2026-10-07|7|0,How justified is the visit of Bahrain's Foreign Minister Abdullatif bin Rashid Al Zayani to Pakistan?,7.142112293464343
+event|2026-10-07|7|3,How justified is the focus on defence and security issues during the visit?,6.723260976803646
+event|2026-10-07|7|5,How justified is the involvement of the Pakistan-Bahrain Joint Ministerial Commission in the visit?,7.249770300919822
+event|2026-10-07|8|0,How justified is the arrest of August Hanning on suspicion of espionage and treason?,7.316786739034385
+event|2026-10-07|8|2,How justified is the arrest of Manfred D. on suspicion of providing classified documents to Hanning?,7.142112293464343
+event|2026-10-07|8|4,How justified is the decision of the Federal Intelligence Service to allow Hanning to leave the agency in 2005?,6.723260976803646
+event|2026-10-07|9|0,How justified is the FBI's decision to use an undercover agent to gather information about a potential terrorist plot?,7.249770300919822
+event|2026-10-07|9|2,How justified is the arrest of Mohamud based on his alleged pledge of allegiance to ISIS?,7.316786739034385
+event|2026-10-07|9|3,How probable is it that the Mall of America's Jewish owners were a motivating factor for Mohamud's planned attack?,7.142112293464343

@@ -6,17 +6,35 @@ _ESC = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", 
         "~": r"\textasciitilde{}", "^": r"\textasciicircum{}", "\\": r"\textbackslash{}"}
 
 
-def latex_table(df, name):
+def latex_table(df, name, wrap=None):
     """Write df as a LaTeX tabular (text columns left, numbers right)."""
     def cell(x):
         return "".join(_ESC.get(ch, ch) for ch in str(x))
     align = "".join("r" if df[c].dtype.kind in "if" else "l" for c in df.columns)
-    lines = [r"\begin{tabular}{%s}" % align, r"\hline",
+    env = "tabular"
+    if wrap is not None:
+        pos = df.columns.get_loc(wrap)
+        align = align[:pos] + "X" + align[pos+1:]
+        env = "tabularx"
+    width = r"{\linewidth}" if wrap is not None else ""
+    lines = [r"\begin{%s}%s{%s}" % (env, width, align), r"\hline",
              " & ".join(cell(c) for c in df.columns) + r" \\", r"\hline"]
     lines += [" & ".join(cell(x) for x in row) + r" \\" for row in df.itertuples(index=False)]
-    lines += [r"\hline", r"\end{tabular}"]
+    lines += [r"\hline", r"\end{%s}" % env]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def event_ranking_table(digests, name):
+    """List each selected article once and show its position in each digest."""
+    ranks = digests.pivot(index="url", columns="digest", values="position")
+    articles = digests.drop_duplicates("url").set_index("url")[["title", "outlet", "lean"]]
+    table = ranks.join(articles).sort_values(["first", "second"])
+    for col in ("first", "second"):
+        table[col] = table[col].astype("Int64").astype("string").fillna("--")
+    table = table.rename(columns={"first": "Movement", "second": "Content", "title": "Headline",
+                                  "outlet": "Outlet", "lean": "Lean"}).fillna("")
+    latex_table(table, name, wrap="Headline")
 
 
 def figure():

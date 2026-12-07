@@ -67,7 +67,26 @@ def generate_questionnaire(articles, log=print):
         "\"contested\": true}, ...]}")
     got = llm.chat_json(GENERATOR_MODEL, prompt, system=GENERATOR_SYSTEM,
                         max_tokens=1024, log=log)
-    if not got or not isinstance(got.get("questions"), list):
+    questions = _valid_questions(got)
+    if questions:
+        return questions
+    item = {"type": "object", "properties": {"question": {"type": "string"},
+            "contested": {"type": "boolean"}}, "required": ["question", "contested"],
+            "additionalProperties": False}
+    schema = {"type": "object", "properties": {"questions": {
+        "type": "array", "minItems": 6, "maxItems": 8, "items": item}},
+        "required": ["questions"], "additionalProperties": False}
+    for attempt in range(llm.JSON_ATTEMPTS):
+        got = llm.chat_json(GENERATOR_MODEL, prompt, system=GENERATOR_SYSTEM, max_tokens=1024,
+                            seed=llm.SEED + attempt, log=log, response_schema=schema)
+        questions = _valid_questions(got)
+        if questions:
+            return questions
+    return None
+
+
+def _valid_questions(got):
+    if not isinstance(got, dict) or not isinstance(got.get("questions"), list):
         return None
     out = []
     for q in got["questions"]:
@@ -86,7 +105,7 @@ def levels(q):
     return len(q["options"]) if q.get("options") else SCALE
 
 
-def administer(state, questions, model=None, log=print):
+def administer(state, questions, model=None, log=print, structured_only=False):
     """The reader answers every question 1..levels(q) from its current
     state; a question with listed options shows them verbatim. One call:
     reasoning first, then the numbers (Avi 2026-11-13: reasoning before
@@ -116,9 +135,27 @@ def administer(state, questions, model=None, log=print):
         "\n\nReturn JSON: {\"reasoning\": \"...\", \"answers\": "
         "[one number per question, in order]}")
     # Room for a sentence of reasoning per question on the daily battery.
-    got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM,
-                        max_tokens=4096, log=log)
-    if not got or not isinstance(got.get("answers"), list):
+    if not structured_only:
+        got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM,
+                            max_tokens=4096, log=log)
+        answers = _aligned_answers(got, questions)
+        if answers is not None:
+            return answers
+    # Retry the same questionnaire with its response shape enforced. Extra or
+    # missing entries cannot be aligned safely and must never be guessed.
+    n = len(questions)
+    schema = {"type": "object", "properties": {
+        "reasoning": {"type": "string"},
+        "answers": {"type": "array", "items": {"type": "integer"},
+                    "minItems": n, "maxItems": n}},
+        "required": ["reasoning", "answers"], "additionalProperties": False}
+    got = llm.chat_json(model, prompt, system=ANSWER_SYSTEM, max_tokens=4096,
+                        log=log, response_schema=schema)
+    return _aligned_answers(got, questions)
+
+
+def _aligned_answers(got, questions):
+    if not isinstance(got, dict) or not isinstance(got.get("answers"), list):
         return None
     raw = got["answers"]
     if len(raw) != len(questions):

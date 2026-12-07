@@ -33,18 +33,22 @@ import csv
 import glob
 import json
 import re
+import threading
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
+from filelock import FileLock
 
 import config_digest as C
 from event_view import cluster_events
-from parityeq import flow, irt, llm, questionnaire, readers, scoring
+from parityeq import flow, irt, llm, parallel, questionnaire, readers, scoring
 from parityeq.collect import short_hash
 from parityeq.pools import _attach_hybrid_lean
 
@@ -166,25 +170,38 @@ def story_questions(day, k, arts):
         qs = questionnaire.generate_questionnaire(arts)
         if not qs:
             raise SystemExit("questionnaire generation failed for " + key)
-        store[key] = {"event": arts[0]["title"], "questions": qs}
-        EVENT_PATH.write_text(json.dumps(store, indent=1))
+        # The questionnaire prepass and ranking producer may finish different
+        # stories at the same time. Merge the newest bank before replacing it.
+        lock_dir = HERE / "data" / "cache" / "loop"
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        with FileLock(str(lock_dir / "questionnaires.lock")):
+            store = json.loads(EVENT_PATH.read_text()) if EVENT_PATH.exists() else {}
+            if key not in store:
+                store[key] = {"event": arts[0]["title"], "questions": qs}
+                staging = EVENT_PATH.with_suffix(".tmp")
+                staging.write_text(json.dumps(store, indent=1), encoding="utf-8")
+                staging.replace(EVENT_PATH)
     return [dict(q, id="event|%s|%d" % (key, i))
             for i, q in enumerate(store[key]["questions"]) if q["contested"]][:3]
 
 
 def preflight():
     """Stop early, with the fix, if Ollama is down or a model is missing."""
-    try:
-        with urllib.request.urlopen(llm.OLLAMA_HOST + "/api/tags", timeout=5) as r:
-            have = {m["name"] for m in json.load(r)["models"]}
-    except Exception:
-        raise SystemExit("Ollama is not answering at %s. Start it with: ollama serve"
-                         % llm.OLLAMA_HOST)
     need = [C.DEMOGRAPHIC_MODEL, C.EVALUATION_MODEL, questionnaire.GENERATOR_MODEL, C.EMBED_MODEL]
-    missing = [m for m in need if m not in have and m + ":latest" not in have]
-    if missing:
-        raise SystemExit("Pull the missing models first:\n" +
-                         "\n".join("  ollama pull " + m for m in missing))
+    first = None
+    for host in llm.WORKER_HOSTS or (llm.OLLAMA_HOST,):
+        try:
+            with urllib.request.urlopen(host + "/api/tags", timeout=10) as r:
+                have = {m["name"]: m["digest"] for m in json.load(r)["models"]}
+        except Exception as exc:
+            raise SystemExit(f"Ollama is not answering at {host}: {exc}")
+        versions = {m: have.get(m) or have.get(m + ":latest") for m in need}
+        missing = [m for m in need if not versions[m]]
+        if missing:
+            raise SystemExit(f"Missing models at {host}: " + ", ".join(missing))
+        if first is not None and versions != first:
+            raise SystemExit("GPU workers must serve the same model digests.")
+        first = versions
 
 
 def make_people(n, rng):
@@ -199,11 +216,15 @@ def make_people(n, rng):
     return people
 
 
-def reference(people, start, arts, cba, qs, n_anchor, model):
+def reference(people, start, arts, cba, qs, n_anchor, model, workers=0, valid_orders=None,
+              label=None, answer=None):
     """Each person's reference answers: their own answers before day 1 on the
     fixed questions, and where the full coverage (the day's whole pool) leaves
     them on the day's story questions."""
-    full = flow.reference(people, arts, cba, qs, model)
+    full = flow.reference(people, arts, cba, qs, model, workers, valid_orders, answer)
+    if label and valid_orders is not None:
+        print(f"{label}: {sum(n > 0 for n in valid_orders)}/{len(people)} usable references "
+              f"from {sum(valid_orders)} valid shuffled questionnaires.", flush=True)
     return [s + f[n_anchor:] if f else None for s, f in zip(start, full)]
 
 
@@ -211,78 +232,231 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--event", help="run once on this Window A event (e.g. E4)")
+    ap.add_argument("--workers", type=int, default=1, help="simultaneous independent readers")
+    ap.add_argument("--swap-batch", type=int, default=1, help="swaps to score concurrently")
+    ap.add_argument("--reader-batch", type=int, default=0, help="readers per exact lower-bound check")
+    ap.add_argument("--swaps-per-pass", type=int, default=0, help="movement search: shortlist by article score (0 = all)")
+    ap.add_argument("--search-passes", type=int, default=0, help="movement search: maximum passes (0 = convergence)")
+    ap.add_argument("--pipeline-days", action="store_true",
+                    help="start later readings while earlier held-out measurements are scored")
+    ap.add_argument("--reference-workers", type=int, default=0,
+                    help="overlap held-out full-coverage readings and their questionnaires")
+    ap.add_argument("--structured-held-out", action="store_true",
+                    help="require the existing answer-list schema on every post-reading held-out questionnaire")
+    ap.add_argument("--format-audit-readers", type=int, default=0,
+                    help="also run the original questionnaire policy for a fixed validation subset")
+    ap.add_argument("--steering-readers", type=int, default=C.DEMOGRAPHIC_SIZE)
+    ap.add_argument("--held-out-readers", type=int, default=C.EVALUATION_SIZE)
     args = ap.parse_args()
+    if min(args.workers, args.swap_batch, args.steering_readers, args.held_out_readers) < 1:
+        ap.error("worker, batch and sample sizes must be positive")
+    if args.steering_readers > C.DEMOGRAPHIC_SIZE or args.held_out_readers > C.EVALUATION_SIZE:
+        ap.error("requested sample exceeds the configured cohort")
+    if min(args.reader_batch, args.swaps_per_pass, args.search_passes, args.reference_workers) < 0:
+        ap.error("reader batch and search caps must be nonnegative")
+    if not 0 <= args.format_audit_readers <= args.held_out_readers:
+        ap.error("format audit size must fit in the held-out cohort")
+    if args.format_audit_readers and not args.structured_held_out:
+        ap.error("format validation requires --structured-held-out")
+    with parallel.workers(args.workers, args.swap_batch, args.reader_batch):
+        with ThreadPoolExecutor(max_workers=1) as reference_pool, \
+                ThreadPoolExecutor(max_workers=1) as digest_questionnaires, \
+                ThreadPoolExecutor(max_workers=max(1, 3*args.format_audit_readers)) as audit_pool:
+            run(args, reference_pool, digest_questionnaires, audit_pool)
+
+
+def run(args, reference_pool, digest_questionnaires, audit_pool):
     global OUT, PREFIX
     if args.event:
         args.days, OUT, PREFIX = 1, OUT / ("event_" + args.event), "event_" + args.event
     preflight()
     days = [("A", args.event)] if args.event else day_list(args.days)
     A = anchors()
-    G, H = C.DEMOGRAPHIC_SIZE, C.EVALUATION_SIZE
+    G, H = args.steering_readers, args.held_out_readers
     r = 2 * C.FLOW_REFERENCE_ORDERS
     per_day = 4 + r * G + 2 * (r + 2) * H  # about four stories' questionnaires a day
     fixed = G + H + args.days * per_day
-    search = args.days * SEARCH_DIGESTS_PER_DAY * 2 * G
+    search_digests = (2 + args.swaps_per_pass * args.search_passes
+                      if args.swaps_per_pass and args.search_passes else SEARCH_DIGESTS_PER_DAY)
+    search = args.days * search_digests * 2 * G
     print("model calls, before retries: about %d fixed (%d before day 1, %d per day) plus "
           "%d for the searches (about %d simulated digests a day at %d calls each). At about "
           "%.0f s a call that is roughly %.0f hours; finished calls replay from the cache."
-          % (fixed, G + H, per_day, search, SEARCH_DIGESTS_PER_DAY, 2 * G,
+          % (fixed, G + H, per_day, search, search_digests, 2 * G,
              SECONDS_PER_CALL, (fixed + search) * SECONDS_PER_CALL / 3600), flush=True)
 
-    people = make_people(G + H, np.random.default_rng(C.SEED))
-    demo, demo_start = flow.answer_before(people[:G], A, C.DEMOGRAPHIC_MODEL)
-    evals, eval_start = flow.answer_before(people[G:], A, C.EVALUATION_MODEL)
+    people = make_people(C.DEMOGRAPHIC_SIZE + C.EVALUATION_SIZE, np.random.default_rng(C.SEED))
+    # Always draw from the two original, disjoint cohorts. Keep original reader order.
+    rng = np.random.default_rng(C.SEED + 1)
+    demo_ids = sorted(rng.permutation(C.DEMOGRAPHIC_SIZE)[:G])
+    eval_ids = sorted(C.DEMOGRAPHIC_SIZE + rng.permutation(C.EVALUATION_SIZE)[:H])
+    demo, demo_start = flow.answer_before([people[i] for i in demo_ids], A, C.DEMOGRAPHIC_MODEL)
+    evals, eval_start = flow.answer_before([people[i] for i in eval_ids], A, C.EVALUATION_MODEL)
+    if not demo or not evals:
+        raise SystemExit("No usable baseline answers in one or both cohorts.")
+    print(f"Baseline retained {len(demo)}/{G} steering and {len(evals)}/{H} held-out readers.", flush=True)
     und = flow.undecided(eval_start, A)
     copies = {"first": list(evals), "second": list(evals)}
     answers = [(c, i, 0, q["id"], a) for c in copies for i, ans in enumerate(eval_start)
                for q, a in zip(A, ans) if a is not None]
-    digests, moves, events = [], [], []
-    for d, (window, day) in enumerate(days, start=1):
-        arts, stories = load_event(day) if args.event else load_day(window, day)
-        pool, cba = flow.article_pool(arts)
-        qs = A + [q for k, (_, story) in enumerate(stories) for q in story_questions(day, k, story)]
-        print("day %d (%s): pool of %d articles from %d stories" % (d, day, len(arts), len(stories)),
-              flush=True)
-        for topic, story in stories:
-            print("  %s: %d articles, %s" % (topic, len(story), story[0]["title"]), flush=True)
+    digests, moves, events, comparisons, ref_counts = [], [], [], [], []
+    names = [p["name"] for p in evals]
+    audit_names = set(np.random.default_rng(C.SEED + 2).permutation(names)[:args.format_audit_readers])
+    audits = []
+    audit_lock = threading.Lock()
 
-        # Stages 2-5: the two digests, from the demographic group's current state.
-        ref = reference(demo, demo_start, arts, cba, qs, len(A), C.DEMOGRAPHIC_MODEL)
-        keep = [i for i, x in enumerate(ref) if x]
-        first, total = flow.choose(arts, pool, cba, [demo[i] for i in keep],
-                                   [ref[i] for i in keep], qs)
-        second, _ = flow.choose(arts, pool, cba)
+    def held_out_answer(state, questions, model, source, day):
+        if not args.structured_held_out:
+            return questionnaire.administer(state, questions, model=model)
+        fixed = questionnaire.administer(state, questions, model=model, structured_only=True)
+        if state["name"] in audit_names:
+            original = audit_pool.submit(questionnaire.administer, state, questions, model)
+            with audit_lock:
+                audits.append((day, source, state["name"], fixed, original))
+        return fixed
+
+    pending = []
+
+    def measure_digest(states, questions, answer, day_number, copy):
+        rows = parallel.map_readers(lambda s: s and answer(s, questions, model=C.EVALUATION_MODEL), states)
+        print(f"Day {day_number} {copy} digest: {sum(a is not None for a in rows)}/{len(states)} "
+              "held-out questionnaires usable.", flush=True)
+        return rows
+
+    def collect(job):
+        d, day, name, qs, measurements, result, counts = job
+        after = measurements.result()
+        ref = result.result()
+        answers.extend((name, i, d, q["id"], a) for i, ans in enumerate(after) if ans
+                       for q, a in zip(qs, ans) if a is not None)
+        ref_counts.append((day, name, counts))
+        moves.extend((name, i, d, m, u) for i, (m, u) in
+                     enumerate(zip(flow.shift(ref, after, qs), und)))
+        if name == "second":
+            print(f"Day {d} of {len(days)} complete.", flush=True)
+
+    ranked = ranked_days(days, demo, demo_start, A, args)
+    for d, data in enumerate(prefetch_rankings(ranked, len(days), args.pipeline_days), start=1):
+        day, arts, stories, pool, cba, qs, first, second, total, steering_orders = data
+        ref_counts.append((day, "steering", steering_orders))
+        print(f"Day {d}: starting held-out evaluation.", flush=True)
+        comparisons.append((day, len(set(first) & set(second)), len(first), first == second,
+                            flow.article_score(pool, first), flow.article_score(pool, second)))
         events += [(d, day, topic, len(story), story[0]["title"], len(arts), total)
                    for topic, story in stories]
 
-        # Carry forward: the demographic group reads the first digest.
-        feed = [(arts[i], cba.get(i, [])) for i in first]
-        demo = [readers.read_feed(p, feed, model=C.DEMOGRAPHIC_MODEL) or p for p in demo]
-
         # Stage 6: each evaluation copy reads its digest from its own state.
         done = {}  # both copies reading the same digest from the same states: one set of calls
+        full_by_state = {}
+        counts_by_state = {}
+        reference_answer = partial(held_out_answer, source="full coverage", day=day)
+        digest_answer = partial(held_out_answer, source="digest", day=day)
         for name, digest in (("first", first), ("second", second)):
             digests += [(d, day, name, pos, arts[i]["title"], urlparse(arts[i]["url"]).netloc,
                          arts[i]["url"], arts[i].get("lean_article"))
                         for pos, i in enumerate(digest, 1)]
             cur = copies[name]
-            sig = (tuple(digest), json.dumps(cur, sort_keys=True, default=str))
+            start_key = json.dumps(cur, sort_keys=True, default=str)
+            sig = (tuple(digest), start_key)
             if sig not in done:
                 feed = [(arts[i], cba.get(i, [])) for i in digest]
-                ref = reference(cur, eval_start, arts, cba, qs, len(A), C.EVALUATION_MODEL)
-                new = [readers.read_feed(p, feed, model=C.EVALUATION_MODEL) for p in cur]
-                done[sig] = (ref, new, [s and questionnaire.administer(s, qs, model=C.EVALUATION_MODEL)
-                                        for s in new])
-            ref, new, after = done[sig]
+                if start_key not in full_by_state:
+                    counts_by_state[start_key] = []
+                    full_by_state[start_key] = reference_pool.submit(
+                        reference, cur, eval_start, arts, cba, qs, len(A), C.EVALUATION_MODEL,
+                        args.reference_workers, counts_by_state[start_key], f"Day {d} {name} copy",
+                        reference_answer)
+                    if not args.reference_workers:
+                        full_by_state[start_key].result()
+                new = parallel.map_readers(lambda p: readers.read_feed(p, feed, model=C.EVALUATION_MODEL), cur)
+                print(f"Day {d} {name} digest: {sum(s is not None for s in new)}/{len(cur)} "
+                      "held-out reading states ready.", flush=True)
+                measurements = digest_questionnaires.submit(measure_digest, new, qs, digest_answer, d, name)
+                if not args.pipeline_days:
+                    measurements.result()
+                done[sig] = (new, measurements)
+            new, measurements = done[sig]
             copies[name] = [s or p for s, p in zip(new, cur)]
-            moves += [(name, i, d, m, u) for i, (m, u) in
-                      enumerate(zip(flow.shift(ref, after, qs), und))]
-            answers += [(name, i, d, q["id"], a) for i, ans in enumerate(after) if ans
-                        for q, a in zip(qs, ans) if a is not None]
-    write(answers, digests, moves, events, A, sum(und))
+            # Only the selected digest changes tomorrow's state. Its independent
+            # full-coverage reference is needed when measuring movement.
+            pending.append((d, day, name, qs, measurements, full_by_state[start_key],
+                            counts_by_state[start_key]))
+        print(f"Day {d}: both held-out copies read their digests.", flush=True)
+        while pending and pending[0][4].done() and pending[0][5].done():
+            collect(pending.pop(0))
+    for job in pending:
+        collect(job)
+    write(answers, digests, moves, events, A, sum(und), comparisons, (G, H, len(demo), len(evals)),
+          (args.swaps_per_pass, args.search_passes), ref_counts, args.structured_held_out)
+    if args.format_audit_readers:
+        write_format_audit(audits, audit_names)
 
 
-def write(answers, digests, moves, events, A, n_und):
+def write_format_audit(audits, names):
+    """Compare same-state measurements; the validation answers never steer or replace results."""
+    rows = []
+    for date, source, person, fixed, future in audits:
+        original = future.result()
+        both = fixed is not None and original is not None
+        paired = [(a, b) for a, b in zip(fixed or [], original or []) if a is not None and b is not None]
+        rows.append((date, source, person, 1, fixed is not None, original is not None, both,
+                     bool(both and fixed == original), len(paired), sum(a != b for a, b in paired)))
+    columns = ["date", "source", "person", "administrations", "fixed_valid", "original_valid", "both_valid",
+               "identical_vectors", "paired_items", "different_items"]
+    data = pd.DataFrame(rows, columns=columns)
+    counts = data.groupby(["date", "source", "person"], as_index=False).sum()
+    counts.to_csv(OUT / "format_validation.csv", index=False)
+    with (OUT / "summary.md").open("a", encoding="utf-8") as f:
+        f.write("\nOriginal-format measurement check for fixed simulated readers " +
+                ", ".join(sorted(names)) + ". Of %d questionnaire administrations, %d yielded "
+                "usable vectors under both policies, and %d of those vectors were identical. "
+                "%d of %d paired numeric item answers differed.\n" %
+                (len(data), data.both_valid.sum(), data.identical_vectors.sum(),
+                 data.different_items.sum(), data.paired_items.sum()))
+
+
+def ranked_days(days, demo, demo_start, anchors, args):
+    """Carry only steering readers forward here. Held-out responses never enter selection."""
+    bounded_search = bool(args.swaps_per_pass or args.search_passes)
+    for d, (window, day) in enumerate(days, start=1):
+        arts, stories = load_event(day) if args.event else load_day(window, day)
+        pool, cba = flow.article_pool(arts)
+        qs = anchors + [q for k, (_, story) in enumerate(stories) for q in story_questions(day, k, story)]
+        print(f"Day {d} ({day}): selecting digests from {len(arts)} articles in {len(stories)} stories.",
+              flush=True)
+        steering_orders = []
+        ref = reference(demo, demo_start, arts, cba, qs, len(anchors), C.DEMOGRAPHIC_MODEL,
+                        valid_orders=steering_orders)
+        keep = [i for i, x in enumerate(ref) if x]
+        if not keep:
+            raise SystemExit(f"No valid steering full-coverage reference on {day}.")
+        second, _ = flow.choose(arts, pool, cba)
+        first, total = flow.choose(arts, pool, cba, [demo[i] for i in keep],
+                                   [ref[i] for i in keep], qs, args.swaps_per_pass,
+                                   args.search_passes, second if bounded_search else None)
+        feed = [(arts[i], cba.get(i, [])) for i in first]
+        demo = parallel.map_readers(lambda p: readers.read_feed(p, feed, model=C.DEMOGRAPHIC_MODEL) or p, demo)
+        print(f"Day {d}: both digests selected.", flush=True)
+        yield day, arts, stories, pool, cba, qs, first, second, total, steering_orders
+
+
+def prefetch_rankings(ranked, n_days, enabled):
+    """One producer preserves the steering chain. The caller preserves both evaluation chains."""
+    if not enabled or n_days < 2:
+        yield from ranked
+        return
+    with ThreadPoolExecutor(max_workers=1) as producer:
+        pending = [producer.submit(next, ranked) for _ in range(n_days)]
+        try:
+            for future in pending:
+                yield future.result()
+        finally:
+            for future in pending:
+                future.cancel()
+
+
+def write(answers, digests, moves, events, A, n_und, comparisons, sample, search_limits=(0, 0),
+          ref_counts=(), structured_held_out=False):
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rows, header in (
             ("answers", answers, ["copy", "person", "day", "item", "answer"]),
@@ -320,7 +494,9 @@ def write(answers, digests, moves, events, A, n_und):
     def fmt(x):
         return "n/a" if pd.isna(x) else "%+.3f" % x
 
-    lines = ["# Seven-day flow", "",
+    lines = ["# " + ("Event " + str(events[0][1]) if PREFIX.startswith("event_") else "Daily digest flow"), "",
+             "Steering readers sampled: %d. Held-out readers sampled: %d. "
+             "Baseline retained: %d steering and %d held-out." % sample, "",
              "Each day runs the flow in docs/flow-diagram.png on a pool of every qualifying "
              "story that day. "
              "First digest: article score plus the demographic group's movement. Second: "
@@ -331,6 +507,27 @@ def write(answers, digests, moves, events, A, n_und):
              "| --- | --- | --- | --- | --- | --- |"]
     lines += ["| %d | %s | %s | %d | %s | %d |" % (d, day, tp, n, t.replace("|", "/"), pool)
               for d, day, tp, n, t, pool, _ in events]
+    if structured_held_out:
+        lines += ["", "Post-reading held-out questionnaires required a reasoning string and exactly "
+                  "one numeric answer per item from the first call, for both digests and full coverage. "
+                  "Baseline and steering questionnaires used the original plain-then-structured policy."]
+    if any(search_limits):
+        swaps, passes = search_limits
+        lines += ["", f"The movement search considered up to {swaps or 'all'} swaps per pass "
+                  f"in ascending article-score order for up to {passes or 'unlimited'} passes, "
+                  "then also considered the content-only winner. The content-only search ran to "
+                  "convergence. Both used the full pool. Full-coverage references used every article."]
+    lines += ["", "| Date/event | Shared articles | Digest length | Identical order and membership | Movement digest article score | Content digest article score |",
+              "| --- | --- | --- | --- | --- | --- |"]
+    lines += ["| %s | %d | %d | %s | %.6f | %.6f |" % row for row in comparisons]
+    if ref_counts:
+        lines += ["", "Readers with each number of valid full-coverage reference orders.", "",
+                  "| Date/event | Group or copy | " + " | ".join(map(str, range(C.FLOW_REFERENCE_ORDERS+1))) + " |",
+                  "| --- " * (C.FLOW_REFERENCE_ORDERS+3) + "|"]
+        group_order = {"steering": 0, "first": 1, "second": 2}
+        for day, label, counts in sorted(ref_counts, key=lambda row: (row[0], group_order[row[1]])):
+            lines.append(f"| {day} | {label} | " +
+                         " | ".join(str(counts.count(n)) for n in range(C.FLOW_REFERENCE_ORDERS+1)) + " |")
     # Main outcome: each person's week-mean movement, copy 1 minus copy 2 (paired).
     pm = mv.pivot_table(index="person", columns="copy", values="movement", aggfunc="mean")
     dm = (pm["first"] - pm["second"]).dropna()
@@ -339,6 +536,14 @@ def write(answers, digests, moves, events, A, n_und):
               "negative = first digests kept readers closer to full coverage): "
               "everyone %s (n=%d), undecided %s (n=%d)" % (fmt(dm.mean()), len(dm),
                                                             fmt(dmu.mean()), len(dmu))]
+    by_date = mv.pivot(index=["person", "day"], columns="copy", values="movement").dropna()
+    comparable = (by_date["first"] - by_date["second"]).groupby(level="person").mean()
+    comparable_und = comparable[comparable.index.map(und) == True]
+    all_days = int((by_date.groupby(level="person").size() == mv["day"].nunique()).sum())
+    lines += ["", "Same-date check, using only days on which both copies had movement: "
+              "everyone %s (n=%d), undecided %s (n=%d). %d paired reader-days; "
+              "%d readers paired on every day." % (fmt(comparable.mean()), len(comparable),
+              fmt(comparable_und.mean()), len(comparable_und), len(by_date), all_days)]
     lines += ["", "| Copy | Theta drift, day 0 to %d, everyone | Absolute drift | Undecided |"
               % last, "| --- | --- | --- | --- |"]
     for name in ("first", "second"):
@@ -363,6 +568,8 @@ def paper_outputs(digests, answers, th, mv, levels):
     for (d, name), x in dg.groupby(["day", "digest"]):
         paper.latex_table(x[["position", "title", "outlet", "lean"]].rename(columns=str.capitalize),
                           "%s_digest_day%d_%s.tex" % (PREFIX, d, name))
+    if PREFIX.startswith("event_"):
+        paper.event_ranking_table(dg, PREFIX + "_rank_comparison.tex")
     und = mv.groupby("person")["undecided"].first()
     wide = th.pivot_table(index=["copy", "person"], columns="day", values="theta")
     drift = wide.sub(wide[0], axis=0).reset_index()
