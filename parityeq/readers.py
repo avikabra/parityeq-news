@@ -67,7 +67,7 @@ def _feed_block(feed):
     return "\n\n".join(parts)
 
 
-def _beliefs_block(state):
+def beliefs_block(state):
     if not state["beliefs"]:
         return "(you have not formed beliefs on these topics yet)"
     return "\n".join(
@@ -93,7 +93,7 @@ def read_feed(state, feed, model=None, log=print):
                                  key=lambda kv: -kv[1]) if a >= 0.5) + ".\n")
     prompt = (
         state.get("persona", "") + who +
-        "What you currently believe:\n" + _beliefs_block(state) + "\n\n"
+        "What you currently believe:\n" + beliefs_block(state) + "\n\n"
         "Today's feed:\n\n" + _feed_block(feed) + "\n\n"
         "After reading, return JSON with exactly these keys:\n"
         '- "claims_learned": a list copying, word for word, the claims '

@@ -109,7 +109,7 @@ def administer(state, questions, model=None, log=print, structured_only=False):
         "You are " + state["name"] + ", a news reader. " +
         state.get("persona", "") + "Your interests: "
         + aff + ".\nWhat you currently believe:\n" +
-        readers._beliefs_block(state) +
+        readers.beliefs_block(state) +
         "\n\nAnswer each question on a scale of 1 to " + str(SCALE) +
         ", where 1 and " + str(SCALE) + " are the two opposite ends "
         "of the question and " + str(MIDDLE) + " is the middle. " +
