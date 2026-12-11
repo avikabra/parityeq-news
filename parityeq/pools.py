@@ -11,8 +11,7 @@ _LABELS = {"Left", "Lean Left", "Center", "Lean Right", "Right"}
 
 
 def _attach_hybrid_lean(arts, pool_path, text_dir):
-    """Give every article the hybrid lean label (design change,
-    2026-11-13): the pool's lean_article where the article is in the
+    """Give every article the hybrid lean label: the pool's lean_article where the article is in the
     pool; for the rest, one leanscore pass trained on the pool's rated
     articles, exactly how lean_article itself was built."""
     by_url = {}

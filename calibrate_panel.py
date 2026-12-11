@@ -1,5 +1,5 @@
 """Calibrate the panel and grade every lean instrument on the frozen
-article-level reference set (design changes, 2026-11-13).
+article-level reference set.
 
 Why this exists: the panel failed validation twice against OUTLET labels
 (7.5%, then 12.5%, vs the classifier's 52% on the same labels). That test

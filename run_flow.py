@@ -61,7 +61,7 @@ EVENT_PATH = HERE / "docs" / "loop_questionnaires.json"
 # the one item whose direction sets theta's sign. Every other direction is fitted.
 SIGN_ITEM = "V241177"
 # For the up-front estimate only: digests the first search simulates per day
-# (the stub run on the real pools: 5,361 over seven days) and seconds per call of a
+# (a trial run on the real pools: 5,361 over seven days) and seconds per call of a
 # 4B model on a laptop.
 SEARCH_DIGESTS_PER_DAY = 770
 SECONDS_PER_CALL = 2.0
