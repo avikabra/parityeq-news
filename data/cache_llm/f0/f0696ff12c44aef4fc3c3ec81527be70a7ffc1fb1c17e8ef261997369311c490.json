@@ -1,1 +1,0 @@
-{"model": "gemma2:2b", "key": "f0696ff12c44aef4fc3c3ec81527be70a7ffc1fb1c17e8ef261997369311c490", "response": "```json\n{\n  \"lean\": \"Right\",\n  \"frames\": [ \"Political\", \"Political\" ],\n  \"loaded_language\": 7\n}\n```", "eval_count": 39, "total_duration": 32414742895}

@@ -4,3 +4,6 @@ __pycache__/
 data/cache/
 results/*/fetch_log.csv
 windowA_run.log
+data/db/
+data/cache_llm/
+*.pdfsync

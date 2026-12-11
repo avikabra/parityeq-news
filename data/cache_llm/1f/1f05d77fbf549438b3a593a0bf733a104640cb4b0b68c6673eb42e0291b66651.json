@@ -1,1 +1,0 @@
-{"model": "phi3:mini", "key": "1f05d77fbf549438b3a593a0bf733a104640cb4b0b68c6673eb42e0291b66651", "response": " {\n  \"lean\": \"Center\",\n  \"frames\": [\"Security and defense\", \"Fairness and equality\", \"Health and safety\"],\n  \"loaded_language\": 3\n}", "eval_count": 44, "total_duration": 90246185224}

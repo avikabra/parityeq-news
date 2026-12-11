@@ -1,1 +1,0 @@
-{"model": "qwen2.5:3b", "key": "8cc5e084a343022d9794bb989e147f230c08f1a22b6175c075d9917ae19dee06", "response": "{\n  \"lean\": \"Right\",\n  \"frames\": [\"Legality\", \"Security and defense\", \"Quality of life\"],\n  \"loaded_language\": 7\n}", "eval_count": 36, "total_duration": 39790572893}

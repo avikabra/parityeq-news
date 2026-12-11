@@ -1,1 +1,0 @@
-{"model": "phi3:mini", "key": "d955844b39c601ad9c9c67358fcf6cced7a5b8c89cddcfebe77b82507abfde23", "response": " ```json\n\n{\n\n  \"lean\": \"Left\",\n\n  \"frames\": [\n\n    \"Political\",\n\n    \"Fairness and equality\",\n\n    \"Security and defense\"\n\n  ],\n\n  \"loaded_language\": 7\n\n}\n\n```", "eval_count": 68, "total_duration": 160319026096}
