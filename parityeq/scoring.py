@@ -138,30 +138,6 @@ def frame_shares(title, text, max_sentences=40):
     return {f: c / total for f, c in counts.items()}
 
 
-# --- wire stories (AP / Reuters copies) ---
-
-WIRE_PATTERN = re.compile(r"\((AP|Reuters)\)|\bAssociated Press\b|\bReuters\b|\bAFP\b|\bPTI\b|\bIANS\b")
-
-
-def looks_like_wire(text):
-    return bool(WIRE_PATTERN.search((text or "")[:600]))
-
-
-# --- topic fit ---
-
-def topic_fit(texts, description):
-    """TF-IDF cosine similarity between each article and the event description.
-    Returns (raw scores, scores divided by the max so the best article is 1.0)."""
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-
-    vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
-    X = vectorizer.fit_transform(list(texts) + [description])
-    raw = cosine_similarity(X[:-1], X[-1]).ravel()
-    best = raw.max() if len(raw) and raw.max() > 0 else 1.0
-    return raw, raw / best
-
-
 # --- topics (for digest personalisation: topic fit per user) ---
 
 TOPIC_KEYWORDS = {
