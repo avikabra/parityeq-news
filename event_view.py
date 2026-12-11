@@ -9,13 +9,14 @@ Output: results/window_A/event_members.csv (event id, url, first-seen epoch).
 """
 import glob
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from sklearn.feature_extraction.text import TfidfVectorizer
+
+from parityeq import bulk
 
 HERE = Path(__file__).parent
 OUT = HERE / "results" / "window_A"
@@ -37,7 +38,7 @@ def load_fetched():
         m = meta.get(d["url"])
         if m is None:
             continue
-        seen = datetime.strptime(str(int(m["first_seen"])), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).timestamp()
+        seen = bulk.seen_epoch(str(int(m["first_seen"])))
         rows.append({"url": d["url"], "title": d["title"], "text": d["text"],
                      "domain": m["domain"], "mentions": int(m["mentions"]),
                      "seendate_epoch": seen})

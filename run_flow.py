@@ -37,7 +37,6 @@ import threading
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
 from urllib.parse import urlparse
@@ -48,7 +47,7 @@ from filelock import FileLock
 
 import config_digest as C
 from event_view import cluster_events
-from parityeq import flow, irt, llm, parallel, questionnaire, readers, scoring
+from parityeq import bulk, flow, irt, llm, parallel, questionnaire, readers, scoring
 from parityeq.pools import attach_hybrid_lean
 from parityeq.store import load_article
 
@@ -109,8 +108,7 @@ def load_day(window, day):
             continue
         rows.append({"url": url, "title": a["title"], "text": a["text"],
                      "key": headline(a["title"]),
-                     "seendate_epoch": datetime.strptime(str(int(seen)), "%Y%m%d%H%M%S")
-                     .replace(tzinfo=timezone.utc).timestamp()})
+                     "seendate_epoch": bulk.seen_epoch(str(int(seen)))})
     df = pd.DataFrame(rows)
     # The event view counts distinct headlines on the title column; give it the
     # suffix-free headline so station reruns of one wire story count once.
