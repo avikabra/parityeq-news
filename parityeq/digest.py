@@ -114,22 +114,12 @@ def _lean_path():
     return Path(__file__).resolve().parents[1] / "data" / "outlet_lean.csv"
 
 
-def build_user_feed(day, user, day_end_epoch):
-    """Rank ONE day's full pool into a feed for one user.
+def feed_band(day, user, day_end_epoch):
+    """One user's optimisation band over a day's pool, as build_user_feed uses it.
 
-    The feed is the unit now (not a 10-article set): every article in the day
-    pool gets a position. Optimisation runs over a band — the top
-    FEED_BAND_UTILITY articles by utility plus the top 100 of each baseline
-    order — with swap repair minimising the feed objective (L at the top
-    L_DEPTH slots, R over the top R_DEPTH, F at the top 3) subject to the
-    relevance floor and a coverage floor at depth R_DEPTH. Articles outside
-    the band keep utility order below it. Lean uses the hybrid article-level
-    labels (lean_article): the outlet's AllSides rating where one exists, a
-    text-based estimate otherwise; L's target is the day pool's own mix of
-    those labels.
-
-    Returns (band_df, pool, orders over band, scores DataFrame, info,
-    full feed as day indices)."""
+    Returns (band_df, pool, baseline orders over the band, info) where info
+    holds the full-day baseline orders, the band's day indices, and the claim
+    counts."""
     day = day.reset_index(drop=True).copy()
     aff = user["affinity"]
     age_h = (day_end_epoch - day["seendate_epoch"].values) / 3600.0
@@ -184,11 +174,40 @@ def build_user_feed(day, user, day_end_epoch):
     np.add.at(counts, [scoring.LEAN_LABELS.index(l) for l in labels], w_day)
     pool["lean_target"] = counts / counts.sum()
 
+    def restrict(full):
+        return [pos_in_band[int(i)] for i in full if int(i) in pos_in_band]
+
+    orders = {"Before (ingested order)": restrict(before_full),
+              "Newest first": restrict(newest_full),
+              "Utility sorted": restrict(utility_full),
+              "Label balance": restrict(label_full)}
+    info = {"utility_full": utility_full, "band_idx": band_idx, "band_set": band_set,
+            "n_claims_all": len(all_claims), "n_core_claims": len(core)}
+    return band, pool, orders, info
+
+
+def build_user_feed(day, user, day_end_epoch):
+    """Rank ONE day's full pool into a feed for one user.
+
+    The feed is the unit now (not a 10-article set): every article in the day
+    pool gets a position. Optimisation runs over a band — the top
+    FEED_BAND_UTILITY articles by utility plus the top 100 of each baseline
+    order — with swap repair minimising the feed objective (L at the top
+    L_DEPTH slots, R over the top R_DEPTH, F at the top 3) subject to the
+    relevance floor and a coverage floor at depth R_DEPTH. Articles outside
+    the band keep utility order below it. Lean uses the hybrid article-level
+    labels (lean_article): the outlet's AllSides rating where one exists, a
+    text-based estimate otherwise; L's target is the day pool's own mix of
+    those labels.
+
+    Returns (band_df, pool, orders over band, scores DataFrame, info,
+    full feed as day indices)."""
+    band, pool, orders, band_info = feed_band(day, user, day_end_epoch)
     util_band = list(np.argsort(-pool["rel"], kind="stable"))
     best_rel = relevance(pool, np.array(util_band[:C.L_DEPTH]))
     floor = best_rel - C.EPS
     cov_floor = None
-    if len(core):
+    if pool["claims"].shape[1]:
         cov_floor = C.COVERAGE_FLOOR_FRAC * claim_coverage(pool, np.array(util_band), C.R_DEPTH)
     evaluator = FeedObjective(pool, C.WEIGHTS, C.L_DEPTH, C.R_DEPTH, C.TOP_M,
                               rel_floor=floor, cov_floor=cov_floor)
@@ -200,14 +219,7 @@ def build_user_feed(day, user, day_end_epoch):
             and claim_coverage(pool, np.array(ours_band), C.R_DEPTH) < cov_floor - 1e-9):
         ours_band = util_band
 
-    def restrict(full):
-        return [pos_in_band[int(i)] for i in full if int(i) in pos_in_band]
-
-    orders = {"Before (ingested order)": restrict(before_full),
-              "Newest first": restrict(newest_full),
-              "Utility sorted": restrict(utility_full),
-              "Label balance": restrict(label_full),
-              "Swap repair (ours)": list(ours_band)}
+    orders["Swap repair (ours)"] = list(ours_band)
     best_rel10 = relevance(pool, np.array(util_band[:10]))
     best_rel100 = relevance(pool, np.array(util_band[:100]))
     rows = []
@@ -221,9 +233,9 @@ def build_user_feed(day, user, day_end_epoch):
             for _ in range(50)]
     rows.insert(4, {"ordering": "Random (average of 200)", **pd.DataFrame(rand).mean().to_dict()})
     scores = pd.DataFrame(rows).set_index("ordering")
-    ours_full = [int(band_idx[b]) for b in ours_band] + \
-                [int(i) for i in utility_full if int(i) not in band_set]
-    info = {"n_claims_all": len(all_claims), "n_core_claims": len(core),
+    ours_full = [int(band_info["band_idx"][b]) for b in ours_band] + \
+                [int(i) for i in band_info["utility_full"] if int(i) not in band_info["band_set"]]
+    info = {"n_claims_all": band_info["n_claims_all"], "n_core_claims": band_info["n_core_claims"],
             "coverage_floor": cov_floor, "band_size": len(band),
             "ours_J": evaluator.J(ours_band)}
     return band, pool, orders, scores, info, ours_full
