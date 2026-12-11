@@ -1,30 +1,14 @@
-"""The evaluator panel: independent LLMs scoring articles (Nikita points
-4, 5 and 9).
+"""The evaluator panel: independent LLMs scoring articles.
 
-Two kinds of scores, deliberately separated because their cost profiles
-differ by orders of magnitude:
+score_article_traits rates one article on its own: political lean on the
+AllSides five-point scale, dominant frames from the Media Frames Corpus
+codebook, and loaded language. pairwise_further_left compares two articles'
+lean. Every score comes from the whole panel (llm.PANEL_MODELS); the
+aggregate is the median, and the panel's spread is reported as disagreement.
 
-- Article traits (score_article_traits): properties of the article alone —
-  political lean on the AllSides five-point scale, dominant frames from
-  the Media Frames Corpus codebook, loaded language. Computed ONCE per
-  article and reused for every reader and every round.
-- Reader-relative scores (score_for_reader): properties of an article FOR
-  a particular reader in their current state — relevance to their
-  interests, how much of it is new information given what they have
-  already seen, overall usefulness. Computed per (article, reader state)
-  pair, which is why the simulation only calls it on a shortlist.
-
-Every score comes from the whole panel (llm.PANEL_MODELS). Aggregation is
-the median, and disagreement is a first-class output, not noise to hide:
-for lean it is the spread of the panel's numeric ratings, for the 0-10
-scores the max-min range. Agreement does not guarantee neutrality; a panel
-that agrees can still be jointly wrong, and the report says so.
-
-Design change, 2026-11-13 (after the panel failed validation twice):
-lean itself comes from the hybrid in leanscore.py — the outlet's AllSides
-rating where one exists, the TF-IDF classifier's estimate otherwise. The
-panel keeps the jobs with no cheap alternative: frames, loaded language,
-reader-relative scores, and pairwise lean comparisons inside an event.
+Lean for the pipeline comes from the hybrid in leanscore.py (the outlet's
+AllSides rating where one exists, the text classifier otherwise).
+calibrate_panel.py grades the panel against that hybrid on the reference set.
 """
 import statistics
 
@@ -41,7 +25,7 @@ NUMERIC_LEAN = {v: k for k, v in LEAN_NUMERIC.items()}
 # killed runners with HTTP 500s during the first calibration attempt).
 EXCERPT_CHARS = 4000
 
-# Anchors for the lean scale (design change, 2026-11-13): one short example
+# Anchors for the lean scale: one short example
 # passage per label, all on the same neutral facts, so every judge works
 # from the same meaning of each label instead of its own default. The
 # unanchored panel failed validation partly because each model had a
@@ -71,14 +55,6 @@ TRAIT_SYSTEM = (
     "Answer with a single JSON object and nothing else."
 )
 
-READER_SYSTEM = (
-    "You are one member of an independent evaluation panel estimating how "
-    "useful a news article would be for a specific reader, given what "
-    "that reader already knows. Answer with a single JSON object and "
-    "nothing else."
-)
-
-
 def _excerpt(article):
     title = (article.get("title") or "").strip()
     text = (article.get("text") or "").strip()
@@ -100,34 +76,6 @@ def _trait_prompt(article):
         '- "loaded_language": an integer 0-10, how emotionally charged or '
         "one-sided the wording is (0 = dry wire copy, 10 = openly "
         "partisan rhetoric)."
-    )
-
-
-def _reader_prompt(article, state):
-    seen = state.get("seen_claims", [])
-    seen_txt = "\n".join("- " + c for c in seen[-40:]) or "(nothing yet)"
-    beliefs = state.get("beliefs", {})
-    bel_txt = "\n".join(
-        "- On " + topic + ": " + b.get("text", "") +
-        " (confidence " + str(b.get("confidence", "")) + ")"
-        for topic, b in beliefs.items()) or "(no formed beliefs yet)"
-    interests = ", ".join(
-        t for t, a in sorted(state.get("affinity", {}).items(),
-                             key=lambda kv: -kv[1]) if a >= 0.5) or "(broad)"
-    return (
-        "Reader profile:\n"
-        "- Main interests: " + interests + "\n"
-        "- Claims this reader has already seen:\n" + seen_txt + "\n"
-        "- What this reader currently believes:\n" + bel_txt + "\n\n"
-        "Candidate article:\n" + _excerpt(article) + "\n\n"
-        "Return JSON with exactly these keys, all integers 0-10:\n"
-        '- "relevance": how well the article matches this reader\'s '
-        "interests.\n"
-        '- "new_information": how much of the article is information '
-        "this reader has NOT already seen, given the claims above "
-        "(0 = entirely repetition of what they know, 10 = entirely new).\n"
-        '- "usefulness": overall value of showing this article to this '
-        "reader next, weighing relevance and new information."
     )
 
 
@@ -157,8 +105,7 @@ def _calibration():
 
 
 # Corrected spread at or above this = the judges disagree so widely that
-# the article's lean is recorded as unknown instead of a forced number
-# (design change, 2026-11-13: disagreement must do work, not decorate).
+# the article's lean is recorded as unknown instead of a forced number.
 UNKNOWN_SPREAD = 3
 
 
@@ -208,29 +155,6 @@ def score_article_traits(article, models=None, log=print,
     }
 
 
-def score_for_reader(article, state, models=None, log=print):
-    """Panel scores for one article for one reader in one state."""
-    models = models or llm.PANEL_MODELS
-    raw = {}
-    for m in models:
-        got = llm.chat_json(m, _reader_prompt(article, state),
-                            system=READER_SYSTEM, max_tokens=300, log=log)
-        if got and all(isinstance(got.get(k), (int, float))
-                       for k in ("relevance", "new_information", "usefulness")):
-            raw[m] = got
-    if not raw:
-        return {"relevance": None, "new_information": None,
-                "usefulness": None, "disagreement": None, "raw": raw}
-    out = {}
-    for k in ("relevance", "new_information", "usefulness"):
-        vals = [float(g[k]) for g in raw.values()]
-        out[k] = _median(vals)
-    useful = [float(g["usefulness"]) for g in raw.values()]
-    out["disagreement"] = (max(useful) - min(useful)) if len(useful) > 1 else 0
-    out["raw"] = raw
-    return out
-
-
 PAIR_EXCERPT_CHARS = 1800
 
 
@@ -254,8 +178,8 @@ def _pair_prompt(article_a, article_b):
 def pairwise_further_left(article_a, article_b, models=None, log=print):
     """Which of two articles leans further left, by panel vote.
 
-    Relative judgment is the operation small models can actually perform
-    (design change, 2026-11-13): the panel failed at absolute placement
+    Relative judgment is the operation small models can actually perform:
+    the panel failed at absolute placement
     on the five-point scale, so lean comparisons inside an event are
     asked pairwise instead. Returns {"winner": "A"|"B"|"tie",
     "votes": {model: vote}}. Dropped judges (calibration) sit out."""

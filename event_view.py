@@ -21,10 +21,8 @@ events.md.
 import glob
 import json
 import pickle
-from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
