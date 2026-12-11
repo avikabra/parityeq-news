@@ -7,8 +7,6 @@ under perturbed J weights (each term x1.5 and x0.5 in turn). Answers the
 report's question — does the winner flip if the weights move? — in about a
 minute instead of hours of rebuilds. Writes results/window_A/sensitivity.md.
 """
-from datetime import datetime, timezone
-
 import numpy as np
 import pandas as pd
 
@@ -41,8 +39,7 @@ def main():
     labels, _ = leanscore.estimate_article_lean(pool_all)
     pool_all["lean_article"] = labels
     day = pool_all[pool_all["pool_day"] == DAY]
-    day_end = datetime.strptime(DAY, "%Y-%m-%d").replace(
-        hour=23, minute=59, second=59, tzinfo=timezone.utc).timestamp()
+    day_end = run_digest.day_end_epoch(DAY)
 
     configs = [("baseline (1, 1, 1)", dict(C.WEIGHTS))]
     for k in ("L", "R", "F"):

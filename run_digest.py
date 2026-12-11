@@ -24,6 +24,11 @@ def epoch(iso_z):
     return datetime.strptime(iso_z, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
 
 
+def day_end_epoch(dlabel):
+    return datetime.strptime(dlabel, "%Y-%m-%d").replace(
+        hour=23, minute=59, second=59, tzinfo=timezone.utc).timestamp()
+
+
 def clean_title(t):
     import re
     t = re.sub(r"\s+([,:;.!?%])", r"\1", t or "")
@@ -170,7 +175,6 @@ def _sync_store():
 
 def run_feeds(articles, w, out):
     """Live path: one feed per user per day over the day's full pool."""
-    from datetime import datetime as _dt, timezone as _tz
     from parityeq import leanscore
 
     digest_epoch = epoch(w["digest_time_utc"])
@@ -229,8 +233,7 @@ def run_feeds(articles, w, out):
                     print(f"{user['name']} · {dlabel}: checkpoint loaded, skipped", flush=True)
                     continue
             day = articles[articles["pool_day"] == dlabel]
-            day_end = _dt.strptime(dlabel, "%Y-%m-%d").replace(
-                hour=23, minute=59, second=59, tzinfo=_tz.utc).timestamp()
+            day_end = day_end_epoch(dlabel)
             band, pool, orders, scores, info, ours_full = digest_mod.build_user_feed(day, user, day_end)
             per_day_scores.append(scores.assign(day=dlabel))
             last = (band, orders, scores, day, ours_full)
