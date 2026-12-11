@@ -38,8 +38,7 @@ nothing beyond it.
 | Module | Role |
 | --- | --- |
 | `bulk.py` | GDELT ingestion and text download |
-| `collect.py` | The short hash that keys stored articles |
-| `store.py` | The dataset store and its SQLite index |
+| `store.py` | The dataset store: stored-article lookup and the SQLite index |
 | `scoring.py` | Loaded language, frames, topic shares, outlet lean lookup |
 | `leanscore.py` | Text-based lean estimate for unrated outlets |
 | `claims.py` | Claim sentences and cross-article claim grouping |

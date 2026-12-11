@@ -15,6 +15,7 @@ rebuilds both by running run_digest.py without --offline.
 Sync is a copy from cache to db; the SQLite is rebuilt from the db files.
 """
 import csv
+import hashlib
 import json
 import shutil
 import sqlite3
@@ -22,6 +23,21 @@ from pathlib import Path
 
 
 PART_BYTES = 3_500_000
+
+
+def short_hash(s):
+    return hashlib.sha1(s.encode("utf-8")).hexdigest()[:16]
+
+
+def article_path(text_dir, url):
+    """Where the fetched record for url lives in a text directory."""
+    return Path(text_dir) / (short_hash(url) + ".json")
+
+
+def load_article(text_dir, url):
+    """The stored record for url (title, text, status), or None if never fetched."""
+    p = article_path(text_dir, url)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _sync_candidates_csv(src, dst_dir):

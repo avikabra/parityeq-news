@@ -22,6 +22,8 @@ from pathlib import Path
 
 import requests
 
+from .store import article_path
+
 BASE = "https://data.gdeltproject.org/gdeltv2"
 SLICES_PER_DAY = 96  # one file every 15 minutes
 BLOCKED_DOMAINS = {
@@ -163,10 +165,9 @@ def fetch_texts_concurrent(urls, text_dir, user_agent, timeout, min_words, worke
 
     text_dir = Path(text_dir)
     text_dir.mkdir(parents=True, exist_ok=True)
-    from .collect import short_hash
 
     def one(url):
-        cache_file = text_dir / (short_hash(url) + ".json")
+        cache_file = article_path(text_dir, url)
         rec = None
         if cache_file.exists():
             try:

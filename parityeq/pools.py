@@ -2,15 +2,13 @@
 AllSides rating where the article is in the day pool, a text-based estimate
 otherwise."""
 import csv
-import json
-import os
 
-from .collect import short_hash
+from .store import load_article
 
 _LABELS = {"Left", "Lean Left", "Center", "Lean Right", "Right"}
 
 
-def _attach_hybrid_lean(arts, pool_path, text_dir):
+def attach_hybrid_lean(arts, pool_path, text_dir):
     """Give every article the hybrid lean label: the pool's lean_article where the article is in the
     pool; for the rest, one leanscore pass trained on the pool's rated
     articles, exactly how lean_article itself was built."""
@@ -34,11 +32,10 @@ def _attach_hybrid_lean(arts, pool_path, text_dir):
     from .leanscore import estimate_article_lean
     frame = []
     for r in pool_rows:
-        tp = os.path.join(text_dir, short_hash(r["url"]) + ".json")
-        if not os.path.exists(tp):
+        art = load_article(text_dir, r["url"])
+        if art is None:
             continue
-        with open(tp, encoding="utf-8") as tf:
-            text = json.load(tf).get("text") or ""
+        text = art.get("text") or ""
         if len(text.split()) < 150:
             continue
         frame.append({"text": text,

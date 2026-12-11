@@ -32,7 +32,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from parityeq.collect import short_hash
+from parityeq.store import load_article
 from parityeq.evaluators import (LEAN_NUMERIC, NUMERIC_LEAN,
                                  pairwise_further_left, score_article_traits)
 
@@ -55,9 +55,7 @@ def load_reference(root, window):
     text_dir = os.path.join(root, "data", "db", "window_" + window, "text")
     arts = {}
     for rid, row in key.items():
-        tp = os.path.join(text_dir, short_hash(row["url"]) + ".json")
-        with open(tp, encoding="utf-8") as tf:
-            art = json.load(tf)
+        art = load_article(text_dir, row["url"])
         arts[rid] = {"title": art.get("title") or "",
                      "text": art.get("text") or ""}
     return key, refs, arts
