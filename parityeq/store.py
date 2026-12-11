@@ -1,23 +1,21 @@
-"""The dataset store: every pull and every fetched article, kept in the repo.
+"""The dataset store: every pull and every fetched article, kept on disk.
 
-data/cache/ is scratch (git-ignored). data/db/ is the durable store, committed
-to GitHub, so the exact dataset behind any result can be audited and the
-algorithm re-run with different parameters on the same data:
+data/cache/ is scratch. data/db/ is the durable local store, so the exact
+dataset behind any result can be audited and the algorithm re-run with
+different parameters on the same data. Neither is committed; a fresh clone
+rebuilds both by running run_digest.py without --offline.
 
   data/db/window_A/bulk_candidates_<day>_partNN.csv   every GDELT Mentions
-                                               candidate (split into ~3.5 MB
-                                               parts: the GitHub connector
-                                               rejects larger request bodies)
+                                                      candidate
   data/db/window_A/text/<hash>.json            every fetched article (title+text)
   data/db/window_A/gdelt_<hash>.json           archived DOC API pulls, if any
-  data/db/parityeq.sqlite                      local query index (git-ignored:
-                                               rebuilt from the files above by
-                                               build_db.py; binary files cannot
-                                               go through the GitHub connector)
+  data/db/parityeq.sqlite                      local query index, rebuilt from
+                                               the files above by build_db.py
 
 Sync is a copy from cache to db; the SQLite is rebuilt from the db files.
 """
 import csv
+import hashlib
 import json
 import shutil
 import sqlite3
@@ -25,6 +23,21 @@ from pathlib import Path
 
 
 PART_BYTES = 3_500_000
+
+
+def short_hash(s):
+    return hashlib.sha1(s.encode("utf-8")).hexdigest()[:16]
+
+
+def article_path(text_dir, url):
+    """Where the fetched record for url lives in a text directory."""
+    return Path(text_dir) / (short_hash(url) + ".json")
+
+
+def load_article(text_dir, url):
+    """The stored record for url (title, text, status), or None if never fetched."""
+    p = article_path(text_dir, url)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _sync_candidates_csv(src, dst_dir):

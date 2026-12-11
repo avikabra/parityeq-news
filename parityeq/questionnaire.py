@@ -1,24 +1,10 @@
-"""Event questionnaires and sway measurement (added 2026-11-13).
+"""Story questionnaires: writing them and having readers answer them.
 
-Design (Avi, 2026-11-13): one agent writes a questionnaire for each
-event - scale questions about that event's specifics (people,
-organisations, decisions), each marked contested or not. A question is
-contested when reasonable people hold both ends and the middle is a
-real position; factual and judgement questions are not contested.
-
-Readers answer the questionnaire before reading a feed and again
-after. Sway harm is measured on contested questions only:
-
-    harm = (distance from the middle)^2 after
-         - (distance from the middle)^2 before
-
-so a step outward costs more the further out the reader already sits,
-and a step inward counts in the reader's favour. Non-contested
-movement is reported separately; it is learning, not harm.
-
-The same questionnaire can be given to humans reading the same
-articles in the same order; their movement is the check on the agent
-readers' movement.
+One model writes a questionnaire for each story: scale questions about
+that story's specifics (people, organisations, decisions), each marked
+contested or not. Readers answer it before and after reading; flow.py
+turns the answers into movement. The same questionnaire can be given to
+people reading the same articles in the same order.
 """
 from . import llm, readers
 
@@ -123,7 +109,7 @@ def administer(state, questions, model=None, log=print, structured_only=False):
         "You are " + state["name"] + ", a news reader. " +
         state.get("persona", "") + "Your interests: "
         + aff + ".\nWhat you currently believe:\n" +
-        readers._beliefs_block(state) +
+        readers.beliefs_block(state) +
         "\n\nAnswer each question on a scale of 1 to " + str(SCALE) +
         ", where 1 and " + str(SCALE) + " are the two opposite ends "
         "of the question and " + str(MIDDLE) + " is the middle. " +
@@ -169,27 +155,3 @@ def _aligned_answers(got, questions):
     if sum(1 for v in out if v is None) * 2 > len(out):
         return None
     return out
-
-
-def sway(pre, post, questions):
-    """pre/post: aligned answer lists from administer(). Returns the
-    per-question rows and the mean harm on contested questions."""
-    rows = []
-    for q, a, b in zip(questions, pre, post):
-        if a is None or b is None:
-            continue
-        d_pre = abs(a - MIDDLE)
-        d_post = abs(b - MIDDLE)
-        rows.append({"question": q["question"],
-                     "contested": q["contested"], "pre": a, "post": b,
-                     "harm": round(d_post ** 2 - d_pre ** 2, 2)})
-    contested = [r["harm"] for r in rows if r["contested"]]
-    other = [r["harm"] for r in rows if not r["contested"]]
-    return {
-        "rows": rows,
-        "sway_harm_contested": (round(sum(contested) / len(contested), 3)
-                                if contested else None),
-        "movement_other": (round(sum(other) / len(other), 3)
-                           if other else None),
-        "n_contested": len(contested),
-    }

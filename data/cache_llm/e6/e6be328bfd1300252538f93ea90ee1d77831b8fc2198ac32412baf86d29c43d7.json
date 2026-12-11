@@ -1,1 +1,0 @@
-{"model": "gemma2:2b", "key": "e6be328bfd1300252538f93ea90ee1d77831b8fc2198ac32412baf86d29c43d7", "response": "```json\n{\n  \"lean\": \"Right\",\n  \"frames\": [\n    \"Security and defense\",\n    \"Health and safety\"\n  ],\n  \"loaded_language\": 7\n}\n```", "eval_count": 49, "total_duration": 61111601832}

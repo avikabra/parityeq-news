@@ -101,12 +101,6 @@ def relevance(pool, order):
     return float((e * pool["rel"][order]).sum() / e.sum())
 
 
-def objective(pool, order, weights, m):
-    return (weights["L"] * lean_imbalance(pool, order)
-            + weights["R"] * repetition(pool, order)
-            + weights["F"] * frame_concentration(pool, order, m))
-
-
 def objective_feed(pool, order, weights, l_depth=10, r_depth=100, f_depth=3):
     """Feed objective: each term at the depth where that harm operates.
     Lean tilt over the top l_depth slots (what everyone sees first), claim
@@ -230,25 +224,6 @@ def score_feed(pool, order, weights, l_depth=10, r_depth=100, f_depth=3,
         "relevance_kept": rel10 / best_rel_top10 if best_rel_top10 else float("nan"),
         "relevance_kept_100": rel100 / best_rel_top100 if best_rel_top100 else float("nan"),
         "top100_claim_coverage": claim_coverage(pool, order, 100),
-    }
-
-
-def score_order(pool, order, weights, m, best_relevance):
-    order = np.asarray(order)
-    rel = relevance(pool, order)
-    return {
-        "lean_imbalance": lean_imbalance(pool, order),
-        "lean_imbalance_vs_equal": lean_imbalance(pool, order, target="equal"),
-        "top3_claim_coverage": claim_coverage(pool, order, 3),
-        "top3_repetition": repetition(pool, order, top=3),
-        "repetition_all_slots": repetition(pool, order),
-        "frame_concentration": frame_concentration(pool, order, m),
-        "relevance": rel,
-        "relevance_kept": rel / best_relevance if best_relevance else float("nan"),
-        "objective_J": objective(pool, order, weights, m),
-        "top10_claim_coverage": claim_coverage(pool, order, 10),
-        "freshness": freshness(pool, order),
-        "freshness_top3": freshness(pool, order, top=3),
     }
 
 

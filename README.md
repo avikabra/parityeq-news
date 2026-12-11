@@ -25,30 +25,26 @@ nothing beyond it.
 | `config_digest.py` | All settings: windows, topics, readers, weights, floors, depths, swarm models and population shares |
 | `parityeq/` | The library (table below) |
 | `run_digest.py` | Daily feed: ingest, score, rank, and write results |
-| `event_view.py` | Story clustering (used by the flow) and the single-story view of the feed objective |
+| `event_view.py` | Story clustering used by the flow |
 | `rescore_sensitivity.py` | Re-scores a window's last-day feeds under perturbed objective weights |
-| `make_questionnaire.py` | Optional: writes every story questionnaire the flow will use, for review |
 | `run_flow.py` | The agent swarm flow: once on one event (`--event E4`), or once a day for seven days |
-| `validate_panel.py`, `calibrate_panel.py` | Grade the lean sources (outlet labels, text classifier, language-model panel) |
+| `calibrate_panel.py` | Grades the lean sources (outlet labels, text classifier, language-model panel) on the 40-article reference set |
 | `build_db.py` | Syncs the working cache into `data/db/` and rebuilds the SQLite index |
-| `build_site.py` | Rebuilds the dashboard at `site/index.html` |
-| `data/db/` | The dataset store: every GDELT candidate and every fetched article, per window |
-| `data/cache_llm/` | Cached language-model responses, keyed by prompt |
+| `data/` | AllSides outlet ratings and the hand-labeled reference set |
 | `results/` | Feed outputs per window, flow outputs (`results/flow/`), and every paper table and figure (`results/paper/`) |
-| `docs/` | Design spec, flow diagram and its script, literature review, ANES anchor questions, questionnaires |
-| `report/` | The final report (LaTeX) and the midterm it builds on |
+| `docs/` | Flow diagram and its script, ANES anchor questions, story questionnaires |
+| `report/` | The final report (LaTeX source and PDF) |
 
 | Module | Role |
 | --- | --- |
-| `bulk.py`, `collect.py` | GDELT ingestion and text download |
-| `store.py` | The dataset store and its SQLite index |
+| `bulk.py` | GDELT ingestion and text download |
+| `store.py` | The dataset store: stored-article lookup and the SQLite index |
 | `scoring.py` | Loaded language, frames, topic shares, outlet lean lookup |
 | `leanscore.py` | Text-based lean estimate for unrated outlets |
 | `claims.py` | Claim sentences and cross-article claim grouping |
 | `metrics.py` | Lean imbalance, repetition, frame concentration, relevance, coverage |
 | `ordering.py` | Baseline orderings and swap repair |
 | `digest.py` | Utility, pool preparation, and per-reader feeds |
-| `screen.py` | The before/after screen for the synthetic smoke test |
 | `pools.py` | Hybrid lean labels for flow articles |
 | `llm.py` | Local model calls through Ollama, cached on disk |
 | `evaluators.py` | The language-model panel that `calibrate_panel.py` grades |
@@ -60,10 +56,9 @@ nothing beyond it.
 
 ## Run everything
 
-Thomas's sequence, from a fresh clone:
+From a fresh clone:
 
 ```
-git fetch && git checkout thesis-restructure && git pull
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -73,19 +68,17 @@ ollama pull phi4-mini           # evaluation group
 ollama pull llama3.2:3b         # writes the story questionnaires
 ollama pull nomic-embed-text    # article and claim embeddings
 
-# 1. daily feed, seven days (no model calls; finished days are skipped)
-python run_digest.py --window A --offline
-python run_digest.py --window A7 --offline
+# 1. daily feed, seven days (downloads GDELT and article texts on the first run;
+#    add --offline to reuse them afterwards)
+python run_digest.py --window A
+python run_digest.py --window A7
 python rescore_sensitivity.py --window A
 python rescore_sensitivity.py --window A7
 
-# 2. optional: write and review every story questionnaire first
-python make_questionnaire.py --days 7
-
-# 3. the flow on the single flydubai event (event level)
+# 2. the flow on the single flydubai event (event level)
 python run_flow.py --event E4
 
-# 4. the flow, seven days (digest level)
+# 3. the flow, seven days (digest level)
 python run_flow.py --days 7
 ```
 
@@ -149,56 +142,27 @@ The weekly run used `--workers 144 --swap-batch 16 --reader-batch 3` with
 
 The published weekly results are in [the weekly summary](results/flow/summary.md)
 and the single-event results are in [the E4 summary](results/flow/event_E4/summary.md).
-To replay the scored runs, extract [the response and embedding cache](results/flow/replay-cache.tar.gz)
-from the root of a fresh checkout with `tar -xzf results/flow/replay-cache.tar.gz`.
-Set up the models and tokenizers as above. Use `--swap-batch 1 --reader-batch 4`
-for E4 and `--swap-batch 1 --reader-batch 3` with the weekly study settings
-above. These settings score candidate swaps in order. A replay using only the
-saved responses reproduced every row of the answers, digests, events, and
-movement tables for both runs.
+To replay a run exactly, keep `data/cache_llm/` from the original run and use
+`--swap-batch 1 --reader-batch 4` for E4 and `--swap-batch 1 --reader-batch 3`
+with the weekly study settings above. These settings score candidate swaps in
+order, so a replay from the cached responses reproduces every row of the
+answers, digests, events, and movement tables.
 
 **Cost.** The flow makes about 12,000 fixed calls plus the digest searches.
-On the stored pools the stub's searches simulated about 770 digests a day
+On the stored pools a trial run's searches simulated about 770 digests a day
 at 30 calls each, so expect roughly 170,000 calls in all; at about 2 seconds a
 call on a laptop that is about four days. Every call is cached in
 `data/cache_llm/` (embeddings in `data/cache_llm/emb/`), so a stopped run
 resumes where it left off and a rerun with the same inputs makes no new calls.
 
-**Afterwards**, commit `results/` and `data/cache_llm/`. The cache is many
-small files (each well under GitHub's 100 MB file limit), but the whole
-folder can reach several hundred MB; if a push is rejected for size, zip
-`data/cache_llm/` and share it outside git.
-
-**5. Fill in the paper yourself.** Once both runs finish, replace the 6
-results placeholders in `report/final.tex` with prose written from the run's
-own files. The figures and digest tables fill in on their own once the files exist.
-
-| Where in `final.tex` | What to write | Source |
-|---|---|---|
-| 4.1 Event ranking | Whether the flydubai movement and content digests hold different articles or only a different order; their article scores; $\Delta m_p$ for all held-out readers and for the undecided, with the number of readers in each | `results/flow/event_E4/summary.md` |
-| 4.2 Daily digest ranking | Each day's stories and pool size; whether the 2 digests differ in articles or only order, with article scores; $\Delta m_p$ for all held-out readers and the undecided, with counts; signed and absolute $\theta$ drift of each copy | `results/flow/summary.md` |
-| 5 Conclusion, Slot A (paragraph 1) | Whether the approach is effective, as a takeaway, not a restatement of numbers | the 2 results above |
-| 5 Conclusion, Slot B (paragraph 2) | The phenomenon on the readers' side: whether selection and order move readers past the full coverage, whether that builds over the 7 days, and whether it concentrates among the undecided | the 2 results above |
-| 5 Conclusion, Slot C (paragraph 3) | What Slots A and B imply for using a simulated population as a screen before deployment | the 2 results above |
-| Abstract, last sentence | 1 sentence with the same finding | the 2 results above |
-
-Write to the paper's rules: numerals for every number (never at the start of
-a sentence), no em dashes, plain paragraphs under the existing headings, and
-the same terms the paper already uses (steering group, held-out copies,
-movement digest, content digest). Report a negative $\Delta m_p$ as the movement
-digests keeping readers closer to full coverage, and say plainly if the result
-is null or goes the other way. Compile from `report/` with `tectonic final.tex`
-and check that no placeholder you filled still shows in red. Then commit
-`report/final.tex` and `results/` on a new branch and open a pull request
-into `main` (never push to `main` directly).
-
 ## Data
 
-Everything the pipeline pulls lives under `data/db/`, so anyone can audit a
-result or rerun it with new parameters on identical data. `data/cache/` is
-the git-ignored working mirror, and `build_db.py` rebuilds
-`data/db/parityeq.sqlite` from the committed files. All sources are free:
-GDELT, AllSides ratings, and open models run locally.
+The dataset is not committed. `run_digest.py` pulls the GDELT Mentions files
+and article texts for each window into `data/cache/`, syncs them into
+`data/db/`, and `build_db.py` rebuilds `data/db/parityeq.sqlite` from those
+files. Model responses are cached in `data/cache_llm/`. All three folders are
+git-ignored. All sources are free: GDELT, AllSides ratings, and open models
+run locally.
 
 ## Known limits
 

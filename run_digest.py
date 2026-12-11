@@ -1,11 +1,10 @@
 # ParityEQ News — daily digest run.
 #
-#   python run_digest.py --synthetic            fake pool, checks the whole pipeline
 #   python run_digest.py --window A             live GDELT ingestion for Window A (Oct 1-3, 2026)
 #   python run_digest.py --window A --offline   reuse the cached GDELT pulls and article texts
 #
-# Results go in results/<window>/ : one before/after screen (HTML) and one scores CSV
-# per user, plus summary.md with the cross-user table.
+# Results go in results/<window>/ : each reader's daily feeds and scores
+# plus summary.md with the cross-reader table.
 
 import argparse
 import sys
@@ -16,13 +15,18 @@ import numpy as np
 import pandas as pd
 
 import config_digest as C
-from parityeq import collect, digest as digest_mod, screen, scoring
+from parityeq import digest as digest_mod, scoring
 
 HERE = Path(__file__).parent
 
 
 def epoch(iso_z):
     return datetime.strptime(iso_z, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+
+
+def day_end_epoch(dlabel):
+    return datetime.strptime(dlabel, "%Y-%m-%d").replace(
+        hour=23, minute=59, second=59, tzinfo=timezone.utc).timestamp()
 
 
 def clean_title(t):
@@ -87,72 +91,6 @@ def build_day_pool(by_topic, pool_size, min_per_topic):
     return chosen
 
 
-def load_live(window_key, offline):
-    """Pull each topic ONCE per window from GDELT (cached forever after), then
-    slice the records into days locally by seendate and build a 500-article
-    pool per day with >= 5 per topic. Every later run and every user reuses
-    this same pool. (Per-day pulls were tried first: 18 requests against
-    GDELT's rate limiter was far slower than 6 pulls + local slicing, with no
-    change to the pool rules.)"""
-    w = C.WINDOWS[window_key]
-    cache = HERE / "data" / "cache" / f"window_{window_key}"
-    import time
-    days = window_days(w)
-    day_label_of = {}
-    for dstart, _, dlabel in days:
-        day_label_of[dstart[:8]] = dlabel
-    by_day_topic = {dlabel: {} for _, _, dlabel in days}
-    fetches = 0
-    for topic, query in C.TOPIC_QUERIES.items():
-        cached = collect.gdelt_is_cached(cache, query, w["start"], w["end"], C.MAX_RECORDS_PER_QUERY)
-        if not cached and fetches > 0:
-            # GDELT rate-limits hard and the limiter escalates; pace real fetches.
-            print(f"  pacing {C.QUERY_PACE_SECONDS}s before the next GDELT pull...", flush=True)
-            time.sleep(C.QUERY_PACE_SECONDS)
-        try:
-            arts = collect.get_gdelt_articles(query, w["start"], w["end"], C.MAX_RECORDS_PER_QUERY,
-                                              cache, C.USER_AGENT, C.GDELT_TIMEOUT)
-        except Exception as e:
-            if offline:
-                print(f"  no cache for {topic}: {e}")
-                continue
-            raise
-        if not cached:
-            fetches += 1
-        for a in arts:
-            dlabel = day_label_of.get((a.get("seendate") or "")[:8])
-            if dlabel is not None:
-                by_day_topic[dlabel].setdefault(topic, []).append(a)
-        print(f"  {topic}: {len(arts)} records pulled once for the window", flush=True)
-    found, seen_urls = [], set()
-    for _, _, dlabel in days:
-        day_pool = build_day_pool(by_day_topic[dlabel], C.POOL_PER_DAY, C.MIN_PER_TOPIC_PER_DAY)
-        for a in day_pool:
-            if a["url"] in seen_urls:
-                continue
-            seen_urls.add(a["url"])
-            a["pool_day"] = dlabel
-            found.append(a)
-        counts = {t: sum(1 for a in day_pool if t in a["found_by_topics"]) for t in by_day_topic[dlabel]}
-        print(f"  {dlabel}: pool of {len(day_pool)} (target {C.POOL_PER_DAY}); per topic: {counts}", flush=True)
-    if not found:
-        sys.exit("GDELT returned nothing usable. Run once without --offline.")
-    print(f"Downloading text for {len(found)} articles (cached after the first time)...", flush=True)
-    texts, log = collect.download_texts(found, cache, C.USER_AGENT, C.TIMEOUT, C.DELAY, C.MIN_WORDS)
-    rows = []
-    for rank, a in enumerate(found, start=1):
-        if a["url"] not in texts:
-            continue
-        seen = pd.to_datetime(a.get("seendate", ""), format="%Y%m%dT%H%M%SZ", errors="coerce", utc=True)
-        rows.append({"title": clean_title(a.get("title", "")), "text": texts[a["url"]],
-                     "domain": a.get("domain", ""), "url": a["url"],
-                     "seendate_epoch": seen.timestamp() if pd.notna(seen) else np.nan,
-                     "gdelt_rank": a.get("gdelt_rank"),
-                     "pool_day": a.get("pool_day", ""), "ingest_rank": rank})
-    df = pd.DataFrame(rows).dropna(subset=["seendate_epoch"])
-    return df, log
-
-
 def load_live_bulk(window_key, offline):
     """The efficient live path: GDELT 2.0 Mentions bulk files (96 slices/day,
     no API rate limit), dedupe by URL per day, fetch title+text ourselves,
@@ -162,7 +100,7 @@ def load_live_bulk(window_key, offline):
     w = C.WINDOWS[window_key]
     cache = HERE / "data" / "cache" / f"window_{window_key}"
     db = HERE / "data" / "db" / f"window_{window_key}"
-    # A fresh clone has no working cache: offline runs read the committed store.
+    # With no working cache, offline runs read the local store in data/db/.
     text_dir = db / "text" if offline and not (cache / "text").exists() else cache / "text"
     found, log_all = [], []
     for _, _, dlabel in window_days(w):
@@ -224,15 +162,6 @@ def load_live_bulk(window_key, offline):
     return df, log_all
 
 
-def load_synthetic():
-    df = digest_mod.synthetic_pool()
-    # spread the synthetic timestamps across Window A and set the digest time to its end
-    start = epoch("2026-10-01T00:00:00Z")
-    rng = np.random.default_rng(C.SEED)
-    df["seendate_epoch"] = start + rng.integers(0, 72 * 3600, size=len(df)).astype(float)
-    return df, None
-
-
 def _sync_store():
     try:
         from parityeq import store
@@ -246,7 +175,6 @@ def _sync_store():
 
 def run_feeds(articles, w, out):
     """Live path: one feed per user per day over the day's full pool."""
-    from datetime import datetime as _dt, timezone as _tz
     from parityeq import leanscore
 
     digest_epoch = epoch(w["digest_time_utc"])
@@ -255,7 +183,7 @@ def run_feeds(articles, w, out):
     # cached after the first build and every rerun starts from it.
     cache_path = HERE / "data" / "cache" / f"prepared_{out.name}.pkl"
     if not cache_path.exists() and (HERE / "data" / "db" / cache_path.name).exists():
-        cache_path = HERE / "data" / "db" / cache_path.name  # a fresh clone reads the store
+        cache_path = HERE / "data" / "db" / cache_path.name  # fall back to the local store
     if cache_path.exists():
         blob = pd.read_pickle(cache_path)
         articles, linfo = blob["articles"], blob["linfo"]
@@ -305,8 +233,7 @@ def run_feeds(articles, w, out):
                     print(f"{user['name']} · {dlabel}: checkpoint loaded, skipped", flush=True)
                     continue
             day = articles[articles["pool_day"] == dlabel]
-            day_end = _dt.strptime(dlabel, "%Y-%m-%d").replace(
-                hour=23, minute=59, second=59, tzinfo=_tz.utc).timestamp()
+            day_end = day_end_epoch(dlabel)
             band, pool, orders, scores, info, ours_full = digest_mod.build_user_feed(day, user, day_end)
             per_day_scores.append(scores.assign(day=dlabel))
             last = (band, orders, scores, day, ours_full)
@@ -417,76 +344,19 @@ def paper_outputs():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--offline", action="store_true")
-    ap.add_argument("--api", action="store_true", help="use the rate-limited GDELT DOC API instead of bulk files")
     ap.add_argument("--window", default="A", choices=list(C.WINDOWS))
     args = ap.parse_args()
 
     w = C.WINDOWS[args.window]
-    digest_epoch = epoch(w["digest_time_utc"])
-    if args.synthetic:
-        articles, log = load_synthetic()
-        out = HERE / "results" / "synthetic"
-    elif args.api:
-        articles, log = load_live(args.window, args.offline)
-        out = HERE / "results" / f"window_{args.window}"
-    else:
-        articles, log = load_live_bulk(args.window, args.offline)
-        out = HERE / "results" / f"window_{args.window}"
+    articles, log = load_live_bulk(args.window, args.offline)
+    out = HERE / "results" / f"window_{args.window}"
     if len(articles) < C.DIGEST_SIZE:
         sys.exit(f"Only {len(articles)} usable articles, need at least {C.DIGEST_SIZE}.")
     out.mkdir(parents=True, exist_ok=True)
     if log:
         pd.DataFrame(log).to_csv(out / "fetch_log.csv", index=False)
-    if not (args.synthetic or args.api):
-        run_feeds(articles, w, out)
-        return
-
-    articles = digest_mod.prepare_pool(articles, digest_epoch)
-    articles.drop(columns=["text"]).to_csv(out / "pool.csv", index=False)
-
-    rated = int((articles["lean"] != "Unrated").sum()) if "lean" in articles.columns else 0
-    summary_lines = [f"# ParityEQ News — digest results, {w['label']}",
-                     "", f"Pool: {len(articles)} articles ingested. Digest time: {w['display_date']}, 11:59pm ET.",
-                     f"Lean-rated articles: {rated} of {len(articles)} ({rated / max(len(articles), 1):.0%}); the rest are Unrated (no AllSides rating for the outlet).",
-                     "Objective J = L (lean imbalance) + R (claim repetition) + F (frame concentration),",
-                     "minimised subject to a utility floor (personal fit + user-independent importance, x freshness) and a top-3 coverage floor.", ""]
-    worst = {}
-    for user in C.USERS:
-        dg, pool, orders, scores, info = digest_mod.build_user_digest(articles, user)
-        dg.drop(columns=["text"]).to_csv(out / f"{user['id']}_digest.csv", index=False)
-        # Per-ordering positions of the specific articles (1 = top slot).
-        ord_df = dg[["title", "domain", "outlet", "lean", "seendate_epoch"]].copy()
-        for name, o in orders.items():
-            pos = {int(idx): rank + 1 for rank, idx in enumerate(o)}
-            ord_df[name] = [pos[i] for i in range(len(dg))]
-        ord_df.to_csv(out / f"{user['id']}_orders.csv", index=False)
-        scores.round(4).to_csv(out / f"{user['id']}_scores.csv")
-        screen.write_screen(out / f"{user['id']}_screen.html", user["name"], w["display_date"],
-                            dg, orders, scores)
-        b = scores.loc["Before (ingested order)"]
-        o = scores.loc["Swap repair (ours)"]
-        cov_b = f"{b['top3_claim_coverage']:.1%}" if pd.notna(b["top3_claim_coverage"]) else "n/a (no shared claims)"
-        cov_o = f"{o['top3_claim_coverage']:.1%}" if pd.notna(o["top3_claim_coverage"]) else "n/a (no shared claims)"
-        summary_lines += [f"## {user['name']}",
-                          f"Claims in digest set: {info['n_claims_all']} total, {info['n_core_claims']} shared by 2+ articles. "
-                          + (f"Coverage floor: {info['coverage_floor']:.3f}" if info["coverage_floor"] is not None else "No coverage floor (no shared claims)."),
-                          "",
-                          "| | L | R (all slots) | F | J | Coverage top 3 | Freshness |",
-                          "| --- | --- | --- | --- | --- | --- | --- |",
-                          f"| Before | {b['lean_imbalance']:.3f} | {b['repetition_all_slots']:.3f} | {b['frame_concentration']:.3f} | {b['objective_J']:.3f} | {cov_b} | {b['freshness']:.3f} |",
-                          f"| Ours | {o['lean_imbalance']:.3f} | {o['repetition_all_slots']:.3f} | {o['frame_concentration']:.3f} | {o['objective_J']:.3f} | {cov_o} | {o['freshness']:.3f} |",
-                          ""]
-        for k in ["lean_imbalance", "top3_repetition", "frame_concentration", "objective_J"]:
-            worst[k] = max(worst.get(k, 0.0), float(o[k]))
-        print(f"{user['name']}: J before {b['objective_J']:.3f} -> ours {o['objective_J']:.3f} "
-              f"(coverage top3 {o['top3_claim_coverage']:.1%}, utility kept {o['relevance_kept']:.1%})")
-    summary_lines += ["## Worst user (ours)", "",
-                      ", ".join(f"{k} = {v:.3f}" for k, v in worst.items()), ""]
-    (out / "summary.md").write_text("\n".join(summary_lines), encoding="utf-8")
-    print(f"\nScreens and tables in {out}")
-    _sync_store()
+    run_feeds(articles, w, out)
 
 
 if __name__ == "__main__":

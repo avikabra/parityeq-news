@@ -51,7 +51,6 @@
 \newcommand{\mb}{{M(\cB)}}
 
 \newcommand{\mlb}{{M_{\mathrm{lin}}(\cB)}}
-\newcommand{\redc}[1]{ \textcolor{red} {#1}}
 \newcommand{\newt}{\mathrm{Newt}}
 \newcommand{\wtf}{\widetilde{f}}
 \newcommand{\wt}{\widetilde}
@@ -116,7 +115,6 @@
 \newcommand{\norm}[1]{\ensuremath{\left\lVert #1 \right\rVert}}
 
 
-
 \newcommand{\tr}[1]{\mathop{\mbox{Tr}}\left({#1}\right)}
 \newcommand{\diag}[1]{{\sf Diag}\left({#1}\right)}
 
@@ -142,12 +140,6 @@ Proof Sketch:~~}}
 #1:~~}}
   {\qed\end{trivlist}}
 
-
-% Placeholders mark every place where the group still has to write. Remove each one once filled.
-\newcommand{\placeholder}[1]{\redc{\textbf{[PLACEHOLDER: #1]}}}
-
-% Flow outputs appear once run_flow.py has written them; until then the figure slot shows a placeholder.
-\newcommand{\flowfig}[2]{\IfFileExists{#1}{\includegraphics[width=0.75\textwidth]{#1}}{\fbox{\parbox{0.7\textwidth}{\centering\placeholder{#2}}}}}
 
 \title{\bf Beyond Exposure: Incorporating Simulated Belief Dynamics into News Ranking}
 \author{Snikitha Banda, Thomas Papavramidis, Avi Kabra\\[5pt]
@@ -372,7 +364,6 @@ For post-reading questionnaires, we asked the held-out model to return 1 integer
 
 To check the content objective on its own, we solve Problem~\ref{prob:feed} on each day's 500-article pool for 3 readers who differ only in topic affinity: Policy \& Economy puts 0.9 on government and on the economy, Health \& Tech on health and on technology, and Courts \& Climate on immigration and the courts and on climate and energy. Our rankings compete with 5 baselines on the same pools: GDELT's mention order (\emph{Before}), newest first, the utility ranking $\pi_U$, outlet-label balance, and a random order averaged over 200 shuffles. We also re-score the finished rankings for October 3 and October 7 with each weight in \eqref{eq:feed} raised or lowered by half.
 
-\providecommand{\flowtab}[2]{\IfFileExists{#1}{\input{#1}}{\fbox{\parbox{0.45\textwidth}{\centering\placeholder{#2}}}}}
 \section{Results}\label{sec:results}
 
 Before turning to the simulated readers, we check that the content objective does what it claims on its own. Over the 7 days, swap repair lowers the objective to 0.159--0.188 for the 3 feed readers, from 0.669--0.736 under GDELT's own order; it scores best of all 6 rankings on every one of the 21 reader-days. Because it targets the 3 harms together, all 3 fall (Table~\ref{tab:check}): lean imbalance by a factor of 7 to 21, repetition nearly to 0, and frame concentration by 40 to 47\%. The feed still keeps 93\% of the relevance of a pure utility ranking. Outlet-label balance lowers lean imbalance alone and leaves repeated claims and framing near GDELT's levels; balanced bylines can still deliver the same claim under the same frame. Because the comparison also holds in all 42 reweighted configurations, the article score that steers the digests rests on a content measure that works.
@@ -401,7 +392,7 @@ All 100 held-out readers produced usable answers for both digests and all 3 full
 \centering\scriptsize
 \caption{Article positions in the movement and content digests of the flydubai event. A dash marks an article omitted from that digest.}
 \label{tab:eventdigests}
-\flowtab{../results/paper/event_E4_rank_comparison.tex}{Article positions in the 2 event digests.}
+\input{../results/paper/event_E4_rank_comparison.tex}
 \end{table}
 
 \subsection{Daily digest ranking}
@@ -435,21 +426,21 @@ From baseline to day 7, the mean signed change in political position $\theta$ wa
 
 \begin{figure}[htbp]
 \centering
-\flowfig{../results/paper/flow_movement.png}{Figure: mean daily movement of each held-out copy (results/paper/flow\_movement.png).}
+\includegraphics[width=0.75\textwidth]{../results/paper/flow_movement.png}
 \caption{Mean daily movement for held-out copies with a usable reference. The first copy read the movement digest and the second read the content digest. Lower scores indicate answers closer to the reference. Neither digest keeps its readers consistently closer.}
 \label{fig:movement}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\flowfig{../results/paper/flow_theta_drift.png}{Figure: change in political position since day 0 for each copy (results/paper/flow\_theta\_drift.png).}
+\includegraphics[width=0.75\textwidth]{../results/paper/flow_theta_drift.png}
 \caption{Mean change in political position $\theta$ since baseline. The first copy read the movement digest and the second read the content digest. Solid lines average available scores for all readers and dashed lines show those who began undecided. Both copies drift toward the conservative end, and neither drifts consistently further.}
 \label{fig:drift}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\flowfig{../results/paper/flow_drift_scatter.png}{Figure: each held-out reader's drift under the 2 kinds of digest (results/paper/flow\_drift\_scatter.png).}
+\includegraphics[width=0.75\textwidth]{../results/paper/flow_drift_scatter.png}
 \caption{Each held-out reader's change in $\theta$ by day 7 under the movement digest (horizontal) and the content digest (vertical). Points off the diagonal mark readers whose 2 copies drifted apart. For 14 of the 50 readers, the 2 digests moved the same person in opposite directions.}
 \label{fig:scatter}
 \end{figure}
@@ -575,5 +566,9 @@ I think the main question we were trying to tackle with this project is what we 
 Before this course, I thought of algorithmic fairness as something to add after the objective was set: build the system, then audit its outputs for bias. The course turned that around in 2 ways. In the lectures, which covered fair and bias-aware algorithms at a high level, I learned that because every objective function encodes choices about whose outcomes count and which harms register at all, it carries the biases of the people who wrote it. The project work then made that point concrete when we built the content objective: outlet-label balance, the standard fix, left repeated claims and framing almost where the original order had them. Whatever their bylines said, the articles themselves carried the harm we cared about. The simulated readers then taught a harder lesson: although adding their responses to the objective changed which articles the digests held, the held-out readers ended no closer to the full coverage than readers of the content-only digests. Because an objective can look fair to the very readers it was tuned on, a separate group has to judge whatever the optimizer selects; that result taught me more than a clean win would have.
 
 Within the project, I was responsible for the news ingestion pipeline, the content objective and its search, and the first version of the daily flow in which the steering and held-out groups read each digest. I was also largely responsible for organizing and structuring the paper; that work meant deciding how a week of simulated reading should be measured and reported. What I take away from the course and the project is a habit: before trusting any objective, I now ask what it rewards that its designers never intended and who outside the optimization can check it.
+
+\appendix
+\section{Code availability}
+The code for this project is available at \url{https://github.com/avikabra/parityeq-news}.
 
 \end{document}

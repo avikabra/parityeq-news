@@ -1,1 +1,0 @@
-{"model": "llama3.2:3b", "key": "db8666180629c683df94784a558a586f038ca79bb172fd566a36cd3fb0875f7e", "response": "```\n{\n  \"lean\": \"Right\",\n  \"frames\": [\n    \"Security and defense\",\n    \"Capacity and resources\",\n    \"Quality of life\"\n  ],\n  \"loaded_language\": 2\n}\n```", "eval_count": 46, "total_duration": 45788256415}

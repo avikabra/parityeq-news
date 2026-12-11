@@ -37,7 +37,6 @@ import threading
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
 from urllib.parse import urlparse
@@ -48,9 +47,9 @@ from filelock import FileLock
 
 import config_digest as C
 from event_view import cluster_events
-from parityeq import flow, irt, llm, parallel, questionnaire, readers, scoring
-from parityeq.collect import short_hash
-from parityeq.pools import _attach_hybrid_lean
+from parityeq import bulk, flow, irt, llm, parallel, questionnaire, readers, scoring
+from parityeq.pools import attach_hybrid_lean
+from parityeq.store import load_article
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "flow"
@@ -61,7 +60,7 @@ EVENT_PATH = HERE / "docs" / "loop_questionnaires.json"
 # the one item whose direction sets theta's sign. Every other direction is fitted.
 SIGN_ITEM = "V241177"
 # For the up-front estimate only: digests the first search simulates per day
-# (the stub run on the real pools: 5,361 over seven days) and seconds per call of a
+# (a trial run on the real pools: 5,361 over seven days) and seconds per call of a
 # 4B model on a laptop.
 SEARCH_DIGESTS_PER_DAY = 770
 SECONDS_PER_CALL = 2.0
@@ -101,17 +100,15 @@ def load_day(window, day):
     cand = cand.sort_values("mentions", ascending=False).drop_duplicates("url")
     rows = []
     for url, seen in zip(cand["url"], cand["first_seen"]):
-        path_t = db / "text" / (short_hash(url) + ".json")
-        if not path_t.exists():
+        a = load_article(db / "text", url)
+        if a is None:
             continue
-        a = json.loads(path_t.read_text())
         if a.get("status") != "ok" or not a.get("title") or \
                 len((a.get("text") or "").split()) < C.MIN_WORDS:
             continue
         rows.append({"url": url, "title": a["title"], "text": a["text"],
                      "key": headline(a["title"]),
-                     "seendate_epoch": datetime.strptime(str(int(seen)), "%Y%m%d%H%M%S")
-                     .replace(tzinfo=timezone.utc).timestamp()})
+                     "seendate_epoch": bulk.seen_epoch(str(int(seen)))})
     df = pd.DataFrame(rows)
     # The event view counts distinct headlines on the title column; give it the
     # suffix-free headline so station reruns of one wire story count once.
@@ -129,7 +126,7 @@ def load_day(window, day):
     stories.sort(key=lambda ts: -len(ts[1]))
     arts = (pd.concat([pd.DataFrame(st) for _, st in stories]).drop_duplicates("key")
             .sort_values("seendate_epoch").to_dict("records"))
-    _attach_hybrid_lean(arts, str(HERE / "results" / ("window_" + window) / "pool.csv"),
+    attach_hybrid_lean(arts, str(HERE / "results" / ("window_" + window) / "pool.csv"),
                         str(db / "text"))
     path.parent.mkdir(parents=True, exist_ok=True)
     pd.to_pickle((arts, stories), path)
@@ -143,17 +140,14 @@ def load_event(event_id):
     members = pd.read_csv(HERE / "results" / "window_A" / "event_members.csv")
     arts = []
     for url, seen in members.loc[members["event"] == event_id, ["url", "seendate_epoch"]].values:
-        path_t = db / "text" / (short_hash(url) + ".json")
-        if not path_t.exists():
-            continue
-        a = json.loads(path_t.read_text())
-        if len((a.get("text") or "").split()) >= C.MIN_WORDS:
+        a = load_article(db / "text", url)
+        if a is not None and len((a.get("text") or "").split()) >= C.MIN_WORDS:
             arts.append({"url": url, "title": a.get("title") or "", "text": a["text"],
                          "key": headline(a.get("title") or ""), "seendate_epoch": float(seen)})
     if not arts:
         raise SystemExit("no stored articles for event " + event_id)
     arts.sort(key=lambda a: a["seendate_epoch"])
-    _attach_hybrid_lean(arts, str(HERE / "results" / "window_A" / "pool.csv"), str(db / "text"))
+    attach_hybrid_lean(arts, str(HERE / "results" / "window_A" / "pool.csv"), str(db / "text"))
     return arts, [("event", arts)]
 
 

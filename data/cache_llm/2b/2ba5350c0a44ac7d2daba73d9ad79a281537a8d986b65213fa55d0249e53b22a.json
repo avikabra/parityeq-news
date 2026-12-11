@@ -1,1 +1,0 @@
-{"model": "llama3.2:3b", "key": "2ba5350c0a44ac7d2daba73d9ad79a281537a8d986b65213fa55d0249e53b22a", "response": "```\n{\n  \"lean\": \"Right\",\n  \"frames\": [\n    \"Security and defense\",\n    \"Political\",\n    \"Cultural identity\"\n  ],\n  \"loaded_language\": 9\n}\n```", "eval_count": 44, "total_duration": 75896613606}

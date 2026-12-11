@@ -1,6 +1,6 @@
 # ParityEQ News — daily digest settings.
 # The digest is the unit (not a single event). Same pool of the day's news,
-# 3 sample users who differ only in topic affinity, and a before/after screen.
+# 3 sample users who differ only in topic affinity.
 
 DIGEST_SIZE = 10          # articles on one digest screen
 TOP_M = 3                 # the top slots the objective's frame term looks at
@@ -11,14 +11,11 @@ TOP_M = 3                 # the top slots the objective's frame term looks at
 WEIGHTS = {"L": 1.0, "R": 1.0, "F": 1.0}
 EPS = 0.05                # utility may give up at most this much vs the utility order
 COVERAGE_FLOOR_FRAC = 0.95  # top-3 coverage must stay >= 95% of what greedy coverage gets
-SET_BAND = 40               # digest set is searched within the top-40 by utility
 FEED_BAND_UTILITY = 150     # feed optimisation universe: top-150 by utility plus
                             # the top-100 of each baseline order, capped by utility
 FEED_WINDOW = 80            # swap repair optimises swaps touching the top-80 slots
 L_DEPTH = 10                # lean tilt measured over the top 10 feed slots
 R_DEPTH = 100               # claim repetition measured over the top 100 feed slots
-SET_UTILITY_TOLERANCE = 0.05  # chosen set keeps >= 95% of the greedy set's total utility
-EPS_VALUES = [0.0, 0.05, 0.10, 0.20, 0.40]
 
 CLAIM_THRESHOLD = 0.45    # TF-IDF cosine for "same claim" (as in the Oct 13 prototype)
 USE_EMBEDDINGS = False    # the daily feed keeps TF-IDF claim matching
@@ -33,7 +30,7 @@ FLOW_STORY_THRESHOLD = 0.80
 
 FRESH_HALF_LIFE_HOURS = 24.0   # fresh(a) = 2^(-age_hours / 24)
 
-# Utility blend (Avi, 2026-10-24): personalisation must not axe important news.
+# Utility blend: personalisation must not axe important news.
 # U_u(a) = (PERSONAL_WEIGHT * topic_fit_u(a) + IMPORTANCE_WEIGHT * importance(a))
 #          * (0.5 + 0.5 * fresh(a))
 # importance(a) is user-independent: how widely the story was picked up across
@@ -50,30 +47,11 @@ WINDOWS = {
     # stay exactly the stored Window A data.
     "A7": {"label": "Oct 4-7, 2026", "start": "20261004000000", "end": "20261007235959",
            "digest_time_utc": "2026-10-08T03:59:59Z", "display_date": "October 7, 2026"},
-    "B": {"label": "Oct 10-12, 2026", "start": "20261010000000", "end": "20261012235959",
-          "digest_time_utc": "2026-10-13T03:59:59Z", "display_date": "October 12, 2026"},
 }
 
-# Six topic queries per window (GDELT). Each topic also has keywords in scoring.py,
-# used to score how much of an article is about that topic.
-TOPICS = ["Government & Politics", "Economy & Jobs", "Health", "Technology",
-          "Immigration & Courts", "Climate & Energy"]
-
-TOPIC_QUERIES = {
-    "Government & Politics": "(president OR congress OR senate OR election OR legislation) sourcelang:english",
-    "Economy & Jobs": "(jobs OR unemployment OR inflation OR wages OR economy OR hiring) sourcelang:english",
-    "Health": "(hospital OR vaccine OR disease OR patients OR healthcare OR doctor) sourcelang:english",
-    "Technology": "(technology OR software OR artificial intelligence OR smartphone OR chip) sourcelang:english",
-    "Immigration & Courts": "(immigration OR court OR judge OR ruling OR visa OR lawsuit) sourcelang:english",
-    "Climate & Energy": "(climate OR emissions OR hurricane OR energy OR solar OR flood) sourcelang:english",
-}
-# Pool construction (Avi, 2026-10-24): articles are pulled ONCE per topic per
-# window and cached forever; every run and every user reuses the same pool.
-# Records are sliced into days locally by seendate.
 # Target pool: 500 articles per day, with a guaranteed minimum of 5 per topic per day.
 POOL_PER_DAY = 500
 MIN_PER_TOPIC_PER_DAY = 5
-MAX_RECORDS_PER_QUERY = 250   # GDELT's own per-call cap; one call per topic per window
 
 # Bulk ingestion (the live path): GDELT 2.0 Mentions files, 96 slices per day.
 # Per day we download texts for the most-mentioned URLs first (per-domain cap
@@ -97,16 +75,11 @@ USERS = [
                   "Technology": 0.2}},
 ]
 
-# Downloading (as in the prototype)
+# Downloading
 MIN_WORDS = 150
-DELAY = 0.5
 TIMEOUT = 20
-GDELT_TIMEOUT = 90        # the DOC API is slow on broad multi-day queries; 20s was not enough
-QUERY_PACE_SECONDS = 120  # pause between topic queries; GDELT 429s escalate if you do not
 USER_AGENT = "Mozilla/5.0 (CPSC 4640 course project; academic research)"
 SEED = 4640
-RANDOM_STARTS = 5
-RANDOM_SHUFFLES = 200
 
 # Flow (docs/flow-diagram.png): two groups of made-up people, one model each.
 DEMOGRAPHIC_MODEL = "qwen3.5:4b"   # Qwen3.5-4B, inside the optimizer loop

@@ -1,6 +1,6 @@
-"""Local model inference layer for the dynamic simulation.
+"""Local model inference layer for the simulated readers and the panel.
 
-Everything in the simulation that talks to a language model goes through
+Everything that talks to a language model goes through
 this module, for three reasons:
 
 1. One place to change models. The panel and the readers are config, not

@@ -17,4 +17,4 @@ if __name__ == "__main__":
     print(f"synced {copied} new/changed files into data/db/")
     print(f"store: {counts['candidates']:,} candidates, {counts['articles']:,} articles, "
           f"{counts['api_articles']:,} archived API articles; {size / 1e6:.1f} MB on disk")
-    print(f"sqlite index: data/db/parityeq.sqlite")
+    print("sqlite index: data/db/parityeq.sqlite")
