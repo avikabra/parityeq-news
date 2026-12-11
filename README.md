@@ -25,7 +25,7 @@ nothing beyond it.
 | `config_digest.py` | All settings: windows, topics, readers, weights, floors, depths, swarm models and population shares |
 | `parityeq/` | The library (table below) |
 | `run_digest.py` | Daily feed: ingest, score, rank, and write results |
-| `event_view.py` | Story clustering (used by the flow) and the single-story view of the feed objective |
+| `event_view.py` | Story clustering used by the flow |
 | `rescore_sensitivity.py` | Re-scores a window's last-day feeds under perturbed objective weights |
 | `run_flow.py` | The agent swarm flow: once on one event (`--event E4`), or once a day for seven days |
 | `calibrate_panel.py` | Grades the lean sources (outlet labels, text classifier, language-model panel) on the 40-article reference set |
